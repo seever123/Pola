@@ -1,0 +1,2002 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سابوونی ستیل · Steel Soap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE   occasion: a luxury house presenting an object, with the smell shoved in your face
+   IDEA    the anti-perfume: a fragrance house's launch, inverted. Cold steel against warm, greasy odour
+   PICTURE the bar and its base rebuilt in 3D; odour as a material you can touch, smear and wipe
+   COLOUR  graphite ground, bone paper, brushed steel; sulphur for smell only; a cold water tint
+   TYPE    IBM Plex Sans Arabic, 200 for size, 600 for weight, Latin lines from the same family
+   LAYOUT  full-bleed scenes, sticky scroll stages, the product off-centre; phones stack type, picture, control */
+
+:root{
+  --g0:#0a0b0d;--g1:#111215;--g2:#1a1c20;--g3:#26282d;
+  --steel:#e6e8ea;--steel2:#b9bec4;--mute:#868c93;--line:rgba(230,233,236,.13);
+  --bone:#ece9e2;--bone2:#dedad1;--ink:#111214;--inkm:#5c5a55;
+  --sulf:#c8b448;--sulf2:#8f7d1f;--sulfd:#2a250f;
+  --ice:#a8cad6;
+  --f:'IBM Plex Sans Arabic',system-ui,'Segoe UI',Tahoma,sans-serif;
+  --pad:max(5vw,18px);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:0;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--g0);color:var(--steel);font:17px/1.6 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+button{font:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+.en{display:block;direction:ltr;unicode-bidi:isolate;font-weight:300;letter-spacing:0;color:var(--mute);font-size:max(15px,.32em);line-height:1.3;margin-top:.55em}
+.en.inl{display:inline;margin:0}
+.kd{font-feature-settings:"tnum"}
+.big{font-weight:200;font-size:clamp(46px,8.4vw,150px);line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+.bigb{font-weight:600;font-size:clamp(42px,7vw,124px);line-height:1.02;text-wrap:balance}
+.mid{font-weight:300;font-size:clamp(30px,4.2vw,66px);line-height:1.08;text-wrap:balance}
+.lead{font-size:clamp(18px,1.5vw,22px);line-height:1.6;color:var(--steel2);max-width:34em}
+.lead .en{font-size:15px}
+.sm{font-size:15px;color:var(--mute)}
+.sec{position:relative;overflow:clip}
+.full{min-height:100svh}
+.pad{padding:clamp(72px,10vw,150px) var(--pad)}
+.bone{background:var(--bone);color:var(--ink)}
+.bone .en,.bone .sm{color:var(--inkm)}
+.bone .lead{color:#3b3a37}
+.hint{display:inline-flex;align-items:center;gap:.6em;font-size:14px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:.45em 1em .5em;background:rgba(10,11,13,.4);backdrop-filter:blur(6px)}
+.bone .hint,#b1 .hint{border-color:rgba(17,18,20,.15);background:rgba(236,233,226,.6);color:var(--inkm)}
+.hint i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;padding:.5em 1.4em .6em;border-radius:99px;border:1px solid var(--line);background:var(--g2);color:var(--steel);cursor:pointer;font-size:16px;transition:background .2s,border-color .2s,transform .15s}
+.btn:hover{background:var(--g3);border-color:rgba(230,233,236,.3)}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,.seg button:focus-visible,input:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+.btn.solid{background:var(--steel);color:var(--g0);border-color:var(--steel)}
+.btn.solid:hover{background:#fff}
+.bone .btn{background:transparent;color:var(--ink);border-color:rgba(17,18,20,.2)}
+.bone .btn:hover{background:rgba(17,18,20,.06)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:4px;gap:2px;background:rgba(10,11,13,.5);flex-wrap:wrap}
+.seg button{min-height:42px;padding:0 1.1em;border-radius:99px;border:0;background:transparent;cursor:pointer;color:var(--steel2);font-size:15px}
+.seg button[aria-pressed=true]{background:var(--steel);color:var(--g0)}
+.fill{position:absolute;inset:0;width:100%;height:100%}
+canvas{display:block}
+.rule{height:1px;background:var(--line);border:0;margin:0}
+
+/* ---------------- nav ---------------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);pointer-events:none;mix-blend-mode:difference;color:#fff}
+.nav>*{pointer-events:auto}
+.mark{display:flex;align-items:baseline;gap:.8em;text-decoration:none;color:inherit}
+.mark b{font-weight:600;font-size:18px}
+.mark span{direction:ltr;font-size:12px;letter-spacing:.06em;opacity:.7}
+.navb{display:flex;gap:8px}
+.navb button{min-height:40px;padding:0 1em;border-radius:99px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;cursor:pointer;font-size:14px}
+.prog{position:fixed;inset:0 0 auto 0;height:2px;z-index:61;pointer-events:none}
+.prog i{display:block;height:100%;width:0;background:var(--steel);opacity:.7}
+
+/* ---------------- section badges + presenter ---------------- */
+.badge{display:none;position:absolute;top:70px;inset-inline-end:var(--pad);z-index:30;direction:ltr;font-size:13px;padding:.3em .8em;border-radius:6px;background:#ffd84a;color:#111;font-weight:600}
+.presenting .badge{display:block}
+.sec.hidden{display:none}
+.presenting.showhidden .sec.hidden{display:block;opacity:.35}
+.panel{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(420px,92vw);z-index:80;background:rgba(14,15,18,.97);backdrop-filter:blur(14px);border-inline-end:1px solid var(--line);transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+[dir=rtl] .panel{transform:translateX(105%)}
+.panel.open{transform:none}
+.panel header{padding:20px 22px 12px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.panel header b{font-size:20px;font-weight:600}
+.panel .body{overflow:auto;padding:0 22px 24px;flex:1}
+.panel h4{margin:22px 0 8px;font-size:14px;font-weight:500;color:var(--mute)}
+.prow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.prow code{direction:ltr;font:600 12px/1 var(--f);background:#ffd84a;color:#111;padding:4px 6px;border-radius:4px}
+.prow button.go{background:none;border:0;color:var(--steel);text-align:start;cursor:pointer;padding:8px 0;font-size:15px}
+.prow .en{display:inline;font-size:12px;margin-inline-start:.4em}
+.sw{position:relative;width:46px;height:28px;flex:none}
+.sw input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0}
+.sw span{position:absolute;inset:0;border-radius:99px;background:var(--g3);transition:.2s}
+.sw span::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:var(--mute);transition:.2s}
+.sw input:checked+span{background:#3d6b4f}
+.sw input:checked+span::after{inset-inline-start:21px;background:#fff}
+.field{display:grid;gap:6px;margin-top:8px}
+.field input{min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--g1);color:var(--steel);padding:0 12px;font:16px var(--f);direction:ltr;text-align:left}
+.keys{font-size:13px;color:var(--mute);line-height:1.9}
+.keys kbd{direction:ltr;display:inline-block;min-width:26px;text-align:center;border:1px solid var(--line);border-radius:5px;padding:0 6px;font:12px/20px var(--f);color:var(--steel)}
+
+/* ---------------- A1 steel hero ---------------- */
+#a1{background:radial-gradient(120% 90% at 35% 45%,#1d1f24 0%,var(--g0) 62%);display:grid}
+#a1 .ghost{position:absolute;inset:auto 0 -4vw 0;text-align:center;font-weight:600;font-size:46vw;line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(230,233,236,.07);pointer-events:none;user-select:none}
+#a1 .stage3d{position:absolute;inset:0;width:100%;height:100%}
+#a1 .copy{position:relative;z-index:2;align-self:end;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:4vw;padding:0 var(--pad) clamp(28px,5vw,64px);pointer-events:none}
+#a1 .copy>*{pointer-events:auto}
+#a1 h1{grid-column:1}
+#a1 .side{grid-column:2;align-self:end;display:grid;gap:18px;justify-items:end;text-align:end}
+.sig{display:flex;gap:.8em;flex-wrap:wrap;font-size:clamp(16px,1.4vw,20px);color:var(--steel2)}
+.sig b{font-weight:500;color:var(--steel)}
+.sig i{font-style:normal;opacity:.35}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.chips span{border:1px solid var(--line);border-radius:99px;padding:.3em .9em .35em;font-size:14px;color:var(--steel2)}
+#a1 .hint{position:absolute;top:84px;inset-inline-start:var(--pad);z-index:2}
+
+/* ---------------- A2 odour wipe hero ---------------- */
+#a2{background:var(--g0)}
+#a2 .clean{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:4vw;padding:90px var(--pad) 60px;background:radial-gradient(90% 80% at 30% 50%,#22252a,var(--g0) 70%)}
+#a2 .clean img{width:100%;max-width:820px;justify-self:center;filter:drop-shadow(0 40px 60px rgba(0,0,0,.5))}
+#a2 canvas.fog{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:none}
+#a2 .tool{position:absolute;width:150px;pointer-events:none;z-index:4;transform:translate(-50%,-50%) rotate(-12deg);opacity:0;transition:opacity .2s;filter:drop-shadow(0 12px 18px rgba(0,0,0,.45))}
+#a2 .ui{position:absolute;inset:auto 0 0 0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 var(--pad) 28px;pointer-events:none}
+#a2 .ui>*{pointer-events:auto}
+#a2 .meter{font-size:14px;color:var(--steel2);direction:rtl}
+#a2 .meter b{font-weight:600;font-size:22px;color:var(--steel)}
+
+/* ---------------- A3 split ---------------- */
+#a3{display:grid;grid-template-columns:1fr 1fr}
+#a3 .half{display:grid;align-content:start;padding:17vh var(--pad) 150px;min-height:100svh}
+#a3 .half:nth-of-type(1){background:var(--bone);color:var(--ink)}
+#a3 .half:nth-of-type(1) .en{color:var(--inkm)}
+#a3 .half:nth-of-type(2){background:var(--g0);text-align:end}
+#a3 .w{font-weight:600;font-size:clamp(54px,10vw,190px);line-height:.95}
+#a3 .prod{position:absolute;left:50%;top:64%;width:min(46vw,760px);transform:translate(-50%,-38%);pointer-events:none;filter:drop-shadow(0 50px 50px rgba(0,0,0,.45));transition:transform .4s ease-out}
+#a3 .cyc{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:3}
+#a3 .cyc button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(128,128,128,.5);background:rgba(128,128,128,.12);cursor:pointer;color:#888;font-size:13px}
+#a3 .cyc button[aria-pressed=true]{background:#888;color:#fff}
+#a3 .word{transition:opacity .35s,transform .35s}
+#a3 .word.out{opacity:0;transform:translateY(12px)}
+
+/* ---------------- A4 anti-perfume ---------------- */
+#a4{background:var(--bone);color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center}
+#a4 .zero{position:absolute;inset-inline-end:-2vw;top:50%;transform:translateY(-52%);font-weight:200;font-size:62vw;line-height:.7;color:rgba(17,18,20,.055);pointer-events:none;direction:ltr}
+#a4 .lab{position:relative;z-index:1;padding:120px var(--pad);display:grid;gap:28px}
+#a4 .label{border:1px solid rgba(17,18,20,.25);padding:22px 26px;display:grid;gap:10px;max-width:440px;background:rgba(255,255,255,.25)}
+#a4 .label div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid rgba(17,18,20,.12);padding-bottom:8px;font-size:15px}
+#a4 .label div:last-child{border:0;padding:0}
+#a4 .label b{font-weight:600}
+#a4 .shot{position:relative;align-self:stretch;display:grid;place-items:center;background:radial-gradient(60% 55% at 50% 48%,#fff 0%,rgba(255,255,255,0) 70%)}
+#a4 .shot img{width:min(92%,760px);filter:drop-shadow(0 50px 40px rgba(60,55,45,.28));animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px) rotate(1deg)}}
+
+/* ---------------- B1 fingerprints ---------------- */
+#b1{background:linear-gradient(180deg,#efece6,#e3dfd6);color:var(--ink)}
+#b1 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#b1 .copy{position:relative;z-index:2;padding:110px var(--pad) 0;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:4vw;pointer-events:none}
+#b1 .count{text-align:end;align-self:start}
+#b1 .count b{display:block;font-weight:200;font-size:clamp(90px,14vw,240px);line-height:.85}
+#b1 .ui{position:absolute;z-index:3;inset:auto 0 0 0;padding:0 var(--pad) 30px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#b1 .tool{position:absolute;width:140px;pointer-events:none;z-index:4;transform:translate(-50%,-50%) rotate(-14deg);display:none;filter:drop-shadow(0 14px 16px rgba(60,50,30,.35))}
+#b1.wiping canvas{cursor:none}
+#b1 .done{position:absolute;inset:0;display:grid;place-items:center;z-index:2;pointer-events:none;opacity:0;transition:opacity .6s}
+#b1 .done.on{opacity:1}
+
+/* ---------------- B2 UV torch ---------------- */
+#b2{background:#050607;min-height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#b2 .copy{position:relative;z-index:3;padding:96px var(--pad) 0;display:flex;justify-content:space-between;gap:4vw;align-items:flex-start;flex-wrap:wrap;pointer-events:none}
+#b2 .scene{position:relative;margin:2vw auto 0;width:min(100%,1600px,calc((100svh - 300px) * 2.22));aspect-ratio:16/7.2;align-self:center;touch-action:none;cursor:crosshair}
+#b2 .scene svg,#b2 .scene canvas{position:absolute;inset:0;width:100%;height:100%}
+#b2 .scene svg{color:rgba(230,233,236,.28)}
+#b2 .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px var(--pad) 28px;flex-wrap:wrap}
+#b2 .found b{font-weight:600;font-size:28px;color:var(--sulf)}
+
+/* ---------------- B3 lift ---------------- */
+#b3{height:340vh;background:var(--g0)}
+#b3 .stick{position:sticky;top:0;height:100svh;overflow:hidden}
+#b3 .inside{position:absolute;inset:0;background:var(--bone);color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:4vw;padding:0 var(--pad)}
+#b3 .inside img{width:100%;max-width:760px}
+#b3 .door{position:absolute;top:0;bottom:0;width:50.2%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),linear-gradient(90deg,#8e9399,#c9cdd1 30%,#9fa4aa 55%,#d7dadd 80%,#a3a8ae);box-shadow:inset 0 0 120px rgba(0,0,0,.35)}
+#b3 .door.l{left:0;transform-origin:left}
+#b3 .door.r{right:0}
+#b3 .door::after{content:"";position:absolute;top:0;bottom:0;width:2px;background:rgba(0,0,0,.35)}
+#b3 .door.l::after{right:0}
+#b3 .door.r::after{left:0}
+#b3 .haze{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(40% 70% at 50% 60%,rgba(200,180,72,.55),rgba(143,125,31,.25) 50%,rgba(42,37,15,0) 80%);mix-blend-mode:multiply}
+#b3 canvas.haze2{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#b3 .floor{position:absolute;top:28px;left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:16px;align-items:center;background:#08090a;border-radius:10px;padding:10px 22px;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+#b3 .floor b{font:600 46px/1 var(--f);color:#ff5a36;text-shadow:0 0 18px rgba(255,90,54,.6);min-width:1ch;text-align:center}
+#b3 .floor span{width:0;height:0;border-inline:9px solid transparent;border-bottom:13px solid #ff5a36}
+#b3 .ontext{position:absolute;inset:0;display:grid;place-content:center;text-align:center;z-index:4;padding:0 var(--pad);color:#16171a;pointer-events:none}
+#b3 .ontext .mid{text-shadow:0 1px 0 rgba(255,255,255,.4)}
+#b3 .ontext .en{color:#2f3236}
+#b3 .l2{margin-top:26px;font-weight:500;font-size:clamp(20px,2vw,30px);opacity:0}
+
+/* ---------------- B4 chat ---------------- */
+#b4{background:linear-gradient(160deg,#16181c,#0b0c0e);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:5vw}
+#b4 .phone{justify-self:center;width:min(390px,84vw,calc((100svh - 150px) * .4737));aspect-ratio:9/19;border-radius:54px;background:#000;padding:14px;box-shadow:0 0 0 2px #2b2e33,0 0 0 9px #0c0d0f,0 0 0 10px #34373c,0 60px 120px rgba(0,0,0,.6);position:relative}
+#b4 .scr{height:100%;border-radius:42px;background:#0e0f11;overflow:hidden;display:flex;flex-direction:column}
+#b4 .bar{display:flex;justify-content:space-between;direction:ltr;padding:14px 26px 6px;font-size:14px;font-weight:600}
+#b4 .who{display:flex;align-items:center;gap:10px;padding:8px 18px 12px;border-bottom:1px solid #1d1f23}
+#b4 .who i{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#8a8f96,#4a4e54);display:grid;place-items:center;font-style:normal;font-weight:600}
+#b4 .who b{font-weight:600}
+#b4 .who small{display:block;color:var(--mute);font-size:12px}
+#b4 .msgs{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:16px 14px}
+#b4 .m{max-width:82%;padding:9px 14px 10px;border-radius:20px;font-size:16px;line-height:1.45;opacity:0;transform:translateY(10px) scale(.98);transition:opacity .3s,transform .3s}
+#b4 .m.on{opacity:1;transform:none}
+#b4 .m.them{align-self:flex-start;background:#26282d;border-end-start-radius:6px}
+#b4 .m.me{align-self:flex-end;background:#d9dde1;color:#111;border-end-end-radius:6px}
+#b4 .m.typing{display:flex;gap:4px;padding:14px}
+#b4 .m.typing i{width:7px;height:7px;border-radius:50%;background:#8a8f96;animation:dot 1s infinite}
+#b4 .m.typing i:nth-child(2){animation-delay:.15s}#b4 .m.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-4px);opacity:.4}}
+#b4 .seen{align-self:flex-end;font-size:12px;color:var(--mute);opacity:0;transition:opacity .4s}
+#b4 .copy{display:grid;gap:26px;max-width:640px}
+
+/* ---------------- B5 19:58 ---------------- */
+#b5{background:#0b0c0e;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:4vw}
+#b5 .clock{font-weight:200;font-size:clamp(90px,15vw,250px);line-height:.85;direction:ltr;text-align:right;letter-spacing:-.02em}
+#b5 .clock small{font-size:.28em;color:var(--mute)}
+#b5 .note{margin-top:28px;display:flex;gap:14px;align-items:center;background:rgba(40,42,47,.75);backdrop-filter:blur(10px);border-radius:22px;padding:14px 18px;max-width:440px;transform:translateY(16px);opacity:0;transition:.5s}
+#b5 .note.on{transform:none;opacity:1}
+#b5 .note i{width:42px;height:42px;border-radius:11px;background:#3b8f5a;flex:none}
+#b5 .note b{display:block;font-weight:600}
+#b5 .hold{justify-self:center;display:grid;justify-items:center;gap:22px;text-align:center}
+#b5 .ring{position:relative;width:min(380px,74vw);aspect-ratio:1;border-radius:50%;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#b5 .ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+#b5 .ring img{position:absolute;left:16%;top:50%;width:68%;transform:translateY(-50%);transition:transform .2s;pointer-events:none}
+#b5 .ring.down img{transform:translateY(-50%) scale(.93) rotate(-6deg)}
+#b5 .ring .t{position:absolute;inset:auto 0 9%;font-weight:600;font-size:22px}
+#b5 .odor{width:min(380px,74vw);display:grid;gap:8px;font-size:14px;color:var(--mute)}
+#b5 .odor div{height:8px;border-radius:9px;background:var(--g3);overflow:hidden}
+#b5 .odor i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--sulf2),var(--sulf));transition:width .1s linear}
+#b5 .win{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:rgba(236,233,226,.97);color:var(--ink);opacity:0;pointer-events:none;transition:opacity .6s;z-index:5;padding:var(--pad)}
+#b5 .win.on{opacity:1;pointer-events:auto}
+
+/* ---------------- B6 odour index ---------------- */
+#b6{background:var(--g1);transition:background .6s}
+#b6 canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#b6 .rows{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);margin-top:3vw}
+#b6 .rows button{background:none;border:0;border-inline-start:1px solid var(--line);padding:28px 22px 34px;text-align:start;cursor:pointer;color:inherit;display:grid;gap:8px;min-height:170px;align-content:start;transition:background .3s}
+#b6 .rows button:first-child{border-inline-start:0}
+#b6 .rows button b{font-weight:600;font-size:clamp(38px,5.4vw,96px);line-height:1}
+#b6 .rows button[aria-pressed=true]{background:rgba(0,0,0,.18)}
+#b6 .say{position:relative;z-index:2;min-height:2.3em;margin-top:3vw}
+#b6 .head{position:relative;z-index:2;display:flex;justify-content:space-between;gap:4vw;flex-wrap:wrap;align-items:end}
+
+/* ---------------- B7 handshake ---------------- */
+#b7{height:300vh;background:#0b0c0e}
+#b7 .stick{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+#b7 .fp{position:absolute;width:min(46vh,40vw);aspect-ratio:820/1040;background-size:contain;background-repeat:no-repeat;will-change:transform}
+#b7 .fp.a{filter:drop-shadow(0 0 22px rgba(230,233,236,.15))}
+#b7 .fp .tint{position:absolute;inset:0;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;background:var(--sulf)}
+#b7 .t1,#b7 .t2{position:absolute;text-align:center;z-index:3;padding:0 var(--pad)}
+#b7 .t1{top:16vh}
+#b7 .t2{bottom:12vh;opacity:0}
+
+/* ---------------- B8 breathe ---------------- */
+#b8{background:var(--bone);color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:4vw}
+#b8 .orb{position:relative;justify-self:center;width:min(520px,80vw);aspect-ratio:1;display:grid;place-items:center}
+#b8 .orb i{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(17,18,20,.25)}
+#b8 .orb i:nth-child(1){animation:breathe 9s ease-in-out infinite}
+#b8 .orb i:nth-child(2){inset:12%;animation:breathe 9s ease-in-out .4s infinite;border-color:rgba(17,18,20,.16)}
+#b8 .orb i:nth-child(3){inset:24%;background:radial-gradient(circle at 40% 35%,#fff,#d9d5cb 70%);border:0;box-shadow:inset 0 -20px 40px rgba(0,0,0,.08),0 40px 60px rgba(60,55,45,.15);animation:breathe 9s ease-in-out .8s infinite}
+#b8 .orb span{position:relative;font-weight:300;font-size:clamp(22px,2.4vw,34px);text-align:center}
+@keyframes breathe{0%,100%{transform:scale(.82)}45%,55%{transform:scale(1)}}
+
+/* ---------------- C1 exploded ---------------- */
+#c1{height:420vh;background:radial-gradient(80% 70% at 50% 50%,#1b1d21,var(--g0) 70%)}
+#c1 .stick{position:sticky;top:0;height:100svh;overflow:hidden}
+#c1 canvas{position:absolute;inset:0;width:100%;height:100%}
+#c1 .ttl{position:absolute;top:92px;inset-inline-end:var(--pad);z-index:3;max-width:min(420px,32vw);text-align:end}
+@media(max-width:900px){#c1 .ttl{max-width:none;inset-inline-start:var(--pad);text-align:start}}
+#c1 .call{position:absolute;z-index:3;left:0;top:0;width:clamp(220px,22vw,320px);opacity:0;transition:opacity .35s;pointer-events:none}
+#c1 .call.on{opacity:1}
+#c1 .call .ln{position:absolute;height:1px;background:rgba(230,233,236,.45);transform-origin:0 0}
+#c1 .call .dot{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--steel);box-shadow:0 0 0 5px rgba(230,233,236,.15);transform:translate(-50%,-50%)}
+#c1 .call .box{position:absolute;padding:12px 0;border-top:1px solid rgba(230,233,236,.45)}
+#c1 .call b{font-weight:500;font-size:19px;display:block;line-height:1.35}
+#c1 .call .en{font-size:13px;margin-top:4px}
+#c1 .pg{position:absolute;bottom:28px;inset-inline-end:var(--pad);z-index:3;display:flex;gap:6px}
+#c1 .pg i{width:26px;height:3px;background:var(--g3);border-radius:2px}
+#c1 .pg i.on{background:var(--steel)}
+
+/* ---------------- C2 turntable ---------------- */
+#c2{background:#0d0e10;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#c2 .top{display:flex;justify-content:space-between;align-items:end;gap:4vw;flex-wrap:wrap;padding:110px var(--pad) 0;position:relative;z-index:2}
+#c2 .view{position:relative;min-height:62vh;touch-action:pan-y;cursor:grab}
+#c2 .view:active{cursor:grabbing}
+#c2 .view canvas{position:absolute;inset:0;width:100%;height:100%}
+#c2 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);position:relative;z-index:2}
+#c2 .facts div{padding:26px var(--pad) 34px;border-inline-start:1px solid var(--line)}
+#c2 .facts div:first-child{border:0}
+#c2 .facts b{display:block;font-weight:500;font-size:clamp(20px,1.8vw,26px)}
+#c2 .ctl{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+/* ---------------- C3 notes ---------------- */
+#c3{background:var(--g0);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:5vw;align-items:center}
+#c3 .bottle{position:relative;display:grid;place-items:center;min-height:70vh}
+#c3 .bottle::before{content:"";position:absolute;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(230,233,236,.10),transparent 65%)}
+#c3 .bottle img{position:relative;width:min(100%,640px);transform:rotate(-8deg)}
+#c3 .bottle{min-height:auto}
+#c3 .pyr{display:grid;gap:0}
+#c3 .pyr div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+#c3 .pyr div:nth-child(1){margin-inline-end:30%}
+#c3 .pyr div:nth-child(2){margin-inline-end:15%}
+#c3 .pyr span{font-size:17px;color:var(--steel2)}
+#c3 .pyr b{font-weight:200;font-size:clamp(36px,4vw,64px);line-height:1}
+#c3 .stats{display:flex;gap:6vw;margin-top:40px;flex-wrap:wrap}
+#c3 .stats b{display:block;font-weight:200;font-size:clamp(60px,7vw,120px);line-height:.9}
+
+/* ---------------- C4 ritual ---------------- */
+#c4{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));min-height:100svh}
+#c4 .col{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:110px clamp(18px,3vw,48px) 48px;gap:24px}
+#c4 .col:nth-of-type(1){background:#101215}
+#c4 .col:nth-of-type(2){background:#171a1e}
+#c4 .col:nth-of-type(3){background:#dfe6e8;color:var(--ink)}
+#c4 .col:nth-of-type(3) .en{color:#4f5559}
+#c4 svg{width:100%;height:100%;max-height:52vh;align-self:center}
+#c4 h3{font-weight:300;font-size:clamp(28px,3.2vw,52px);line-height:1.1}
+#c4 .stream{stroke-dasharray:14 22;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-36}}
+#c4 .rub{animation:rub 1.6s ease-in-out infinite;transform-origin:150px 150px}
+@keyframes rub{50%{transform:translate(18px,-6px) rotate(8deg)}}
+
+/* ---------------- C5 mechanism ---------------- */
+#c5{background:var(--g1);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:5vw;align-items:center}
+#c5 .fig{position:relative;min-height:min(70vh,640px);border-radius:4px;overflow:hidden;background:#0c0d0f;touch-action:none}
+#c5 .fig canvas{position:absolute;inset:0;width:100%;height:100%}
+#c5 .fig .lbl{position:absolute;bottom:16px;font-size:14px;color:var(--steel2);z-index:2}
+#c5 .fig .lbl.s{inset-inline-start:18px}
+#c5 .fig .lbl.k{inset-inline-end:18px;color:#d9b9a3}
+#c5 .copy{display:grid;gap:24px}
+#c5 .honest{border-inline-start:2px solid var(--sulf);padding-inline-start:18px;color:var(--steel2);font-size:16px}
+
+/* ---------------- C6 live test ---------------- */
+#c6{background:var(--bone);color:var(--ink)}
+#c6 .grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:5vw;align-items:start;margin-top:4vw}
+#c6 .timer{font-weight:200;font-size:clamp(120px,20vw,330px);line-height:.8;direction:ltr;text-align:right;font-feature-settings:"tnum"}
+#c6 .timer small{font-size:.22em;color:var(--inkm);margin-inline-start:.2em}
+#c6 .steps{display:grid;gap:0;border-top:1px solid rgba(17,18,20,.15)}
+#c6 .step{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:20px 0;border-bottom:1px solid rgba(17,18,20,.15);opacity:.45;transition:opacity .3s}
+#c6 .step.on{opacity:1}
+#c6 .step.ok{opacity:.8}
+#c6 .step i{width:40px;height:40px;border-radius:50%;border:1px solid rgba(17,18,20,.3);display:grid;place-items:center;font-style:normal;font-weight:600}
+#c6 .step.ok i{background:var(--ink);color:var(--bone)}
+#c6 .step b{font-weight:500;font-size:19px;display:block}
+#c6 .vote{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+#c6 .tally{margin-top:26px;display:grid;gap:10px}
+#c6 .tbar{display:grid;grid-template-columns:8em minmax(0,1fr) 3em;gap:12px;align-items:center;font-size:15px}
+#c6 .tbar div{height:10px;background:rgba(17,18,20,.1);border-radius:9px;overflow:hidden}
+#c6 .tbar i{display:block;height:100%;background:var(--ink);width:0;transition:width .5s}
+#c6 .tbar span{text-align:end;font-weight:600}
+
+/* ---------------- D1 never seen ---------------- */
+#d1{background:linear-gradient(180deg,var(--g0) 0%,#15171a 100%);display:grid;grid-template-rows:auto auto}
+#d1 .pts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:5vw;border-top:1px solid var(--line)}
+#d1 .pts div{padding:24px 22px 0;border-inline-start:1px solid var(--line)}
+#d1 .pts div:first-child{border:0;padding-inline-start:0}
+#d1 .pts b{display:block;font-weight:500;font-size:clamp(20px,1.7vw,26px);line-height:1.25;margin-bottom:6px}
+#d1 .tray{margin:5vw calc(-1 * var(--pad)) 0;position:relative}
+#d1 .tray img{width:100%;max-width:1700px;margin:0 auto}
+
+/* ---------------- D2 who buys ---------------- */
+#d2{background:var(--bone);color:var(--ink)}
+#d2 .list{margin-top:4vw;border-top:1px solid rgba(17,18,20,.2)}
+#d2 details{border-bottom:1px solid rgba(17,18,20,.2)}
+#d2 summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;padding:20px 0}
+#d2 summary::-webkit-details-marker{display:none}
+#d2 summary b{font-weight:300;font-size:clamp(30px,4.4vw,72px);line-height:1.05}
+#d2 summary .en{display:inline;font-size:15px;margin-inline-start:.8em}
+#d2 summary em{font-style:normal;font-size:28px;font-weight:200;transition:transform .3s}
+#d2 details[open] summary em{transform:rotate(45deg)}
+#d2 .dd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:4vw;padding:0 0 26px;font-size:17px}
+#d2 .dd .en{font-size:14px}
+#d2 .dd .deal{font-weight:600;white-space:nowrap}
+
+/* ---------------- D3 calculator ---------------- */
+#d3{background:var(--g0)}
+#d3 .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:5vw;margin-top:4vw;align-items:start}
+#d3 .inp{display:grid;gap:30px}
+#d3 label{display:block;font-size:15px;color:var(--steel2);margin-bottom:12px}
+#d3 .qty{display:flex;align-items:baseline;gap:12px}
+#d3 .qty b{font-weight:200;font-size:clamp(70px,8vw,130px);line-height:.9}
+#d3 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer}
+#d3 input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--steel) var(--p,10%),var(--g3) var(--p,10%))}
+[dir=rtl] #d3 input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(-90deg,var(--steel) var(--p,10%),var(--g3) var(--p,10%))}
+#d3 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--steel);margin-top:-13px;box-shadow:0 0 0 6px rgba(230,233,236,.15)}
+#d3 input[type=range]::-moz-range-track{height:4px;background:var(--g3);border-radius:4px}
+#d3 input[type=range]::-moz-range-progress{height:4px;background:var(--steel)}
+#d3 input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:var(--steel)}
+#d3 .out{border:1px solid var(--line);border-radius:6px;overflow:hidden}
+#d3 .profit{padding:30px 30px 26px;background:linear-gradient(135deg,#1c1e22,#131417)}
+#d3 .profit b{display:block;font-weight:200;font-size:clamp(64px,8.5vw,148px);line-height:.95;white-space:nowrap}
+#d3 .rowsx{display:grid}
+#d3 .rowsx div{display:flex;justify-content:space-between;gap:20px;padding:15px 30px;border-top:1px solid var(--line);font-size:16px}
+#d3 .rowsx b{font-weight:600;white-space:nowrap}
+#d3 .ladder{display:grid;gap:8px;margin-top:4px}
+#d3 .ladder div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:12px;align-items:center;font-size:14px;color:var(--mute);transition:color .3s}
+#d3 .ladder div.on{color:var(--steel)}
+#d3 .ladder i{display:block;height:24px;border-radius:3px;background:var(--g3);transition:background .3s}
+#d3 .ladder div.on i{background:var(--steel)}
+#d3 .ladder span{text-align:end;white-space:nowrap}
+
+/* ---------------- D4 deal (the agreement card) ---------------- */
+#d4{background:#191b1f;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:5vw;align-items:center}
+#d4 .paper{background:#f2efe8;color:var(--ink);padding:clamp(26px,4vw,56px);box-shadow:0 40px 80px rgba(0,0,0,.45);transform:rotate(-1.2deg);position:relative;background-image:repeating-linear-gradient(0deg,transparent 0 35px,rgba(17,18,20,.04) 35px 36px)}
+#d4 .paper h3{font-weight:600;font-size:clamp(24px,2.4vw,34px);margin-bottom:6px}
+#d4 .paper ol{margin:22px 0 0;padding:0;list-style:none;counter-reset:t;display:grid;gap:0}
+#d4 .paper li{counter-increment:t;display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:8px;padding:14px 0;border-top:1px solid rgba(17,18,20,.14);font-size:17px;line-height:1.5}
+#d4 .paper li::before{content:counter(t,arabic-indic);font-weight:600;color:#7a7266}
+#d4 .paper li .en{font-size:13px;margin-top:2px}
+#d4 .stamp{position:absolute;inset-inline-end:28px;bottom:26px;width:118px;height:118px;border-radius:50%;border:2px solid rgba(160,40,30,.55);color:rgba(160,40,30,.7);display:grid;place-content:center;text-align:center;font-weight:600;font-size:13px;line-height:1.3;transform:rotate(-14deg)}
+#d4 .stamp b{font-size:20px}
+#d4 .sign{display:flex;justify-content:space-between;gap:20px;margin-top:30px;padding-top:30px;font-size:14px;color:#6c665d}
+#d4 .sign span{flex:1;border-top:1px solid rgba(17,18,20,.4);padding-top:6px}
+
+/* ---------------- D5 counter ---------------- */
+#d5{background:linear-gradient(180deg,#e9e5dd,#d6d1c6);color:var(--ink);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:4vw;align-items:center}
+#d5 .counter{position:relative}
+#d5 .counter img{width:100%;filter:drop-shadow(0 30px 40px rgba(50,45,35,.3))}
+#d5 .sign{background:#0f1012;color:var(--steel);padding:30px 28px;display:grid;gap:14px;box-shadow:0 30px 60px rgba(40,35,25,.35);max-width:380px;aspect-ratio:148/210}
+#d5 .sign b{font-weight:600;font-size:30px;line-height:1.15}
+#d5 .sign .p{margin-top:auto;font-weight:200;font-size:54px;line-height:1}
+#d5 .sign .p small{font-size:18px;font-weight:400;color:var(--mute)}
+#d5 .sign .try{border:1px solid var(--line);border-radius:99px;padding:.35em 1em;justify-self:start;font-size:15px}
+
+/* ---------------- D6 campaign ---------------- */
+#d6{background:var(--g0)}
+#d6 .strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4vw var(--pad) 26px;scrollbar-width:thin;scrollbar-color:var(--g3) transparent}
+#d6 .strip>*{flex:none;scroll-snap-align:center;width:min(360px,72vw);border-radius:6px;overflow:hidden;background:var(--g2)}
+#d6 .strip img,#d6 .strip video{width:100%;height:auto;display:block}
+#d6 .strip .tall{width:min(300px,62vw)}
+#d6 .ctl{display:flex;gap:10px;padding:0 var(--pad)}
+
+/* ---------------- E1 order ---------------- */
+#e1{background:var(--bone);color:var(--ink)}
+#e1 .tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:4vw;border-top:2px solid var(--ink)}
+#e1 .tier{padding:26px 22px 30px;border-inline-start:1px solid rgba(17,18,20,.18);display:grid;gap:6px;align-content:start}
+#e1 .tier:first-child{border:0;padding-inline-start:0}
+#e1 .tier small{font-size:15px;color:var(--inkm)}
+#e1 .tier b{font-weight:200;font-size:clamp(48px,5.6vw,96px);line-height:1;white-space:nowrap}
+#e1 .tier .m{font-weight:600;font-size:16px}
+#e1 .tier.hl{background:var(--ink);color:var(--bone);padding-inline:22px}
+#e1 .tier.hl small{color:#a19c92}
+#e1 .contact{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4vw;align-items:end;margin-top:6vw}
+#e1 .phone{font-weight:200;font-size:clamp(44px,6vw,104px);line-height:1;direction:ltr;text-align:left;white-space:nowrap}
+
+/* ---------------- E2 final ---------------- */
+#e2{background:radial-gradient(70% 60% at 50% 40%,#1c1e22,var(--g0) 70%);display:grid}
+#e2 canvas{position:absolute;inset:0;width:100%;height:100%}
+#e2 .copy{position:relative;z-index:2;align-self:end;text-align:center;padding:0 var(--pad) 8vh;pointer-events:none}
+.foot{background:#070809;padding:40px var(--pad);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+.foot b{color:var(--steel);font-weight:600}
+
+/* ---------------- motion off ---------------- */
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* ---------------- 900px and down ---------------- */
+@media (max-width:900px){
+  #a1 .copy{grid-template-columns:1fr}
+  #a1 .side{grid-column:1;justify-items:start;text-align:start}
+  .chips{justify-content:flex-start}
+  #a2 .clean,#a4,#b4,#b5,#b8,#c3,#c5,#d3 .calc,#d4,#d5,#c6 .grid{grid-template-columns:1fr}
+  #a2 .clean{align-content:center}
+  #a4 .shot{min-height:50vh;order:-1}
+  #b1 .copy{grid-template-columns:1fr}
+  #b1 .count{text-align:start}
+  #b6 .rows{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #b6 .rows button:nth-child(3){border-inline-start:0}
+  #b6 .rows button{border-top:1px solid var(--line);min-height:150px}
+  #c4{grid-template-columns:1fr}
+  #c4 .col{min-height:70svh}
+  #d1 .pts,#e1 .tiers{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #d1 .pts div:nth-child(3),#e1 .tier:nth-child(3){border-inline-start:0;padding-inline-start:0}
+  #d1 .pts div{padding-bottom:22px}
+  #d2 .dd{grid-template-columns:1fr}
+  #c2 .facts{grid-template-columns:1fr}
+  #c2 .facts div{border-inline-start:0;border-top:1px solid var(--line)}
+  #e1 .contact{grid-template-columns:1fr}
+  #d3 .out{order:-1}
+  #a2 .ui .hint{display:none}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .nav .mark span{display:none}
+  #a3{grid-template-columns:1fr}
+  #a3 .half{min-height:60svh;padding-bottom:90px}
+  #a3 .half:nth-of-type(2){text-align:start;padding-top:200px}
+  #a3 .prod{top:60svh;width:92vw;transform:translate(-50%,-50%)}
+  #b2 .scene{aspect-ratio:16/12}
+  #c1 .call{width:180px}
+  #c1 .call b{font-size:15px}
+  #e1 .tier.hl{padding-inline:14px}
+}
+
+</style>
+</head>
+<body>
+<div class="prog"><i id="progbar"></i></div>
+<header class="nav">
+  <a class="mark" href="#a1"><b>سابوونی ستیل</b><span>STAINLESS STEEL · ODOR BAR</span></a>
+  <div class="navb">
+    <button id="openPanel" type="button" aria-controls="panel">بەشەکان</button>
+    <button id="fsBtn" type="button">پڕ شاشە</button>
+  </div>
+</header>
+
+<aside class="panel" id="panel" aria-label="Presenter">
+  <header><b>پێشکەشکردن</b><button class="btn" id="closePanel" type="button">داخستن</button></header>
+  <div class="body">
+    <p class="sm">بەشێک بشارەوە، ئەم وێبسایتە لەم ئامێرەدا لەبیری دەمێنێت. <span class="en inl">Hide what you don't need; this browser remembers it.</span></p>
+    <div id="plist"></div>
+    <h4>ژمارەی تەلەفۆن بۆ بەشی داواکاری <span class="en inl">Phone shown in the order section</span></h4>
+    <div class="field"><input id="phoneIn" type="tel" inputmode="tel" autocomplete="off" placeholder="0770 123 4567"></div>
+    <h4>ڕێکخستن <span class="en inl">Options</span></h4>
+    <div class="prow"><span></span><span>بەشە شاراوەکان کاڵ نیشان بدە <span class="en">show hidden, faded</span></span><label class="sw"><input type="checkbox" id="showHidden"><span></span></label></div>
+    <div class="prow"><span></span><span>هەموو بەشەکان دەربخەرەوە <span class="en">show everything again</span></span><button class="btn" id="resetAll" type="button">ڕیسێت</button></div>
+    <h4>کلیلەکان <span class="en inl">Keys</span></h4>
+    <p class="keys"><kbd>↓</kbd> <kbd>Space</kbd> بەشی دواتر · <kbd>↑</kbd> پێشوو · <kbd>P</kbd> ئەم لیستە · <kbd>F</kbd> پڕ شاشە</p>
+  </div>
+</aside>
+
+<main id="main">
+
+<!-- ================= HERO VARIANTS ================= -->
+<section class="sec full" id="a1" data-code="A1" data-group="hero" data-name="ستیل، سێ ڕەهەندی" data-en="Hero · 3D steel">
+  <span class="badge">A1 · Hero · 3D steel</span>
+  <div class="ghost" aria-hidden="true">ستیل</div>
+  <canvas class="stage3d" id="cvA1" aria-label="سابوونی ستیل و بنکەکەی"></canvas>
+  <span class="hint"><i></i>ڕایبکێشە بۆ سووڕاندن <span class="en inl">drag to turn</span></span>
+  <div class="copy">
+    <h1 class="big">بۆنەکە دەڕوات.<br>ستیلەکە دەمێنێت.<span class="en">The smell leaves. The steel stays.</span></h1>
+    <div class="side">
+      <p class="sig"><b>ستیل</b><i>·</i><b>ئاوی سارد</b><i>·</i><b>سی چرکە</b></p>
+      <p class="lead">سابوونێک لە ستیلی زەنگنەگرتوو. بۆ بۆن، نەک بۆ کەف.<span class="en">A soap made of stainless steel. For smell, not for foam.</span></p>
+      <div class="chips"><span>بێ کیمیاوی</span><span>بێ عەتر</span><span>هەرگیز تەواو نابێت</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec full" id="a2" data-code="A2" data-group="hero" data-name="بۆنەکە بسڕەوە" data-en="Hero · wipe the odour off">
+  <span class="badge">A2 · Hero · wipe the odour off</span>
+  <div class="clean">
+    <div>
+      <h2 class="big">سی چرکە.<br>ئاوی سارد.<br>ستیل.<span class="en">Thirty seconds. Cold water. Steel.</span></h2>
+    </div>
+    <img src="assets/hero.webp" alt="سابوونی ستیل لەسەر بنکە ڕەشەکەی" width="2000" height="1019">
+  </div>
+  <canvas class="fog" id="cvA2"></canvas>
+  <img class="tool" id="toolA2" src="assets/side.webp" alt="" aria-hidden="true">
+  <div class="ui">
+    <span class="hint"><i></i>بە ستیلەکە بیسڕەوە <span class="en inl">wipe it with the steel</span></span>
+    <span class="meter">بۆن: <b id="meterA2">١٠٠٪</b></span>
+    <button class="btn" id="resetA2" type="button">دووبارە</button>
+  </div>
+</section>
+
+<section class="sec full" id="a3" data-code="A3" data-group="hero" data-name="دوای / پێش" data-en="Hero · after / before split">
+  <span class="badge">A3 · Hero · after / before split</span>
+  <div class="half">
+    <p class="w word" id="a3w1">دوای سیر.</p>
+    <p class="en word" id="a3e1">After garlic.</p>
+  </div>
+  <div class="half">
+    <p class="w word" id="a3w2">پێش تۆقە.</p>
+    <p class="en word" id="a3e2">Before the handshake.</p>
+  </div>
+  <img class="prod" id="a3prod" src="assets/hero.webp" alt="سابوونی ستیل" width="2000" height="1019">
+  <div class="cyc" id="a3cyc"></div>
+</section>
+
+<section class="sec full" id="a4" data-code="A4" data-group="hero" data-name="ئەمە عەتر نییە" data-en="Hero · the anti-perfume">
+  <span class="badge">A4 · Hero · the anti-perfume</span>
+  <div class="zero" aria-hidden="true">0</div>
+  <div class="lab">
+    <h2 class="big">ئەمە عەتر نییە.<br>پێچەوانەکەیەتی.<span class="en">Not a perfume. The opposite of one.</span></h2>
+    <p class="lead">عەتر بۆنێک دەخاتە سەر بۆنێک. ئەم پارچە ستیلە هیچ ناخاتە سەر دەستت.<span class="en">Perfume puts a smell on top of a smell. This piece of steel puts nothing on your hands.</span></p>
+    <div class="label">
+      <div><span>ناو</span><b>سابوونی ستیل</b></div>
+      <div><span>بۆن</span><b>هیچ</b></div>
+      <div><span>پێکهاتە</span><b>ستیلی زەنگنەگرتوو</b></div>
+      <div><span>بەکارهێنان</span><b>ئاوی سارد · سی چرکە</b></div>
+      <div><span>تەمەن</span><b>تەواو نابێت</b></div>
+    </div>
+  </div>
+  <div class="shot"><img src="assets/wet.webp" alt="سابوونی ستیل بە دڵۆپی ئاوەوە" width="2000" height="1374"></div>
+</section>
+
+<!-- ================= SHOCK / PROBLEM ================= -->
+<section class="sec full" id="b1" data-code="B1" data-group="shock" data-name="شوێنپەنجەی سیر" data-en="Shock · you leave garlic prints">
+  <span class="badge">B1 · Shock · you leave garlic prints</span>
+  <canvas id="cvB1"></canvas>
+  <img class="tool" id="toolB1" src="assets/side.webp" alt="" aria-hidden="true">
+  <div class="copy">
+    <h2 class="mid">هەرچییەک دەستی لێدەدەیت،<br>بۆنەکەی وەردەگرێت.<span class="en">Everything you touch takes the smell.</span></h2>
+    <p class="count"><b class="kd" id="countB1">٠</b><span>شت دەستت لێدا</span><span class="en">things touched</span></p>
+  </div>
+  <div class="done" id="doneB1"><p class="mid">پاک. بێ بۆن.<span class="en">Clean. No smell.</span></p></div>
+  <div class="ui">
+    <span class="hint" id="hintB1"><i></i>دەست بخەرە سەر ئەم ڕووە <span class="en inl">touch this surface, anywhere</span></span>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" id="wipeB1" type="button" aria-pressed="false">ستیلەکە هەڵبگرە</button>
+      <button class="btn" id="resetB1" type="button">دووبارە</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="b2" data-code="B2" data-group="shock" data-name="چرای نادیار" data-en="Shock · the UV torch">
+  <span class="badge">B2 · Shock · the UV torch</span>
+  <div class="copy">
+    <h2 class="mid">نایبینیت.<br>ئەوان بۆنی دەکەن.<span class="en">You can't see it. They can smell it.</span></h2>
+    <p class="lead" style="max-width:24em">چراکە بجوڵێنە. ئەمە ڕۆژێکە لە دوای خواردنێک کە سیری تێدابوو.<span class="en">Move the light. One day, after one meal with garlic in it.</span></p>
+  </div>
+  <div class="scene" id="sceneB2">
+    <svg viewBox="0 0 1600 720" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <!-- door edge + lever handle -->
+      <path d="M40 40 V700 M150 40 V700"/>
+      <rect x="86" y="300" width="34" height="120" rx="12"/>
+      <path d="M103 330 h-6 a10 10 0 0 0 0 20 h-80 a12 12 0 0 1 -12 -12 v0 a12 12 0 0 1 12 -12 h86"/>
+      <circle cx="103" cy="390" r="7"/>
+      <!-- light switch -->
+      <rect x="250" y="190" width="120" height="170" rx="14"/>
+      <rect x="290" y="232" width="40" height="86" rx="8"/>
+      <path d="M296 275 h28"/>
+      <!-- phone lying on counter -->
+      <path d="M0 560 H1600" stroke-width="1.4"/>
+      <rect x="440" y="470" width="300" height="80" rx="22" transform="skewX(-28)"/>
+      <rect x="452" y="480" width="276" height="60" rx="16" transform="skewX(-28)" stroke-width="1"/>
+      <!-- glass -->
+      <path d="M800 330 L816 548 a46 10 0 0 0 92 0 L924 330"/>
+      <ellipse cx="862" cy="330" rx="62" ry="13"/>
+      <path d="M810 450 a52 10 0 0 0 104 0" stroke-width="1.2"/>
+      <!-- fridge handle -->
+      <path d="M1010 40 V500 M1010 500 H1240 M1240 40 V500" stroke-width="1.4"/>
+      <rect x="1196" y="120" width="18" height="230" rx="9"/>
+      <path d="M1205 140 v-24 M1205 330 v24" stroke-width="1.4"/>
+      <!-- towel on rail -->
+      <path d="M1300 210 H1560"/>
+      <circle cx="1300" cy="210" r="6"/><circle cx="1560" cy="210" r="6"/>
+      <path d="M1340 210 c-6 90 4 180 -8 270 h150 c-8 -90 6 -180 0 -270"/>
+      <path d="M1344 440 h140" stroke-width="1"/>
+      <!-- tv remote on counter -->
+      <rect x="1120" y="520" width="200" height="34" rx="16" transform="skewX(-30)"/>
+    </svg>
+    <canvas id="cvB2"></canvas>
+  </div>
+  <div class="foot">
+    <p class="found">شوێنپەنجە دۆزرایەوە: <b class="kd" id="foundB2">٠</b> <span class="sm">لە ١٤</span></p>
+    <p class="sm">دەسک، سویچ، مۆبایل، پەرداخ، سەلاجە، خاولی، ڕیمۆت</p>
+  </div>
+</section>
+
+<section class="sec" id="b3" data-code="B3" data-group="shock" data-name="ئاسانسۆر" data-en="Shock · the lift (scroll)">
+  <span class="badge">B3 · Shock · the lift</span>
+  <div class="stick">
+    <div class="inside">
+      <h2 class="big">یان سی چرکە<br>لەژێر ئاوی سارد.<span class="en">Or thirty seconds under cold water.</span></h2>
+      <img src="assets/bar.webp" alt="سابوونی ستیل" width="2000" height="1171">
+    </div>
+    <div class="door l" id="doorL"></div><div class="door r" id="doorR"></div>
+    <canvas class="haze2" id="cvB3"></canvas>
+    <div class="ontext" id="liftText">
+      <p class="mid">سی چرکە لە ئاسانسۆر،<br>بە بۆنی ماسییەوە.<span class="en">Thirty seconds in a lift, smelling of fish.</span></p>
+      <p class="l2" id="liftL2">هەموو کەس دەیزانێت. کەس هیچ ناڵێت.<span class="en">Everyone knows. Nobody says a word.</span></p>
+    </div>
+    <div class="floor"><span></span><b class="kd" id="floorN">١</b></div>
+  </div>
+</section>
+
+<section class="sec full pad" id="b4" data-code="B4" data-group="shock" data-name="نامەکە" data-en="Shock · the chat">
+  <span class="badge">B4 · Shock · the chat</span>
+  <div class="copy">
+    <h2 class="big">بۆنەکە پێش تۆ دەگاتە ماڵەوە.<span class="en">The smell gets home before you do.</span></h2>
+    <p class="lead">ئەوەی پێی دەڵێی «بۆنی خواردن»، ئەوانی تر پێی دەڵێن «لێم دوور بکەوە».<span class="en">What you call the smell of dinner, they call keep away from me.</span></p>
+    <button class="btn" id="replayB4" type="button" style="justify-self:start">دووبارە نیشانی بدە</button>
+  </div>
+  <div class="phone" aria-label="نموونەی نامە">
+    <div class="scr">
+      <div class="bar"><span>19:58</span><span>●●● ▮</span></div>
+      <div class="who"><i>ش</i><div><b>شیلان</b><small>ئێستا ئۆنلاینە</small></div></div>
+      <div class="msgs" id="msgsB4"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec full pad" id="b5" data-code="B5" data-group="shock" data-name="١٩:٥٨ لە بەر دەرگا" data-en="Shock · 19:58 at the door (hold)">
+  <span class="badge">B5 · Shock · 19:58 at the door</span>
+  <div>
+    <p class="clock kd" id="clockB5">19:58<small>:00</small></p>
+    <div class="note" id="noteB5"><i></i><div><b>دایکم</b>گەیشتینە بەر دەرگا.</div></div>
+    <p class="lead" style="margin-top:28px">ماسیت پاک کرد. سیرت هاڕی. میوانەکان لە بەر دەرگان.<span class="en">You cleaned the fish. You crushed the garlic. The guests are at the door.</span></p>
+  </div>
+  <div class="hold">
+    <div class="ring" id="ringB5" role="button" tabindex="0" aria-label="دابگرە">
+      <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" stroke="rgba(230,233,236,.12)" stroke-width="1.4" fill="none"/><circle id="arcB5" cx="50" cy="50" r="47" stroke="#e6e8ea" stroke-width="1.8" fill="none" stroke-dasharray="295.3" stroke-dashoffset="295.3" stroke-linecap="round"/></svg>
+      <img src="assets/top.webp" alt="" width="2000" height="1335">
+      <span class="t kd" id="secB5">٣٠</span>
+    </div>
+    <p>بیگرە، وەک ئەوەی لەژێر ئاودا بیشۆیت.<span class="en">Press and hold, as if rinsing under the tap.</span></p>
+    <div class="odor"><span>بۆنی دەستت</span><div><i id="odorB5"></i></div></div>
+  </div>
+  <div class="win" id="winB5">
+    <p class="big">بەخێربێن.<span class="en">Welcome in.</span></p>
+    <p class="lead" style="margin:18px auto 26px">سی چرکەت هەبوو. بەس بوو.<span class="en">You had thirty seconds. It was enough.</span></p>
+    <button class="btn" id="resetB5" type="button" style="justify-self:center">دووبارە</button>
+  </div>
+</section>
+
+<section class="sec full pad" id="b6" data-code="B6" data-group="shock" data-name="کامیان؟" data-en="Shock · pick your smell">
+  <span class="badge">B6 · Shock · pick your smell</span>
+  <canvas id="cvB6"></canvas>
+  <div class="head">
+    <h2 class="big">کامیان ئەمڕۆ<br>لەسەر دەستتە؟<span class="en">Which one is on your hands today?</span></h2>
+    <span class="hint"><i></i>یەکێکیان هەڵبژێرە <span class="en inl">pick one</span></span>
+  </div>
+  <p class="say mid" id="sayB6" aria-live="polite">&nbsp;</p>
+  <div class="rows" id="rowsB6">
+    <button type="button" data-k="garlic" aria-pressed="false"><b>سیر</b><span class="en">Garlic</span></button>
+    <button type="button" data-k="onion" aria-pressed="false"><b>پیاز</b><span class="en">Onion</span></button>
+    <button type="button" data-k="fish" aria-pressed="false"><b>ماسی</b><span class="en">Fish</span></button>
+    <button type="button" data-k="soap" aria-pressed="false"><b>سابوون</b><span class="en">Ordinary soap</span></button>
+  </div>
+</section>
+
+<section class="sec" id="b7" data-code="B7" data-group="shock" data-name="تۆقە" data-en="Shock · the handshake (scroll)">
+  <span class="badge">B7 · Shock · the handshake</span>
+  <div class="stick">
+    <p class="t1 big" id="b7t1">تۆقە.<span class="en">A handshake.</span></p>
+    <div class="fp a" id="fpA" style="background-image:url(assets/fpbig0.webp)"></div>
+    <div class="fp b" id="fpB" style="background-image:url(assets/fpbig1.webp);--m:url(assets/fpbig1.webp)"><div class="tint" id="tintB" style="--m:url(assets/fpbig1.webp)"></div></div>
+    <p class="t2 mid" id="b7t2">بۆنەکەش دەگوازرێتەوە.<span class="en">The smell goes with it.</span></p>
+  </div>
+</section>
+
+<section class="sec full pad" id="b8" data-code="B8" data-group="shock" data-name="هەناسە" data-en="Shock · breathe in (pairs with the live demo)">
+  <span class="badge">B8 · Shock · breathe in</span>
+  <div class="orb" aria-hidden="true"><i></i><i></i><i></i><span id="breathB8">هەناسە بدە</span></div>
+  <div style="display:grid;gap:26px">
+    <h2 class="big">دەستت بهێنە<br>بەر لووتت.<span class="en">Bring your hand to your nose.</span></h2>
+    <p class="lead">هەناسەیەکی قووڵ. ئەوە بۆنی ڕۆژەکەتە. ئێستا سی چرکە، ئاوی سارد و ستیل، دواتر دووبارە بۆنی بکە.<span class="en">One deep breath. That is the smell of your day. Now thirty seconds, cold water and steel, then smell again.</span></p>
+  </div>
+</section>
+
+<!-- ================= PRODUCT ================= -->
+<section class="sec" id="c1" data-code="C1" data-group="product" data-name="پێکهاتەکان" data-en="Product · exploded view (scroll)">
+  <span class="badge">C1 · Product · exploded view</span>
+  <div class="stick">
+    <canvas id="cvC1" aria-label="سابوون و بنکەکە جیا دەکرێنەوە"></canvas>
+    <div class="ttl"><h2 class="mid">دوو پارچە. هیچی تر.<span class="en">Two pieces. Nothing else.</span></h2></div>
+    <div id="callsC1"></div>
+    <div class="pg" id="pgC1"></div>
+  </div>
+</section>
+
+<section class="sec full" id="c2" data-code="C2" data-group="product" data-name="بیسووڕێنە" data-en="Product · turntable, dry or wet">
+  <span class="badge">C2 · Product · turntable</span>
+  <div class="top">
+    <h2 class="big">سارد. قورس. لووس.<span class="en">Cold. Heavy. Smooth.</span></h2>
+    <div class="ctl">
+      <div class="seg" id="segC2" role="group" aria-label="شێوە">
+        <button type="button" data-v="base" aria-pressed="true">لەسەر بنکە</button>
+        <button type="button" data-v="bar" aria-pressed="false">بەتەنها</button>
+        <button type="button" data-v="wet" aria-pressed="false">تەڕ</button>
+      </div>
+    </div>
+  </div>
+  <div class="view" id="viewC2"><canvas id="cvC2" aria-label="سابوونی ستیل، بیسووڕێنە"></canvas></div>
+  <div class="facts">
+    <div><b>ناتوێتەوە</b><span class="sm">وەک سابوون بچووک نابێتەوە</span><span class="en">Never wears down like soap</span></div>
+    <div><b>بەسەرچوونی نییە</b><span class="sm">لە ڕەفەی دوکاندا خراپ نابێت</span><span class="en">No expiry date on the shelf</span></div>
+    <div><b>بێ بۆن، بێ کیمیاوی</b><span class="sm">هیچ شتێک لەسەر پێست بەجێناهێڵێت</span><span class="en">Leaves nothing on the skin</span></div>
+  </div>
+</section>
+
+<section class="sec full pad" id="c3" data-code="C3" data-group="product" data-name="تێبینییەکانی بۆن" data-en="Product · fragrance notes: none">
+  <span class="badge">C3 · Product · fragrance notes: none</span>
+  <div class="bottle"><img src="assets/bar.webp" alt="سابوونی ستیل" width="2000" height="1171"></div>
+  <div>
+    <h2 class="mid">تێبینییەکانی بۆن<span class="en">Fragrance notes</span></h2>
+    <div class="pyr" style="margin-top:30px">
+      <div><span>تێبینیی سەرەوە <span class="en inl">top</span></span><b>هیچ</b></div>
+      <div><span>تێبینیی دڵ <span class="en inl">heart</span></span><b>هیچ</b></div>
+      <div><span>تێبینیی بنەڕەت <span class="en inl">base</span></span><b>هیچ</b></div>
+    </div>
+    <div class="stats">
+      <p><b>سفر</b><span class="sm">بڵاوبوونەوەی بۆن</span><span class="en">sillage</span></p>
+      <p><b>∞</b><span class="sm">تەمەنی پارچەکە، نەک بۆنەکە</span><span class="en">lifespan of the bar, not the scent</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="c4" data-code="C4" data-group="product" data-name="سێ هەنگاو" data-en="Product · how to use">
+  <span class="badge">C4 · Product · how to use</span>
+  <div class="col">
+    <svg viewBox="0 0 300 300" fill="none" stroke="#e6e8ea" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+      <path d="M110 40 h80 v26 h-80z M150 66 v30 M120 96 h60 a10 10 0 0 1 10 10 v10 h-80 v-10 a10 10 0 0 1 10 -10z"/>
+      <path class="stream" d="M150 130 V290" stroke="#a8cad6" stroke-width="10"/>
+      <path class="stream" d="M138 135 V290" stroke="#a8cad6" stroke-width="2" style="animation-delay:-.3s"/>
+      <path class="stream" d="M162 135 V290" stroke="#a8cad6" stroke-width="2" style="animation-delay:-.6s"/>
+    </svg>
+    <div><h3>ئاوی سارد<span class="en">Cold water</span></h3><p class="sm" style="margin-top:8px">دەستەکانت تەڕ بکە. ئاوی گەرم پێویست نییە.</p></div>
+  </div>
+  <div class="col">
+    <svg viewBox="0 0 300 300" fill="none" stroke="#e6e8ea" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+      <path d="M40 210 c30 -10 60 -40 90 -46 c30 -6 70 4 110 -10 M60 240 c40 0 80 -10 120 -6 c30 3 60 -6 90 -20" stroke-opacity=".6"/>
+      <g class="rub"><ellipse cx="150" cy="150" rx="70" ry="46" fill="#1d2024"/><ellipse cx="150" cy="150" rx="70" ry="46"/><path d="M100 140 c30 -16 70 -18 100 -4" stroke-opacity=".5"/></g>
+      <path d="M70 110 l-12 -10 M230 110 l12 -10 M150 82 v-16" stroke="#a8cad6"/>
+    </svg>
+    <div><h3>وەک سابوون<span class="en">Rub it like soap</span></h3><p class="sm" style="margin-top:8px">ستیلەکە بە پەنجە و ناو لەپ و نینۆکەکانتدا بهێنە.</p></div>
+  </div>
+  <div class="col">
+    <svg viewBox="0 0 300 300" fill="none" stroke="#111214" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+      <circle cx="150" cy="160" r="100" stroke-opacity=".25"/>
+      <path d="M150 60 a100 100 0 0 1 0 200" stroke-width="5"/>
+      <path d="M150 40 v-16 M132 24 h36"/>
+      <text x="150" y="180" text-anchor="middle" font-size="64" font-weight="200" fill="#111214" stroke="none" font-family="IBM Plex Sans Arabic">٣٠</text>
+    </svg>
+    <div><h3>سی چرکە<span class="en">Thirty seconds</span></h3><p class="sm" style="margin-top:8px;color:#4f5559">ئیتر بۆنی بکە. هیچ.</p></div>
+  </div>
+</section>
+
+<section class="sec full pad" id="c5" data-code="C5" data-group="product" data-name="چۆن کار دەکات" data-en="Product · how it works, honestly">
+  <span class="badge">C5 · Product · how it works</span>
+  <div class="copy">
+    <h2 class="mid">چۆن کار دەکات؟<span class="en">How does it work?</span></h2>
+    <p class="lead">بۆنی سیر و پیاز لە پێکهاتەی گۆگردییەوە دێت. کیمیاناسان دەڵێن ئەم پێکهاتانە دەکرێت بە توێژاڵی ئۆکسیدی کرۆمی سەر ستیلەوە بلکێن، لە جیاتی پێستت.<span class="en">Garlic and onion smell comes from sulphur compounds. Chemists suggest these may bind to the chromium oxide layer on the steel instead of your skin.</span></p>
+    <p class="honest">ئەمە ڕوونکردنەوەیەکی لۆجیکییە، نەک لێکۆڵینەوەیەکی یەکلاکەرەوە. بۆیە باشترین بەڵگە تاقیکردنەوەیە، لەسەر دەستی خۆت، ئێستا.<span class="en">A plausible explanation, not a settled study. So the best proof is a test on your own hands, now.</span></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn solid" id="goC5" type="button">ستیلەکە نزیک بکەرەوە</button><a class="btn" href="#c6">تاقیکردنەوەکە</a></div>
+  </div>
+  <div class="fig" id="figC5"><canvas id="cvC5"></canvas><span class="lbl k">پێست · گۆگرد <span class="en inl">skin · sulphur</span></span><span class="lbl s">ستیل · ئۆکسیدی کرۆم <span class="en inl">steel · chromium oxide</span></span></div>
+</section>
+
+<section class="sec full pad" id="c6" data-code="C6" data-group="product" data-name="تاقیکردنەوە لە کۆبوونەوەدا" data-en="Product · live test (meeting tool)">
+  <span class="badge">C6 · Product · live test</span>
+  <h2 class="big">با ئێستا تاقی بکەینەوە.<span class="en">Let's test it, right now.</span></h2>
+  <div class="grid">
+    <div>
+      <p class="timer kd" id="timerC6">١٠<small>چرکە</small></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px">
+        <button class="btn" id="startC6" type="button" style="background:var(--ink);color:var(--bone)">دەست پێبکە</button>
+        <button class="btn" id="skipC6" type="button">هەنگاوی دواتر</button>
+        <button class="btn" id="resetC6" type="button">لە سەرەتاوە</button>
+      </div>
+    </div>
+    <div>
+      <div class="steps" id="stepsC6">
+        <div class="step on"><i>١</i><div><b>سیر لە هەردوو لەپت بدە</b><span class="sm">١٠ چرکە</span><span class="en">Rub garlic on both palms · 10 s</span></div><span></span></div>
+        <div class="step"><i>٢</i><div><b>چەپ: تەنها ئاو. ڕاست: ئاو و ستیل</b><span class="sm">٣٠ چرکە</span><span class="en">Left: water only. Right: water and steel · 30 s</span></div><span></span></div>
+        <div class="step"><i>٣</i><div><b>کەسێکی تر، چاو داخراو، بۆنی هەردووکیان دەکات</b><span class="en">Someone else, eyes closed, smells both hands</span></div><span></span></div>
+      </div>
+      <div class="vote" id="voteC6">
+        <button class="btn" type="button" data-v="steel">دەستی ستیل پاکترە</button>
+        <button class="btn" type="button" data-v="water">دەستی ئاو پاکترە</button>
+        <button class="btn" type="button" data-v="same">جیاوازی نییە</button>
+      </div>
+      <div class="tally" id="tallyC6"></div>
+      <p class="sm" style="margin-top:12px">ئەنجامەکان تەنها لەم ئامێرەدا تۆمار دەکرێن. <span class="en inl">Results are kept on this device only.</span> <button class="btn" id="clearC6" type="button" style="min-height:36px;padding:0 .9em;font-size:13px">سڕینەوە</button></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHOLESALE ================= -->
+<section class="sec pad" id="d1" data-code="D1" data-group="trade" data-name="کەس نەیبینیوە" data-en="Trade · nobody here has seen it">
+  <span class="badge">D1 · Trade · nobody here has seen it</span>
+  <h2 class="big">لە سلێمانی<br>کەس نەیبینیوە.<span class="en">Nobody in Sulaymaniyah has seen one.</span></h2>
+  <div class="pts">
+    <div><b>دەوەستن و دەپرسن</b><span class="sm">«ئەمە چییە؟» باشترین دەستپێکی فرۆشتنە.</span><span class="en">Customers stop and ask. That question sells it.</span></div>
+    <div><b>بەسەر ناچێت</b><span class="sm">نە دەتوێتەوە، نە خراپ دەبێت. کۆگاکەت بێ مەترسییە.</span><span class="en">No expiry, no spoilage. Safe stock.</span></div>
+    <div><b>شوێنی کەم</b><span class="sm">١٠ دانە لە سینییەکی بچووکدا، لە تەنیشت شوێنی پارەدان.</span><span class="en">Ten pieces fit one small tray by the till.</span></div>
+    <div><b>دیارییەکی جیاواز</b><span class="sm">لە قوتووی ڕەشدا، بۆ ماڵی نوێ و بووک.</span><span class="en">Boxed and giftable, for new homes and brides.</span></div>
+  </div>
+  <div class="tray"><img src="assets/tray.webp" alt="١٠ دانە سابوونی ستیل لە سینییەکدا" width="2000" height="345"></div>
+</section>
+
+<section class="sec pad" id="d2" data-code="D2" data-group="trade" data-name="کێ دەیکڕێت" data-en="Trade · who buys it">
+  <span class="badge">D2 · Trade · who buys it</span>
+  <h2 class="mid">کێ دەیکڕێت؟<span class="en">Who buys it?</span></h2>
+  <div class="list" id="listD2"></div>
+</section>
+
+<section class="sec pad" id="d3" data-code="D3" data-group="trade" data-name="قازانجەکەت" data-en="Trade · margin calculator">
+  <span class="badge">D3 · Trade · margin calculator</span>
+  <h2 class="big">قازانجەکەت بژمێرە.<span class="en">Work out your margin.</span></h2>
+  <div class="calc">
+    <div class="inp">
+      <div>
+        <label for="qtyD3">چەند دانە؟ <span class="en inl">How many pieces?</span></label>
+        <div class="qty"><b class="kd" id="qtyOut">٢٠</b><span>دانە</span></div>
+        <input id="qtyD3" type="range" min="6" max="150" step="1" value="20" aria-describedby="tierOut">
+      </div>
+      <div>
+        <label>نرخی فرۆشتن بە کڕیار <span class="en inl">Your shelf price</span></label>
+        <div class="seg" id="retailD3" role="group">
+          <button type="button" data-v="7000" aria-pressed="true">٧٬٠٠٠</button>
+          <button type="button" data-v="6500" aria-pressed="false">٦٬٥٠٠</button>
+          <button type="button" data-v="6000" aria-pressed="false">٦٬٠٠٠</button>
+        </div>
+        <p class="sm" style="margin-top:10px">نرخی پێشنیارکراو ٧٬٠٠٠ دینارە، لە ٦٬٠٠٠ کەمتر نا.<span class="en">Recommended 7,000 IQD; please not below 6,000.</span></p>
+      </div>
+      <div class="ladder" id="ladderD3"></div>
+    </div>
+    <div class="out" aria-live="polite">
+      <div class="profit"><span class="sm">قازانجی تۆ <span class="en inl">your profit</span></span><b class="kd" id="profitOut">٦٠٬٠٠٠</b><span class="sm">دینار</span></div>
+      <div class="rowsx">
+        <div><span>جۆری مامەڵە</span><b id="tierOut">کۆفرۆشی، نەقد</b></div>
+        <div><span>نرخی تۆ بۆ هەر دانەیەک</span><b class="kd" id="unitOut">٤٬٠٠٠</b></div>
+        <div><span>قازانج لە هەر دانەیەک</span><b class="kd" id="marginOut">٣٬٠٠٠</b></div>
+        <div><span>کۆی پارەی کڕین</span><b class="kd" id="costOut">٨٠٬٠٠٠</b></div>
+        <div><span>کۆی فرۆشتن</span><b class="kd" id="revOut">١٤٠٬٠٠٠</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec full pad" id="d4" data-code="D4" data-group="trade" data-name="مەرجەکان" data-en="Trade · the terms, as an agreement">
+  <span class="badge">D4 · Trade · the terms</span>
+  <div style="display:grid;gap:24px">
+    <h2 class="big">هیچ مەترسییەک<br>بۆ تۆ نییە.<span class="en">No risk on your side.</span></h2>
+    <p class="lead">یەکەم جار پارە نادەیت. تەنها ئەوەی فرۆشرا دەیدەیت.<span class="en">The first time you pay nothing up front. You pay only for what sells.</span></p>
+  </div>
+  <div class="paper">
+    <h3>ڕێککەوتنی دوکان</h3><span class="sm" style="color:#6c665d">Shop agreement</span>
+    <ol>
+      <li><div>یەکەم سەردان: ٦ بۆ ١٠ دانە بە ئەمانەت. تەنها پارەی ئەوە دەدەیت کە فرۆشرا، ٤٬٥٠٠ بۆ هەر دانەیەک.<span class="en">First visit: 6–10 pieces on consignment. Pay only for what sells, 4,500 each.</span></div></li>
+      <li><div>نیشانەیەکی سەر مێز و دانەیەکی تاقیکردنەوە بەخۆڕایی.<span class="en">A counter sign and one free tester bar.</span></div></li>
+      <li><div>دوای ٧ ڕۆژ دێمەوە بۆ ژماردن و پڕکردنەوە.<span class="en">I come back after 7 days to count and restock.</span></div></li>
+      <li><div>ئەگەر هیچی نەفرۆشرا، دوای ١٤ ڕۆژ دەیبەمەوە. هیچ زیانێک ناکەیت.<span class="en">Nothing sold after 14 days? I take it back. You lose nothing.</span></div></li>
+      <li><div>نرخی فرۆشتن: ٧٬٠٠٠ دینار، لە ٦٬٠٠٠ کەمتر نا.<span class="en">Shelf price 7,000 IQD, not below 6,000.</span></div></li>
+      <li><div>دوای یەکەم پڕکردنەوە: نەقد، ٢٠ دانە بە ٤٬٠٠٠، ٥٠ دانە بە ٣٬٥٠٠.<span class="en">After the first restock: cash, 20 at 4,000, 50 at 3,500.</span></div></li>
+    </ol>
+    <div class="sign"><span>دوکان</span><span>فرۆشیار</span></div>
+    <div class="stamp" aria-hidden="true"><div><b>بێ</b><br>مەترسی</div></div>
+  </div>
+</section>
+
+<section class="sec full pad" id="d5" data-code="D5" data-group="trade" data-name="لەسەر مێزی دوکان" data-en="Trade · the counter display">
+  <span class="badge">D5 · Trade · the counter display</span>
+  <div class="counter">
+    <h2 class="mid" style="margin-bottom:3vw">ئەمە لە تەنیشت شوێنی پارەدانەکەت.<span class="en">This, next to your till.</span></h2>
+    <img src="assets/pair.webp" alt="دوو سابوونی ستیل لەسەر بنکە" width="2000" height="666">
+  </div>
+  <div class="sign" aria-label="نیشانەی سەر مێز">
+    <span class="sm">نوێ</span>
+    <b>بۆنی سیر و پیاز و ماسی لە دەستت لادەبات.</b>
+    <span class="sm">ستیل · ئاوی سارد · سی چرکە</span>
+    <span class="try">تاقی بکەرەوە، بەخۆڕایی</span>
+    <p class="p kd">٧٬٠٠٠ <small>دینار</small></p>
+  </div>
+</section>
+
+<section class="sec pad" id="d6" data-code="D6" data-group="trade" data-name="ڕیکلامەکان" data-en="Trade · the campaign behind it" style="padding-inline:0">
+  <span class="badge">D6 · Trade · the campaign</span>
+  <div style="padding:0 var(--pad)">
+    <h2 class="big">ئێمە ڕیکلام دەکەین.<br>کڕیار دێت بۆ لای تۆ.<span class="en">We run the ads. Customers come to you.</span></h2>
+  </div>
+  <div class="strip" id="stripD6" tabindex="0" aria-label="ڕیکلامەکان"></div>
+  <div class="ctl"><button class="btn" id="prevD6" type="button" aria-label="پێشوو">→</button><button class="btn" id="nextD6" type="button" aria-label="دواتر">←</button></div>
+</section>
+
+<!-- ================= CLOSE ================= -->
+<section class="sec pad" id="e1" data-code="E1" data-group="close" data-name="داواکاری" data-en="Close · order and prices">
+  <span class="badge">E1 · Close · order and prices</span>
+  <h2 class="big">بە ٦ دانە دەست پێبکە.<span class="en">Start with six.</span></h2>
+  <div class="tiers">
+    <div class="tier hl"><small>٦ بۆ ١٠ دانە · بە ئەمانەت</small><b class="kd">٤٬٥٠٠</b><span class="m">پارە دوای فرۆشتن</span><span class="en">6–10 · consignment, pay when sold</span></div>
+    <div class="tier"><small>١٠ بۆ ١٩ دانە · نەقد</small><b class="kd">٤٬٥٠٠</b><span class="m">قازانج ٢٬٥٠٠ لە دانەیەک</span><span class="en">10–19 · cash · 2,500 margin</span></div>
+    <div class="tier"><small>٢٠ بۆ ٤٩ دانە · نەقد</small><b class="kd">٤٬٠٠٠</b><span class="m">قازانج ٣٬٠٠٠ لە دانەیەک</span><span class="en">20–49 · cash · 3,000 margin</span></div>
+    <div class="tier"><small>٥٠ دانە و زیاتر · نەقد</small><b class="kd">٣٬٥٠٠</b><span class="m">قازانج ٣٬٥٠٠ لە دانەیەک</span><span class="en">50+ · cash · 3,500 margin</span></div>
+  </div>
+  <p class="sm" style="margin-top:14px">نرخەکان بە دینارن، بۆ هەر دانەیەک لەگەڵ بنکە و قوتوو. پارێزگاکانی تر: کەمترین ٢٠ دانە بە ٤٬٠٠٠.<span class="en">Prices in IQD per piece, with base and box. Other provinces: minimum 20 at 4,000.</span></p>
+  <div class="contact">
+    <div><p class="sm">پەیوەندی و واتسئاپ <span class="en inl">Call or WhatsApp</span></p><p class="phone" id="phoneOut">0770 123 4567</p><p class="sm" id="phoneNote">ژمارەی نموونەیە، لە لیستی بەشەکان بیگۆڕە.<span class="en">Sample number; set yours in the sections panel.</span></p></div>
+    <img src="assets/top.webp" alt="" width="2000" height="1335" style="width:min(340px,60vw)">
+  </div>
+</section>
+
+<section class="sec full" id="e2" data-code="E2" data-group="close" data-name="کۆتایی" data-en="Close · final, steel under water">
+  <span class="badge">E2 · Close · final</span>
+  <canvas id="cvE2" aria-label="سابوونی ستیل لەژێر ئاودا"></canvas>
+  <div class="copy">
+    <h2 class="big">دوای سیر.<br>پێش هەموو شتێک.<span class="en">After garlic. Before everything else.</span></h2>
+    <p class="sig" style="justify-content:center;margin-top:22px"><b>ستیل</b><i>·</i><b>ئاوی سارد</b><i>·</i><b>سی چرکە</b></p>
+  </div>
+</section>
+
+</main>
+<footer class="foot"><span><b>سابوونی ستیل</b> · ستیلی زەنگنەگرتوو لەگەڵ بنکەی ڕەش و قوتوو</span><span id="footPhone" dir="ltr"></span></footer>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
+{
+// ---------------------------------------------------------------------------
+// The product, rebuilt in 3D: a brushed stainless bar and its black base.
+// Assumes THREE is in scope. Everything procedural: no photos, no models.
+// ---------------------------------------------------------------------------
+const P3 = (() => {
+  const rand = (s => () => (s = s * 16807 % 2147483647) / 2147483647)(7);
+
+  // ---------- textures -------------------------------------------------------
+  function brushed(size = 1024) {
+    const c = document.createElement('canvas'); c.width = c.height = size;
+    const g = c.getContext('2d');
+    g.fillStyle = 'rgb(128,128,128)'; g.fillRect(0, 0, size, size);
+    for (let i = 0; i < size * 11; i++) {
+      const y = rand() * size, x = rand() * size, len = 40 + rand() * size * 0.7;
+      const v = Math.round(128 + (rand() - 0.5) * 90);
+      g.strokeStyle = `rgba(${v},${v},${v},${0.08 + rand() * 0.22})`;
+      g.lineWidth = 0.4 + rand() * 1.3;
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x + len, y + (rand() - 0.5) * 1.2); g.stroke();
+      if (x + len > size) { g.beginPath(); g.moveTo(x - size, y); g.lineTo(x + len - size, y); g.stroke(); }
+    }
+    const t = new THREE.CanvasTexture(c);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.anisotropy = 8; t.repeat.set(1.6, 1.6);
+    return t;
+  }
+
+  // droplets as a normal map (for the wet look) – elongated domes, a few big ones
+  function droplets(size = 1024, n = 520, seed = 3) {
+    let s = seed * 9973 + 1;
+    const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+    const nx = new Float32Array(size * size), ny = new Float32Array(size * size), mask = new Float32Array(size * size);
+    for (let i = 0; i < n; i++) {
+      const big = r() < 0.07;
+      const R = big ? 14 + r() * 26 : 2 + r() ** 2 * 12;
+      const ax = R * (0.8 + r() * 0.5), ay = R * (0.8 + r() * 0.6);
+      const cx = r() * size, cy = r() * size, rot = r() * Math.PI;
+      const cr = Math.cos(rot), sr = Math.sin(rot), m = Math.ceil(Math.max(ax, ay)) + 1;
+      for (let yy = -m; yy <= m; yy++) for (let xx = -m; xx <= m; xx++) {
+        const u = (xx * cr + yy * sr) / ax, v = (-xx * sr + yy * cr) / ay, d = u * u + v * v;
+        if (d >= 1) continue;
+        const px = ((Math.round(cx + xx) % size) + size) % size, py = ((Math.round(cy + yy) % size) + size) % size;
+        const k = py * size + px;
+        // dome normal in local frame, rotated back
+        const f = 0.85 * (1 - Math.pow(d, 4) * 0.6);
+        const gu = u * f, gv = v * f;
+        nx[k] = gu * cr - gv * sr; ny[k] = gu * sr + gv * cr; mask[k] = 1;
+      }
+    }
+    const c = document.createElement('canvas'); c.width = c.height = size;
+    const g = c.getContext('2d'), img = g.createImageData(size, size), d = img.data;
+    for (let k = 0; k < size * size; k++) {
+      let x = Math.max(-0.95, Math.min(0.95, nx[k])), y = Math.max(-0.95, Math.min(0.95, ny[k]));
+      const z = Math.sqrt(Math.max(0.05, 1 - x * x - y * y));
+      d[k * 4] = (x * 0.5 + 0.5) * 255; d[k * 4 + 1] = (-y * 0.5 + 0.5) * 255; d[k * 4 + 2] = (z * 0.5 + 0.5) * 255; d[k * 4 + 3] = 255;
+    }
+    g.putImageData(img, 0, 0);
+    const t = new THREE.CanvasTexture(c);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    return t;
+  }
+
+  function softShadow() {
+    const c = document.createElement('canvas'); c.width = c.height = 256;
+    const g = c.getContext('2d'), gr = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+    gr.addColorStop(0, 'rgba(0,0,0,0.85)'); gr.addColorStop(0.45, 'rgba(0,0,0,0.45)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+    return new THREE.CanvasTexture(c);
+  }
+
+  // ---------- environment: a dark product studio with soft boxes --------------
+  function studio(renderer, mood = 'dark') {
+    const pm = new THREE.PMREMGenerator(renderer);
+    const sc = new THREE.Scene();
+    const dark = mood === 'dark';
+    sc.background = new THREE.Color(dark ? 0x1a1c20 : 0x8e8c88);
+    const box = new THREE.Mesh(new THREE.BoxGeometry(24, 24, 24),
+      new THREE.MeshBasicMaterial({ color: dark ? 0x202226 : 0x7d7b77, side: THREE.BackSide }));
+    sc.add(box);
+    const panel = (w, h, pos, k, col = 0xffffff) => {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
+        new THREE.MeshBasicMaterial({ color: new THREE.Color(col).multiplyScalar(k), side: THREE.DoubleSide }));
+      m.position.set(...pos); m.lookAt(0, 0, 0); sc.add(m);
+    };
+    panel(16, 8, [0, 10, 1], 4.2);                 // top soft box
+    panel(3, 14, [-10, 2, 3], 3.0);                // left strip
+    panel(2.2, 14, [10, 2, -3], 2.2, 0xe9f1f6);    // right strip, cool
+    panel(18, 4, [0, -1, -10], 1.3, 0xdde6ec);     // low back bounce
+    panel(12, 5, [2, 3, 10], 1.9, 0xfff3e8);       // front card
+    panel(10, 3, [0, 0.5, 10], 0.9);               // low front fill
+    panel(30, 30, [0, -11.5, 0], dark ? 0.08 : 0.5, 0x9a9a9a); // floor
+    const t = pm.fromScene(sc, 0.035).texture;
+    pm.dispose();
+    return t;
+  }
+
+  // ---------- geometry ---------------------------------------------------------
+  // The bar: a superellipsoid – oval in plan, domed on top, flatter underneath.
+  const BAR = { A: 1.0, B: 0.69, Ct: 0.28, Cb: 0.19, e: 0.64, n: 2.1 };
+  function barGeometry(o = BAR, seg = 200, rings = 120) {
+    const pos = [], uv = [], idx = [];
+    const sp = (x, p) => Math.sign(x) * Math.pow(Math.abs(x), p);
+    for (let i = 0; i <= rings; i++) {
+      // denser near the rim (phi ~ 0)
+      const t = i / rings, phi = Math.PI / 2 - Math.PI * t;
+      const s = Math.sin(phi), c = Math.cos(phi);
+      const r = Math.pow(Math.abs(c), o.e), y = sp(s, o.e) * (s > 0 ? o.Ct : o.Cb);
+      for (let j = 0; j <= seg; j++) {
+        const th = j / seg * Math.PI * 2;
+        const x = o.A * sp(Math.cos(th), 2 / o.n) * r, z = o.B * sp(Math.sin(th), 2 / o.n) * r;
+        pos.push(x, y, z);
+        uv.push(x / (2 * o.A) + 0.5, (z + y * 1.1) / (2 * o.A) + 0.5);
+      }
+    }
+    for (let i = 0; i < rings; i++) for (let j = 0; j < seg; j++) {
+      const a = i * (seg + 1) + j, b = a + seg + 1;
+      idx.push(a, a + 1, b, b, a + 1, b + 1);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    g.setIndex(idx); g.computeVertexNormals();
+    return g;
+  }
+
+  // The base: an oval dish with a foot, a rounded rim, a recessed floor and a
+  // thumb notch scooped out of the front wall.
+  const BASE = { A: 1.17, B: 0.86, H: 0.36, floor: 0.11, notch: 0.15, notchW: 0.5 };
+  function baseGeometry(o = BASE, seg = 240) {
+    const rimAt = th => {
+      let d = Math.atan2(Math.sin(th - Math.PI / 2), Math.cos(th - Math.PI / 2));
+      const k = Math.abs(d) < o.notchW ? 0.5 + 0.5 * Math.cos(Math.PI * d / o.notchW) : 0;
+      return o.H - o.notch * k * k * (3 - 2 * k);
+    };
+    const prof = H => [
+      [0.0, o.floor], [0.5, o.floor], [0.86, o.floor], [0.895, o.floor + 0.008], [0.91, o.floor + 0.03],
+      [0.915, H - 0.035], [0.925, H - 0.012], [0.945, H - 0.002], [0.965, H], [0.985, H - 0.008],
+      [0.997, H - 0.026], [1.0, H - 0.05], [1.0, 0.075], [0.997, 0.058], [0.982, 0.05], [0.978, 0.04],
+      [0.978, 0.012], [0.972, 0.002], [0.95, 0.0], [0.5, 0.0], [0.0, 0.0]];
+    const P = prof(o.H).length, pos = [], uv = [], idx = [];
+    for (let j = 0; j <= seg; j++) {
+      const th = j / seg * Math.PI * 2, H = rimAt(th), pr = prof(H);
+      const cx = Math.cos(th) * o.A, cz = Math.sin(th) * o.B;
+      pr.forEach(([s, y], i) => { pos.push(cx * s, y, cz * s); uv.push(j / seg * 6, i / P); });
+    }
+    for (let j = 0; j < seg; j++) for (let i = 0; i < P - 1; i++) {
+      const a = j * P + i, b = a + P;
+      idx.push(a, b, a + 1, a + 1, b, b + 1);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    g.setIndex(idx); g.computeVertexNormals();
+    return g;
+  }
+
+  // ---------- materials ------------------------------------------------------
+  let _brush = null, _drops = null, _shadow = null;
+  function steelMaterial({ wet = 0 } = {}) {
+    _brush ||= brushed(); _drops ||= droplets();
+    const m = new THREE.MeshPhysicalMaterial({
+      color: 0xd4d7da, metalness: 1, roughness: 0.78,
+      roughnessMap: _brush, bumpMap: _brush, bumpScale: 0.25,
+      
+      clearcoat: wet, clearcoatRoughness: 0.03, clearcoatNormalMap: _drops,
+      clearcoatNormalScale: new THREE.Vector2(1.6, 1.6), envMapIntensity: 1.15,
+    });
+    return m;
+  }
+  function baseMaterial() {
+    _brush ||= brushed();
+    return new THREE.MeshPhysicalMaterial({
+      color: 0x0e0e10, roughness: 0.55, metalness: 0, clearcoat: 0.3, clearcoatRoughness: 0.35,
+      sheen: 0.25, sheenRoughness: 0.8, sheenColor: 0x404448, envMapIntensity: 0.9,
+    });
+  }
+
+  // ---------- assembled product ------------------------------------------------
+  // returns { group, bar, base, steel, shadow, setLift(t), setWet(k) }
+  function product({ withBase = true, wet = 0, shadow = true } = {}) {
+    const group = new THREE.Group();
+    const steel = steelMaterial({ wet });
+    const bar = new THREE.Mesh(barGeometry(), steel);
+    const barPivot = new THREE.Group(); barPivot.add(bar);
+    group.add(barPivot);
+    let base = null, hole = null;
+    if (withBase) {
+      base = new THREE.Group();
+      const dish = new THREE.Mesh(baseGeometry(), baseMaterial());
+      hole = new THREE.Mesh(new THREE.CircleGeometry(0.055, 40), new THREE.MeshBasicMaterial({ color: 0x000000 }));
+      hole.rotation.x = -Math.PI / 2; hole.position.y = BASE.floor + 0.002; hole.scale.set(1, 1.3, 1);
+      base.add(dish, hole); group.add(base);
+    }
+    let sh = null;
+    if (shadow) {
+      _shadow ||= softShadow();
+      sh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: _shadow, transparent: true, depthWrite: false }));
+      sh.rotation.x = -Math.PI / 2; sh.position.y = 0.001; sh.scale.set(3.1, 2.4, 1);
+      group.add(sh);
+    }
+    const restY = withBase ? BASE.floor + BAR.Cb + 0.004 : BAR.Cb;
+    barPivot.position.y = restY;
+    return {
+      group, bar, barPivot, base, steel, shadow: sh, restY,
+      setWet(k) { steel.clearcoat = k; steel.roughness = 0.78 - 0.1 * k; },
+    };
+  }
+
+  // ---------- a stage: renderer + camera + scene that only runs on screen -------
+  const stages = [];
+  function stage(canvas, { fov = 28, mood = 'dark', exposure = 1.0, maxDpr = 2 } = {}) {
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: false });
+    renderer.setClearColor(0x000000, 0);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = exposure;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    const scene = new THREE.Scene();
+    scene.environment = studio(renderer, mood);
+    const camera = new THREE.PerspectiveCamera(fov, 1, 0.05, 100);
+    const st = { renderer, scene, camera, canvas, visible: false, tick: null, w: 1, h: 1, t0: performance.now(), dirty: true };
+    const resize = () => {
+      const r = canvas.getBoundingClientRect();
+      const w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height));
+      if (w === st.w && h === st.h) return;
+      st.w = w; st.h = h;
+      renderer.setPixelRatio(Math.min(maxDpr, window.devicePixelRatio || 1));
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h; camera.updateProjectionMatrix();
+      st.onResize && st.onResize(w, h);
+    };
+    st.resize = resize;
+    const ro = new ResizeObserver(resize); ro.observe(canvas);
+    const io = new IntersectionObserver(es => es.forEach(e => { st.visible = e.isIntersecting; }), { rootMargin: '120px' });
+    io.observe(canvas);
+    resize();
+    stages.push(st);
+    return st;
+  }
+  function loop(now) {
+    for (const st of stages) {
+      if (!st.visible) continue;
+      st.resize();
+      st.tick && st.tick((now - st.t0) / 1000);
+      st.renderer.render(st.scene, st.camera);
+    }
+    requestAnimationFrame(loop);
+  }
+  let started = false;
+  function start() { if (!started) { started = true; requestAnimationFrame(loop); } }
+
+  return { product, stage, start, studio, BAR, BASE, steelMaterial, barGeometry };
+})();
+
+// ---------------------------------------------------------------------------
+// Site behaviour. Every section initialises on its own, so one failure
+// never blanks the rest.
+// ---------------------------------------------------------------------------
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const KD = '٠١٢٣٤٥٦٧٨٩';
+const ku = v => String(v).replace(/\d/g, d => KD[d]);
+const kuN = v => ku(Math.round(v).toLocaleString('en-US')).replace(/,/g, '٬');
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const sstep = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('ss_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('ss_' + k, JSON.stringify(v)); } catch (e) { } },
+};
+const safe = (name, fn) => { try { fn(); } catch (e) { console.error('[' + name + ']', e); } };
+
+// frame loop for 2D scenes, only while on screen
+const loops = [];
+function onFrame(el, fn) {
+  const o = { el, fn, vis: false };
+  new IntersectionObserver(es => es.forEach(e => { o.vis = e.isIntersecting; }), { rootMargin: '80px' }).observe(el);
+  loops.push(o); return o;
+}
+let lastT = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
+  for (const o of loops) if (o.vis) { try { o.fn(now / 1000, dt); } catch (e) { console.error(e); o.vis = false; } }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// size a canvas to its box
+function fit(cv, scale = 1, maxDpr = 2) {
+  const r = cv.getBoundingClientRect(), dpr = Math.min(maxDpr, devicePixelRatio || 1) * scale;
+  const w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; return { w, h, k: dpr, changed: true }; }
+  return { w, h, k: dpr, changed: false };
+}
+// progress through a tall sticky section, 0..1
+function stickyP(sec) {
+  const r = sec.getBoundingClientRect();
+  return clamp(-r.top / Math.max(1, r.height - innerHeight));
+}
+function loadImg(src) { return new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; }); }
+const FP = Promise.all([0, 1, 2, 3, 4, 5].map(i => loadImg('assets/fp' + i + '.png')));
+function tinted(img, col) {
+  const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+  const g = c.getContext('2d'); g.drawImage(img, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = col; g.fillRect(0, 0, c.width, c.height);
+  return c;
+}
+// a smooth value-noise for drifting haze
+const N2 = (() => { const p = new Uint8Array(512); let s = 9; for (let i = 0; i < 256; i++) p[i] = i; for (let i = 255; i > 0; i--) { s = s * 16807 % 2147483647; const j = s % (i + 1); [p[i], p[j]] = [p[j], p[i]]; } for (let i = 0; i < 256; i++) p[i + 256] = p[i];
+  const f = t => t * t * (3 - 2 * t);
+  return (x, y) => { const X = Math.floor(x) & 255, Y = Math.floor(y) & 255, xf = x - Math.floor(x), yf = y - Math.floor(y);
+    const a = p[p[X] + Y] / 255, b = p[p[X + 1] + Y] / 255, c = p[p[X] + Y + 1] / 255, d = p[p[X + 1] + Y + 1] / 255;
+    return lerp(lerp(a, b, f(xf)), lerp(c, d, f(xf)), f(yf)); }; })();
+
+// the odour as a texture: a greasy, sulphurous haze
+function hazeTexture(w, h, seed = 1, dense = 1) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d');
+  let s = seed * 7919 + 3; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+  g.fillStyle = `rgba(48,42,16,${0.93 * dense})`; g.fillRect(0, 0, w, h);
+  const cols = ['200,180,72', '143,125,31', '230,214,120', '96,84,26', '170,150,60'];
+  for (let i = 0; i < 70; i++) {
+    const x = r() * w, y = r() * h, rad = (0.08 + r() * 0.35) * Math.max(w, h);
+    const gr = g.createRadialGradient(x, y, 0, x, y, rad);
+    const col = cols[Math.floor(r() * cols.length)];
+    gr.addColorStop(0, `rgba(${col},${0.10 + r() * 0.22})`); gr.addColorStop(1, `rgba(${col},0)`);
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  }
+  g.globalCompositeOperation = 'overlay';
+  for (let i = 0; i < 260; i++) {           // greasy smears
+    g.save(); g.translate(r() * w, r() * h); g.rotate((r() - 0.5) * 0.8);
+    g.fillStyle = `rgba(${r() > 0.5 ? '255,240,170' : '30,26,8'},${0.04 + r() * 0.07})`;
+    g.beginPath(); g.ellipse(0, 0, 20 + r() * 160, 2 + r() * 10, 0, 0, Math.PI * 2); g.fill(); g.restore();
+  }
+  g.globalCompositeOperation = 'source-over';
+  return c;
+}
+
+// ---------------------------------------------------------------- A1 hero 3D
+safe('A1', () => {
+  const cv = $('#cvA1'); if (!cv) return;
+  const st = P3.stage(cv, { fov: 24 });
+  const p = P3.product(); st.scene.add(p.group);
+  let rotY = -0.5, vel = 0.12, drag = false, lx = 0, tiltX = 0, tiltT = 0, lastMove = 0;
+  st.onResize = (w, h) => {
+    const a = w / h, d = a < 0.8 ? 11 : a < 1.2 ? 7.4 : 6.5;
+    st.camera.position.set(0, d * 0.4, d); st.camera.lookAt(0, a < 0.8 ? -0.5 : -0.42, 0);
+    p.group.position.x = a > 1.2 ? -Math.min(1.5, (a - 1) * 1.5) : 0;
+  };
+  st.onResize(st.w, st.h);
+  cv.addEventListener('pointerdown', e => { drag = true; lx = e.clientX; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => {
+    const r = cv.getBoundingClientRect(); tiltT = ((e.clientY - r.top) / r.height - 0.5) * 0.35; lastMove = performance.now();
+    if (drag) { const dx = e.clientX - lx; lx = e.clientX; vel = dx * 0.006; rotY += vel; }
+  });
+  const up = () => { drag = false; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  cv.style.touchAction = 'pan-y';
+  st.tick = t => {
+    if (!drag) { vel = lerp(vel, RM ? 0 : 0.0035, 0.04); rotY += vel; }
+    tiltX = lerp(tiltX, tiltT, 0.06);
+    p.group.rotation.set(tiltX * 0.6, rotY, 0);
+    p.barPivot.position.y = p.restY + 0.2 + (RM ? 0 : Math.sin(t * 1.1) * 0.035);
+    p.barPivot.rotation.set(-0.14 + Math.sin(t * 0.7) * 0.03, 0, 0.06 + Math.sin(t * 0.9) * 0.025);
+  };
+});
+
+// ---------------------------------------------------------------- A2 odour wipe
+safe('A2', () => {
+  const sec = $('#a2'), cv = $('#cvA2'), tool = $('#toolA2'), meter = $('#meterA2');
+  const g = cv.getContext('2d');
+  let tex = null, mask = null, mg = null, W = 0, H = 0, K = 1, left = 1, fade = 1, last = null, frameN = 0;
+  const S = 0.6; // render scale
+  function build() {
+    const f = fit(cv, S, 1); W = f.w; H = f.h; K = f.k;
+    tex = hazeTexture(W + 80, H + 80, 4);
+    const tg = tex.getContext('2d');
+    // the line itself, printed into the smell
+    const big = Math.min(W * 0.085, H * 0.16);
+    tg.textAlign = 'center'; tg.direction = 'rtl';
+    tg.fillStyle = 'rgba(244,236,196,.92)';
+    tg.font = `600 ${big}px 'IBM Plex Sans Arabic', sans-serif`;
+    const lines = W < 700 * S ? ['دەستت', 'بۆنی سیر دەدات.'] : ['دەستت بۆنی سیر دەدات.'];
+    lines.forEach((l, i) => tg.fillText(l, (W + 80) / 2, (H + 80) * 0.44 + (i - (lines.length - 1) / 2) * big * 1.15));
+    tg.font = `300 ${Math.max(15 * S, big * 0.26)}px 'IBM Plex Sans Arabic', sans-serif`; tg.direction = 'ltr';
+    tg.fillStyle = 'rgba(244,236,196,.6)';
+    tg.fillText('Your hand smells of garlic.', (W + 80) / 2, (H + 80) * 0.44 + big * (lines.length * 0.6 + 0.35));
+    mask = document.createElement('canvas'); mask.width = W; mask.height = H; mg = mask.getContext('2d');
+    reset();
+  }
+  function reset() { if (!mg) return; mg.globalCompositeOperation = 'source-over'; mg.fillStyle = '#fff'; mg.fillRect(0, 0, W, H); left = 1; fade = 1; meter.textContent = ku(100) + '٪'; }
+  function wipe(x, y) {
+    const r = Math.max(70, Math.min(W, H) * 0.11 / S) * K;
+    const pts = last ? Math.ceil(Math.hypot(x - last[0], y - last[1]) / (r * 0.3)) : 1;
+    mg.globalCompositeOperation = 'destination-out';
+    for (let i = 1; i <= pts; i++) {
+      const px = last ? lerp(last[0], x, i / pts) : x, py = last ? lerp(last[1], y, i / pts) : y;
+      const gr = mg.createRadialGradient(px, py, 0, px, py, r);
+      gr.addColorStop(0, 'rgba(0,0,0,.9)'); gr.addColorStop(0.6, 'rgba(0,0,0,.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      mg.fillStyle = gr; mg.beginPath(); mg.arc(px, py, r, 0, Math.PI * 2); mg.fill();
+    }
+    last = [x, y];
+  }
+  let down = false;
+  cv.addEventListener('pointerdown', e => { down = true; last = null; cv.setPointerCapture(e.pointerId); move(e); });
+  cv.addEventListener('pointerup', () => { down = false; last = null; });
+  cv.addEventListener('pointerleave', () => { tool.style.opacity = 0; last = null; });
+  function move(e) {
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    tool.style.left = x + 'px'; tool.style.top = y + 'px'; tool.style.opacity = fade > 0.02 ? 1 : 0;
+    if (down || e.pointerType === 'mouse') wipe(x * K, y * K);
+  }
+  cv.addEventListener('pointermove', move);
+  $('#resetA2').addEventListener('click', reset);
+  new ResizeObserver(() => { if (document.fonts) document.fonts.ready.then(build); else build(); }).observe(sec);
+  onFrame(sec, t => {
+    if (!tex) return;
+    g.clearRect(0, 0, W, H);
+    if (fade <= 0.001) { cv.style.pointerEvents = 'none'; return; }
+    cv.style.pointerEvents = '';
+    const ox = RM ? 40 : 40 + Math.sin(t * 0.21) * 30, oy = RM ? 40 : 40 + Math.cos(t * 0.17) * 24;
+    g.globalAlpha = fade;
+    g.drawImage(tex, -ox, -oy);
+    if (!RM) { // slow breathing blobs, so the smell feels alive
+      for (let i = 0; i < 5; i++) {
+        const x = W * (0.5 + 0.45 * Math.sin(t * 0.13 + i * 1.7)), y = H * (0.5 + 0.4 * Math.cos(t * 0.11 + i * 2.3)), rr = Math.max(W, H) * 0.25;
+        const gr = g.createRadialGradient(x, y, 0, x, y, rr); gr.addColorStop(0, 'rgba(210,190,80,.16)'); gr.addColorStop(1, 'rgba(210,190,80,0)');
+        g.fillStyle = gr; g.fillRect(0, 0, W, H);
+      }
+    }
+    g.globalAlpha = 1;
+    g.globalCompositeOperation = 'destination-in'; g.drawImage(mask, 0, 0); g.globalCompositeOperation = 'source-over';
+    if (++frameN % 20 === 0 && fade === 1) {
+      const sm = document.createElement('canvas'); sm.width = 64; sm.height = 36;
+      const sg = sm.getContext('2d'); sg.drawImage(mask, 0, 0, 64, 36);
+      const d = sg.getImageData(0, 0, 64, 36).data; let a = 0; for (let i = 3; i < d.length; i += 4) a += d[i];
+      left = a / (64 * 36 * 255);
+      meter.textContent = ku(Math.round(left * 100)) + '٪';
+      if (left < 0.42) { fade = 0.999; meter.textContent = ku(0) + '٪'; }
+    }
+    if (fade < 1) fade = Math.max(0, fade - 0.025);
+  });
+});
+
+// ---------------------------------------------------------------- A3 after / before
+safe('A3', () => {
+  const pairs = [['دوای سیر.', 'پێش تۆقە.', 'After garlic.', 'Before the handshake.'], ['دوای ماسی.', 'پێش ئاسانسۆر.', 'After fish.', 'Before the lift.'],
+    ['دوای پیاز.', 'پێش میوان.', 'After onion.', 'Before the guests.'], ['دوای کەباب.', 'پێش کۆبوونەوە.', 'After kebab.', 'Before the meeting.']];
+  const sec = $('#a3'), cyc = $('#a3cyc'), els = ['#a3w1', '#a3w2', '#a3e1', '#a3e2'].map(s => $(s)), prod = $('#a3prod');
+  let i = 0, timer = 0;
+  cyc.innerHTML = pairs.map((p, j) => `<button type="button" aria-pressed="${j === 0}" aria-label="${p[2]}">${ku(j + 1)}</button>`).join('');
+  const show = j => {
+    i = j; els.forEach(e => e.classList.add('out'));
+    setTimeout(() => { els[0].textContent = pairs[j][0]; els[1].textContent = pairs[j][1]; els[2].textContent = pairs[j][2]; els[3].textContent = pairs[j][3]; els.forEach(e => e.classList.remove('out')); }, 300);
+    $$('button', cyc).forEach((b, k) => b.setAttribute('aria-pressed', k === j));
+  };
+  cyc.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; show($$('button', cyc).indexOf(b)); timer = 0; });
+  sec.addEventListener('pointermove', e => {
+    if (innerWidth < 600) return;
+    const r = sec.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+    prod.style.transform = `translate(calc(-50% + ${x * 30}px), calc(-38% + ${y * 20}px)) rotate(${x * 3}deg)`;
+  });
+  onFrame(sec, (t, dt) => { if (RM) return; timer += dt; if (timer > 3.2) { timer = 0; show((i + 1) % pairs.length); } });
+});
+
+// ---------------------------------------------------------------- B1 fingerprints you leave
+safe('B1', async () => {
+  const sec = $('#b1'), cv = $('#cvB1'), g = cv.getContext('2d'), tool = $('#toolB1');
+  const imgs = (await FP).filter(Boolean); if (!imgs.length) return;
+  const greasy = imgs.map(i => tinted(i, 'rgba(118,96,22,.62)'));
+  let P = null, pg = null, W = 0, H = 0, K = 1, count = 0, wiping = false, lastStamp = null, lastWipe = null, down = false;
+  const wisps = [];
+  const resize = () => {
+    const f = fit(cv); W = f.w; H = f.h; K = f.k;
+    const old = P; P = document.createElement('canvas'); P.width = W; P.height = H; pg = P.getContext('2d');
+    if (old) pg.drawImage(old, 0, 0, W, H);
+  };
+  new ResizeObserver(resize).observe(sec);
+  function stamp(x, y) {
+    const i = Math.floor(Math.random() * greasy.length), s = (70 + Math.random() * 40) * K / 300 * 1.25;
+    pg.save(); pg.translate(x, y); pg.rotate((Math.random() - 0.5) * 1.6);
+    const halo = pg.createRadialGradient(0, 0, 0, 0, 0, 120 * s);
+    halo.addColorStop(0, 'rgba(200,170,60,.20)'); halo.addColorStop(1, 'rgba(200,170,60,0)');
+    pg.fillStyle = halo; pg.beginPath(); pg.ellipse(0, 0, 130 * s, 160 * s, 0, 0, Math.PI * 2); pg.fill();
+    pg.drawImage(greasy[i], -150 * s, -200 * s, 300 * s, 380 * s);
+    pg.restore();
+    for (let k = 0; k < 3; k++) wisps.push({ x: x + (Math.random() - 0.5) * 40 * K, y: y - 30 * K, t: -k * 0.5, ph: Math.random() * 6 });
+    count++; $('#countB1').textContent = ku(count);
+    if (count === 6) { $('#hintB1').innerHTML = '<i></i>ئێستا ستیلەکە هەڵبگرە و بیسڕەوە <span class="en inl">now pick up the steel and wipe</span>'; $('#wipeB1').classList.add('solid'); }
+  }
+  function wipe(x, y) {
+    const r = 80 * K, n = lastWipe ? Math.ceil(Math.hypot(x - lastWipe[0], y - lastWipe[1]) / (r * 0.3)) : 1;
+    pg.globalCompositeOperation = 'destination-out';
+    for (let i = 1; i <= n; i++) {
+      const px = lastWipe ? lerp(lastWipe[0], x, i / n) : x, py = lastWipe ? lerp(lastWipe[1], y, i / n) : y;
+      const gr = pg.createRadialGradient(px, py, 0, px, py, r); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      pg.fillStyle = gr; pg.beginPath(); pg.arc(px, py, r, 0, Math.PI * 2); pg.fill();
+    }
+    pg.globalCompositeOperation = 'source-over'; lastWipe = [x, y];
+    for (const w of wisps) if (Math.hypot(w.x - x, w.y - y) < r * 1.4) w.t = 99;
+  }
+  function pos(e) { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left), (e.clientY - r.top)]; }
+  cv.addEventListener('pointerdown', e => { down = true; lastWipe = null; cv.setPointerCapture(e.pointerId); const [x, y] = pos(e); if (wiping) wipe(x * K, y * K); else { stamp(x * K, y * K); lastStamp = [x, y]; } });
+  cv.addEventListener('pointerup', () => { down = false; lastWipe = null; });
+  cv.addEventListener('pointerleave', () => { tool.style.display = 'none'; });
+  cv.addEventListener('pointermove', e => {
+    const [x, y] = pos(e);
+    if (wiping) { tool.style.display = 'block'; tool.style.left = x + 'px'; tool.style.top = y + 'px'; if (down || e.pointerType === 'mouse') wipe(x * K, y * K); return; }
+    if ((down || e.pointerType === 'mouse') && (!lastStamp || Math.hypot(x - lastStamp[0], y - lastStamp[1]) > (e.pointerType === 'mouse' && !down ? 190 : 110))) { stamp(x * K, y * K); lastStamp = [x, y]; }
+  });
+  const setWipe = on => { wiping = on; sec.classList.toggle('wiping', on); $('#wipeB1').setAttribute('aria-pressed', on); $('#wipeB1').textContent = on ? 'دەست' : 'ستیلەکە هەڵبگرە'; if (!on) tool.style.display = 'none'; };
+  $('#wipeB1').addEventListener('click', () => setWipe(!wiping));
+  $('#resetB1').addEventListener('click', () => { pg.clearRect(0, 0, W, H); wisps.length = 0; count = 0; $('#countB1').textContent = ku(0); setWipe(false); $('#doneB1').classList.remove('on'); $('#wipeB1').classList.remove('solid'); $('#hintB1').innerHTML = '<i></i>دەست بخەرە سەر ئەم ڕووە <span class="en inl">touch this surface, anywhere</span>'; });
+  let fn = 0;
+  onFrame(sec, (t, dt) => {
+    if (!P) return;
+    g.clearRect(0, 0, W, H); g.drawImage(P, 0, 0);
+    g.lineCap = 'round';
+    for (let i = wisps.length - 1; i >= 0; i--) {
+      const w = wisps[i]; w.t += dt * 0.5; if (w.t > 3) { wisps.splice(i, 1); continue; } if (w.t < 0) continue;
+      const a = Math.sin(Math.PI * w.t / 3) * 0.32, rise = w.t * 70 * K;
+      g.strokeStyle = `rgba(150,124,30,${a})`; g.lineWidth = 2.2 * K; g.beginPath();
+      for (let k = 0; k <= 14; k++) { const yy = w.y - rise - k * 7 * K, xx = w.x + Math.sin(k * 0.55 + t * 2 + w.ph) * (6 + k) * K; k ? g.lineTo(xx, yy) : g.moveTo(xx, yy); }
+      g.stroke();
+    }
+    if (wiping && count > 0 && ++fn % 30 === 0) {
+      const sm = document.createElement('canvas'); sm.width = 48; sm.height = 27; const sg = sm.getContext('2d'); sg.drawImage(P, 0, 0, 48, 27);
+      const d = sg.getImageData(0, 0, 48, 27).data; let a = 0; for (let i = 3; i < d.length; i += 4) a += d[i];
+      if (a < 48 * 27 * 1.2) { $('#doneB1').classList.add('on'); }
+    }
+  });
+});
+
+// ---------------------------------------------------------------- B2 UV torch
+safe('B2', async () => {
+  const scene = $('#sceneB2'), cv = $('#cvB2'), g = cv.getContext('2d');
+  const imgs = (await FP).filter(Boolean); if (!imgs.length) return;
+  const glow = imgs.map(i => tinted(i, 'rgb(226,208,96)'));
+  const spots = [[70, 335, 60, -0.4], [118, 360, 52, 0.3], [128, 520, 58, 0.1], [300, 255, 56, 0.2], [335, 300, 50, -0.3], [470, 505, 58, -0.6], [600, 498, 54, 0.5],
+    [838, 410, 60, 0.15], [890, 470, 54, -0.2], [1205, 190, 56, 0.1], [1203, 290, 52, -0.15], [1400, 330, 66, 0.4], [1452, 410, 60, -0.3], [1178, 534, 50, 0.9]];
+  const found = new Set();
+  let L = null, W = 0, H = 0, sc = 1, ox = 0, oy = 0, tx = 0.3, ty = 0.5, cx = 0.3, cy = 0.5, lastIn = 0;
+  function build() {
+    const f = fit(cv); W = f.w; H = f.h;
+    sc = Math.min(W / 1600, H / 720); ox = (W - 1600 * sc) / 2; oy = (H - 720 * sc) / 2;
+    L = document.createElement('canvas'); L.width = W; L.height = H; const lg = L.getContext('2d');
+    lg.shadowColor = 'rgba(230,212,100,.9)'; lg.shadowBlur = 14 * sc;
+    spots.forEach(([x, y, s, r], i) => {
+      lg.save(); lg.translate(ox + x * sc, oy + y * sc); lg.rotate(r);
+      const k = s * sc / 110; lg.drawImage(glow[i % glow.length], -150 * k, -200 * k, 300 * k, 380 * k); lg.restore();
+    });
+  }
+  new ResizeObserver(build).observe(scene);
+  scene.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width; ty = (e.clientY - r.top) / r.height; lastIn = performance.now(); });
+  scene.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width; ty = (e.clientY - r.top) / r.height; lastIn = performance.now(); });
+  onFrame(scene, t => {
+    if (!L) return;
+    if (performance.now() - lastIn > 2500 && !RM) { tx = 0.5 + 0.44 * Math.sin(t * 0.35); ty = 0.55 + 0.3 * Math.sin(t * 0.61); }
+    cx = lerp(cx, tx, 0.12); cy = lerp(cy, ty, 0.12);
+    const px = cx * W, py = cy * H, R = Math.max(W, H) * 0.13;
+    g.clearRect(0, 0, W, H);
+    // the beam itself
+    const beam = g.createRadialGradient(px, py, 0, px, py, R * 1.25);
+    beam.addColorStop(0, 'rgba(150,150,255,.13)'); beam.addColorStop(0.7, 'rgba(120,120,240,.05)'); beam.addColorStop(1, 'rgba(120,120,240,0)');
+    g.fillStyle = beam; g.fillRect(0, 0, W, H);
+    // prints, only inside the beam
+    g.save(); g.beginPath(); g.arc(px, py, R, 0, Math.PI * 2); g.clip();
+    g.drawImage(L, 0, 0);
+    g.globalCompositeOperation = 'destination-in';
+    const m = g.createRadialGradient(px, py, R * 0.35, px, py, R); m.addColorStop(0, 'rgba(0,0,0,1)'); m.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = m; g.fillRect(0, 0, W, H); g.restore();
+    g.globalCompositeOperation = 'source-over';
+    g.strokeStyle = 'rgba(170,170,255,.18)'; g.lineWidth = 1.5; g.beginPath(); g.arc(px, py, R, 0, Math.PI * 2); g.stroke();
+    spots.forEach(([x, y], i) => { if (Math.hypot(ox + x * sc - px, oy + y * sc - py) < R * 0.6) found.add(i); });
+    $('#foundB2').textContent = ku(found.size);
+  });
+});
+
+// ---------------------------------------------------------------- B3 the lift
+safe('B3', () => {
+  const sec = $('#b3'), dl = $('#doorL'), dr = $('#doorR'), txt = $('#liftText'), l2 = $('#liftL2'), fl = $('#floorN'), cv = $('#cvB3'), g = cv.getContext('2d');
+  let tex = null, W = 0, H = 0;
+  new ResizeObserver(() => { const f = fit(cv, 0.5, 1); W = f.w; H = f.h; tex = hazeTexture(W + 60, H + 60, 9, 0.75); }).observe(cv);
+  onFrame(sec, t => {
+    const p = stickyP(sec);
+    const floor = 1 + Math.min(6, Math.floor(sstep(0.05, 0.8, p) * 6.999));
+    fl.textContent = ku(floor);
+    const o = sstep(0.84, 0.97, p);
+    dl.style.transform = `translateX(${-o * 101}%)`; dr.style.transform = `translateX(${o * 101}%)`;
+    txt.style.opacity = 1 - sstep(0.8, 0.86, p);
+    l2.style.opacity = sstep(0.35, 0.5, p);
+    const k = sstep(0.08, 0.78, p) * (1 - o) * 0.85;
+    g.clearRect(0, 0, W, H);
+    if (tex && k > 0.01) {
+      g.globalAlpha = k;
+      // the smell seeps from the seam outwards
+      const spread = 0.12 + 0.88 * sstep(0.08, 0.7, p);
+      g.save(); g.beginPath(); g.rect(W / 2 - W * spread / 2, 0, W * spread, H); g.clip();
+      g.drawImage(tex, -30 + Math.sin(t * 0.3) * 20, -30 - (t * 8) % 30);
+      g.restore(); g.globalAlpha = 1;
+    }
+  });
+});
+
+// ---------------------------------------------------------------- B4 chat
+safe('B4', () => {
+  const sec = $('#b4'), box = $('#msgsB4');
+  const script = [['them', 'ئەمشەو چی لێدەنێیت؟'], ['me', 'ماسی و سیر.'], ['them', 'باشە.'], ['them', 'بەڵام دەستت لە من دوور بخەرەوە.'], ['me', 'شۆردمن!'], ['them', 'بە سابوون؟ هێشتا هەر بۆنی دێت.']];
+  let run = 0;
+  async function play() {
+    const id = ++run; box.innerHTML = '';
+    const wait = ms => new Promise(r => setTimeout(r, RM ? 0 : ms));
+    for (const [who, text] of script) {
+      await wait(500);
+      if (id !== run) return;
+      let typing = null;
+      if (who === 'them') { typing = document.createElement('div'); typing.className = 'm them typing on'; typing.innerHTML = '<i></i><i></i><i></i>'; box.appendChild(typing); await wait(900); if (id !== run) return; typing.remove(); }
+      const m = document.createElement('div'); m.className = 'm ' + who; m.textContent = text; box.appendChild(m);
+      requestAnimationFrame(() => m.classList.add('on'));
+      await wait(who === 'me' ? 700 : 400);
+    }
+    const s = document.createElement('div'); s.className = 'seen'; s.textContent = 'بینرا ٧:٥٩ ی ئێوارە'; box.appendChild(s);
+    requestAnimationFrame(() => { s.style.opacity = 1; });
+  }
+  let played = false;
+  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !played) { played = true; play(); } }), { threshold: 0.35 }).observe(sec);
+  $('#replayB4').addEventListener('click', play);
+});
+
+// ---------------------------------------------------------------- B5 19:58, hold to rinse
+safe('B5', () => {
+  const sec = $('#b5'), ring = $('#ringB5'), arc = $('#arcB5'), secs = $('#secB5'), odor = $('#odorB5'), win = $('#winB5'), clock = $('#clockB5'), note = $('#noteB5');
+  let prog = 0, hold = false, won = false, clockT = 0, started = false;
+  const on = e => { if (won) return; hold = true; ring.classList.add('down'); e && e.preventDefault(); };
+  const off = () => { hold = false; ring.classList.remove('down'); };
+  ring.addEventListener('pointerdown', e => { ring.setPointerCapture(e.pointerId); on(e); });
+  ring.addEventListener('pointerup', off); ring.addEventListener('pointercancel', off); ring.addEventListener('lostpointercapture', off);
+  ring.addEventListener('contextmenu', e => e.preventDefault());
+  ring.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') on(e); });
+  ring.addEventListener('keyup', off);
+  $('#resetB5').addEventListener('click', () => { prog = 0; won = false; win.classList.remove('on'); clockT = 0; });
+  onFrame(sec, (t, dt) => {
+    if (!started) { started = true; setTimeout(() => note.classList.add('on'), 1200); }
+    clockT += dt; const s = Math.floor(clockT) % 60;
+    clock.innerHTML = `${clockT >= 60 ? '19:59' : '19:58'}<small>:${String(s).padStart(2, '0')}</small>`;
+    if (!won) prog = clamp(prog + (hold ? dt / 6 : -dt / 24));
+    arc.setAttribute('stroke-dashoffset', (295.3 * (1 - prog)).toFixed(1));
+    secs.textContent = ku(Math.ceil(30 * (1 - prog)));
+    odor.style.width = (100 * (1 - prog)) + '%';
+    if (prog >= 1 && !won) { won = true; off(); win.classList.add('on'); }
+  });
+});
+
+// ---------------------------------------------------------------- B6 pick your smell
+safe('B6', () => {
+  const sec = $('#b6'), cv = $('#cvB6'), g = cv.getContext('2d'), say = $('#sayB6');
+  const O = {
+    garlic: { bg: '#2c2810', c: [210, 190, 84], ku: 'تا ئێوارە لەسەر دەستتە.', en: 'It stays on your hand until evening.' },
+    onion: { bg: '#2a1a24', c: [199, 154, 180], ku: 'دەچێتە ژێر نینۆکەکانت.', en: 'It gets under your nails.' },
+    fish: { bg: '#13232a', c: [143, 181, 179], ku: 'دوو جار بە سابوون شۆردت. هێشتا هەر ماوە.', en: 'Washed twice with soap. Still there.' },
+    soap: { bg: '#1d2024', c: [217, 221, 225], ku: 'بۆنی سابوونەکە دەڕوات. بۆنی سیرەکە دەمێنێت.', en: 'The soap smell goes. The garlic stays.' },
+  };
+  let cur = null, W = 0, H = 0, K = 1;
+  const parts = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), s: 0.4 + Math.random(), ph: Math.random() * 7 }));
+  const pick = k => {
+    cur = O[k]; sec.style.background = cur.bg;
+    say.innerHTML = ''; const a = document.createElement('span'); a.textContent = cur.ku; const b = document.createElement('span'); b.className = 'en'; b.textContent = cur.en; say.append(a, b);
+    $$('#rowsB6 button').forEach(x => x.setAttribute('aria-pressed', x.dataset.k === k));
+  };
+  $('#rowsB6').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b.dataset.k); });
+  pick('garlic');
+  new ResizeObserver(() => { const f = fit(cv, 0.6, 1); W = f.w; H = f.h; K = f.k; }).observe(cv);
+  onFrame(sec, (t, dt) => {
+    g.clearRect(0, 0, W, H); if (!cur || RM) return;
+    const [r, gg, b] = cur.c;
+    for (const p of parts) {
+      p.y -= dt * 0.03 * p.s; if (p.y < -0.2) { p.y = 1.1; p.x = Math.random(); }
+      const x = (p.x + Math.sin(t * 0.4 + p.ph) * 0.04 + (N2(p.x * 3, t * 0.2) - 0.5) * 0.1) * W, y = p.y * H, rad = (60 + 120 * p.s) * K;
+      const gr = g.createRadialGradient(x, y, 0, x, y, rad); gr.addColorStop(0, `rgba(${r},${gg},${b},.07)`); gr.addColorStop(1, `rgba(${r},${gg},${b},0)`);
+      g.fillStyle = gr; g.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+    }
+  });
+});
+
+// ---------------------------------------------------------------- B7 handshake
+safe('B7', () => {
+  const sec = $('#b7'), a = $('#fpA'), b = $('#fpB'), t1 = $('#b7t1'), t2 = $('#b7t2');
+  const ta = document.createElement('div'); ta.className = 'tint'; ta.style.setProperty('--m', 'url(assets/fpbig0.webp)'); a.appendChild(ta);
+  onFrame(sec, () => {
+    const p = stickyP(sec);
+    const m = sstep(0.0, 0.55, p), z = 1 + 1.8 * sstep(0.45, 1, p), sep = (1 - m) * 34 + 7 * (1 - sstep(0.5, 0.65, p));
+    a.style.transform = `translateX(${-sep}vw) rotate(${-12 + 8 * m}deg) scale(${z})`;
+    b.style.transform = `translateX(${sep}vw) rotate(${14 - 9 * m}deg) scale(${z})`;
+    ta.style.opacity = sstep(0.52, 0.8, p);
+    a.style.opacity = b.style.opacity = 1 - sstep(0.9, 1, p) * 0.5;
+    t1.style.opacity = 1 - sstep(0.35, 0.48, p);
+    t2.style.opacity = sstep(0.55, 0.7, p);
+  });
+});
+
+// ---------------------------------------------------------------- B8 breathe
+safe('B8', () => {
+  const sec = $('#b8'), lab = $('#breathB8');
+  onFrame(sec, t => { const c = t % 9; lab.textContent = c < 4 ? 'هەناسە بدە' : c < 5 ? 'ڕایبگرە' : 'بەرەڵای بکە'; });
+});
+
+// ---------------------------------------------------------------- C1 exploded
+safe('C1', () => {
+  const sec = $('#c1'), cv = $('#cvC1'), wrap = $('#callsC1'), pgEl = $('#pgC1');
+  const st = P3.stage(cv, { fov: 26 });
+  const p = P3.product(); st.scene.add(p.group);
+  const V = THREE.Vector3;
+  const C = [
+    { o: p.bar, at: new V(0.25, 0.28, 0.05), w: [0.06, 0.32], ku: 'ستیلی زەنگنەگرتووی ١٨/١٠', en: '18/10 stainless steel, as printed on the box' },
+    { o: p.bar, at: new V(-0.9, 0.05, 0.25), w: [0.2, 0.44], ku: 'ڕووی بڕاشکراو، بە شێوەی سابوون', en: 'Brushed finish, shaped like a bar of soap' },
+    { o: p.bar, at: new V(0.55, -0.12, -0.35), w: [0.34, 0.52], ku: 'بێ بۆن، بێ کیمیاوی، بێ هیچ چینێک', en: 'No scent, no chemicals, no coating' },
+    { o: p.base, at: new V(0, 0.115, 0), w: [0.52, 0.72], ku: 'کونی ئاو: وشک دەمێنێتەوە', en: 'A drain hole keeps it dry' },
+    { o: p.base, at: new V(0, 0.24, 0.86), w: [0.62, 0.84], ku: 'جێی پەنجە بۆ هەڵگرتنی', en: 'A thumb notch to lift it out' },
+    { o: p.base, at: new V(-1.12, 0.2, -0.2), w: [0.8, 1.01], ku: 'لە قاپشۆردا دەشۆرێت', en: 'Dishwasher safe, as printed on the box' },
+  ];
+  wrap.innerHTML = C.map(c => `<div class="call"><i class="ln"></i><i class="dot"></i><div class="box"><b></b><span class="en"></span></div></div>`).join('');
+  const calls = $$('.call', wrap);
+  calls.forEach((el, i) => { $('b', el).textContent = C[i].ku; $('.en', el).textContent = C[i].en; });
+  pgEl.innerHTML = C.map(() => '<i></i>').join('');
+  const pgs = $$('i', pgEl);
+  st.onResize = (w, h) => { st.narrow = w / h < 0.9; };
+  st.onResize(st.w, st.h);
+  const tmp = new V();
+  st.tick = t => {
+    const pr = stickyP(sec);
+    const lift = sstep(0.14, 0.42, pr), flip = sstep(0.42, 0.62, pr), back = sstep(0.78, 0.95, pr);
+    const d = st.narrow ? 10.5 : 7.4;
+    const orbit = -0.5 + pr * 0.9;
+    st.camera.position.set(Math.sin(orbit) * d * 0.25, d * (0.42 - 0.12 * flip + 0.08 * back), d);
+    st.camera.lookAt(0, 0.62 * lift - 0.1 * flip + 0.15, 0);
+    p.shadow.material.opacity = 1 - flip;
+    p.group.rotation.y = -0.45 + pr * 0.7 + (RM ? 0 : Math.sin(t * 0.4) * 0.03);
+    p.barPivot.position.set(-0.25 * flip * (st.narrow ? 0 : 1), p.restY + 1.1 * lift, 0);
+    p.barPivot.rotation.set(-0.15 * lift + Math.PI * 0.82 * flip * (1 - back), 0.3 * back, 0.05 * lift);
+    p.base.rotation.x = 0.62 * flip * (1 - back * 0.6);
+    p.base.position.set(0.15 * flip * (st.narrow ? 0 : 1), -0.2 * lift, 0.25 * flip);
+    p.group.updateMatrixWorld(true);
+    const W = st.w, H = st.h, cx = W / 2;
+    C.forEach((c, i) => {
+      const on = pr >= c.w[0] && pr < c.w[1];
+      calls[i].classList.toggle('on', on); pgs[i].classList.toggle('on', on);
+      if (!on) return;
+      tmp.copy(c.at); c.o.localToWorld(tmp); tmp.project(st.camera);
+      const x = (tmp.x * 0.5 + 0.5) * W, y = (-tmp.y * 0.5 + 0.5) * H;
+      const el = calls[i], bw = el.offsetWidth, left = x < cx;
+      const gap = Math.min(140, W * 0.12), bx = left ? Math.max(16, x - gap - bw) : Math.min(W - bw - 16, x + gap), by = clamp(y - 70, 90, H - 160);
+      el.style.transform = `translate(${bx}px,${by}px)`;
+      const dot = $('.dot', el), ln = $('.ln', el), box = $('.box', el);
+      dot.style.left = (x - bx) + 'px'; dot.style.top = (y - by) + 'px';
+      box.style.left = '0px'; box.style.top = '0px'; box.style.width = bw + 'px';
+      const ex = left ? bw : 0, ey = 0, dx = ex - (x - bx), dy = ey - (y - by);
+      ln.style.left = (x - bx) + 'px'; ln.style.top = (y - by) + 'px'; ln.style.width = Math.hypot(dx, dy) + 'px';
+      ln.style.transform = `rotate(${Math.atan2(dy, dx)}rad)`;
+    });
+  };
+});
+
+// ---------------------------------------------------------------- C2 turntable
+safe('C2', () => {
+  const view = $('#viewC2'), cv = $('#cvC2');
+  const st = P3.stage(cv, { fov: 22 });
+  const p = P3.product(); st.scene.add(p.group);
+  const key = new THREE.DirectionalLight(0xffffff, 1.4); st.scene.add(key);
+  let mode = 'base', rot = 0.6, vel = 0.004, drag = false, lx = 0, ly = 0, mx = 0.3, my = 0.3, wetK = 0, baseK = 1, barUp = 0;
+  st.onResize = (w, h) => { const a = w / h, d = a < 0.9 ? 7.4 : 4.4; st.camera.position.set(0, d * 0.5, d); st.camera.lookAt(0, 0.22, 0); };
+  st.onResize(st.w, st.h);
+  view.addEventListener('pointerdown', e => { drag = true; lx = e.clientX; ly = e.clientY; });
+  addEventListener('pointerup', () => { drag = false; });
+  view.addEventListener('pointermove', e => {
+    const r = view.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width; my = (e.clientY - r.top) / r.height;
+    if (drag && Math.abs(e.clientX - lx) > Math.abs(e.clientY - ly) * 0.6) { vel = (e.clientX - lx) * 0.006; rot += vel; }
+    lx = e.clientX; ly = e.clientY;
+  });
+  $('#segC2').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; mode = b.dataset.v; $$('#segC2 button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+  st.tick = t => {
+    if (!drag) { vel = lerp(vel, RM ? 0 : 0.004, 0.03); rot += vel; }
+    baseK = lerp(baseK, mode === 'base' ? 1 : 0, 0.08); wetK = lerp(wetK, mode === 'wet' ? 1 : 0, 0.06); barUp = lerp(barUp, mode === 'base' ? 0 : 1, 0.07);
+    if (p.base) { p.base.visible = baseK > 0.02; p.base.position.y = -0.6 * (1 - baseK); p.base.scale.setScalar(0.6 + 0.4 * baseK); }
+    p.shadow.material.opacity = 0.5 + 0.5 * baseK;
+    p.setWet(wetK);
+    p.group.rotation.y = rot;
+    p.barPivot.position.y = p.restY + barUp * 0.3 + (mode !== 'base' && !RM ? Math.sin(t) * 0.03 : 0);
+    p.barPivot.rotation.set(-0.25 * barUp, 0, 0.12 * barUp);
+    key.position.set((mx - 0.5) * 8, 4 + (0.5 - my) * 4, 3);
+  };
+});
+
+// ---------------------------------------------------------------- C5 molecules
+safe('C5', () => {
+  const fig = $('#figC5'), cv = $('#cvC5'), g = cv.getContext('2d'), btn = $('#goC5');
+  let W = 0, H = 0, K = 1, go = false, steelX = 1;
+  const M = Array.from({ length: 34 }, (_, i) => ({ x: Math.random() * 0.4, y: 0.08 + Math.random() * 0.84, vx: 0, vy: 0, a: Math.random() * 6, slot: i, stuck: 0 }));
+  new ResizeObserver(() => { const f = fit(cv); W = f.w; H = f.h; K = f.k; }).observe(fig);
+  btn.addEventListener('click', () => { go = !go; btn.textContent = go ? 'دووبارە' : 'ستیلەکە نزیک بکەرەوە'; if (!go) M.forEach(m => { m.stuck = 0; m.x = Math.random() * 0.4; }); });
+  let seen = false;
+  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !seen) { seen = true; setTimeout(() => { if (!go) btn.click(); }, 1800); } }), { threshold: 0.5 }).observe(fig);
+  onFrame(fig, (t, dt) => {
+    steelX = lerp(steelX, go ? 0.64 : 0.92, 0.04);
+    g.clearRect(0, 0, W, H);
+    // skin (left in the picture): soft, warm, with a wavy surface
+    const skinR = 0.38 * W;
+    const sk = g.createLinearGradient(0, 0, skinR, 0); sk.addColorStop(0, '#2a1d18'); sk.addColorStop(1, '#4a342b');
+    g.fillStyle = sk; g.beginPath(); g.moveTo(0, 0);
+    for (let y = 0; y <= H; y += 8 * K) g.lineTo(skinR + Math.sin(y / (40 * K) + t * 0.5) * 8 * K, y);
+    g.lineTo(0, H); g.closePath(); g.fill();
+    // steel (right): brushed plate sliding in
+    const sx = steelX * W;
+    const sg = g.createLinearGradient(sx, 0, W, 0); sg.addColorStop(0, '#d9dde1'); sg.addColorStop(0.15, '#9aa0a6'); sg.addColorStop(0.5, '#c4c8cc'); sg.addColorStop(1, '#7d838a');
+    g.fillStyle = sg; g.fillRect(sx, 0, W - sx, H);
+    g.fillStyle = 'rgba(255,255,255,.06)'; for (let y = 0; y < H; y += 3 * K) g.fillRect(sx, y, W - sx, K * 0.6 * ((y * 7) % 5 > 2 ? 1 : 0));
+    g.fillStyle = 'rgba(168,202,214,.18)'; g.fillRect(sx - 3 * K, 0, 3 * K, H);           // oxide film
+    // molecules
+    M.forEach((m, i) => {
+      const tx = go ? (sx / W) - 0.025 : null;
+      if (go) {
+        const slotY = 0.06 + (i % 17) / 17 * 0.88, col = Math.floor(i / 17);
+        const gx = tx - col * 0.035, gy = slotY + 0.02 * col;
+        m.vx += (gx - m.x) * dt * (1.2 + i % 5 * 0.2); m.vy += (gy - m.y) * dt * 1.2;
+      } else {
+        m.vx += (Math.random() - 0.5) * dt * 0.3 + (m.x > 0.36 ? -0.4 * dt : 0) + (m.x < 0.03 ? 0.3 * dt : 0); m.vy += (Math.random() - 0.5) * dt * 0.3;
+      }
+      m.vx *= 0.94; m.vy *= 0.94; m.x += m.vx * dt * 4; m.y = clamp(m.y + m.vy * dt * 4, 0.04, 0.96); m.a += dt * (go ? 0.5 : 1.5);
+      const x = m.x * W, y = m.y * H, r = 7 * K;
+      g.fillStyle = '#d9c35a'; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#7d828a';
+      for (const da of [0, 2.1]) { g.beginPath(); g.arc(x + Math.cos(m.a + da) * r * 1.5, y + Math.sin(m.a + da) * r * 1.5, r * 0.55, 0, Math.PI * 2); g.fill(); }
+      if (W > 500 * K && i % 6 === 0) { g.fillStyle = '#2a250f'; g.font = `600 ${9 * K}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('S', x, y + 0.5 * K); }
+    });
+  });
+});
+
+// ---------------------------------------------------------------- C6 live test
+safe('C6', () => {
+  const timer = $('#timerC6'), steps = $$('#stepsC6 .step'), startB = $('#startC6');
+  const DUR = [10, 30, 0];
+  let step = 0, left = DUR[0], running = false, last = 0, iv = 0;
+  const draw = () => {
+    timer.innerHTML = step < 2 ? `${ku(Math.ceil(left))}<small>چرکە</small>` : '؟';
+    steps.forEach((s, i) => { s.classList.toggle('on', i === step); s.classList.toggle('ok', i < step); });
+    startB.textContent = running ? 'ڕاگرتن' : step < 2 ? 'دەست پێبکە' : 'دەنگ بدە';
+  };
+  const next = () => { running = false; clearInterval(iv); step = Math.min(2, step + 1); left = DUR[step]; draw(); };
+  startB.addEventListener('click', () => {
+    if (step >= 2) { $('#voteC6').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    running = !running; last = performance.now(); clearInterval(iv);
+    if (running) iv = setInterval(() => { const n = performance.now(); left -= (n - last) / 1000; last = n; if (left <= 0) next(); else draw(); }, 100);
+    draw();
+  });
+  $('#skipC6').addEventListener('click', next);
+  $('#resetC6').addEventListener('click', () => { running = false; clearInterval(iv); step = 0; left = DUR[0]; draw(); });
+  let votes = store.get('votes', { steel: 0, water: 0, same: 0 });
+  const LBL = { steel: 'دەستی ستیل', water: 'دەستی ئاو', same: 'وەک یەک' };
+  const tally = () => {
+    const n = votes.steel + votes.water + votes.same;
+    $('#tallyC6').innerHTML = (n ? `<p style="font-weight:600;font-size:20px">${ku(votes.steel)} لە ${ku(n)} کەس دەستی ستیلیان بە پاکتر زانی.</p>` : '<p class="sm">هێشتا هیچ دەنگێک نییە.</p>') +
+      Object.keys(LBL).map(k => `<div class="tbar"><span style="text-align:start;font-weight:400">${LBL[k]}</span><div><i style="width:${n ? votes[k] / n * 100 : 0}%"></i></div><span>${ku(votes[k])}</span></div>`).join('');
+  };
+  $('#voteC6').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; votes[b.dataset.v]++; store.set('votes', votes); tally(); });
+  $('#clearC6').addEventListener('click', () => { votes = { steel: 0, water: 0, same: 0 }; store.set('votes', votes); tally(); });
+  draw(); tally();
+});
+
+// ---------------------------------------------------------------- D2 who buys
+safe('D2', () => {
+  const D = [
+    ['فرۆشیاری ماسی', 'Fish sellers', 'کڕیارەکە لەو ساتەدا بۆنەکەی بە دەستەوەیە.', 'The customer has the smell on their hands right then.', 'بە ئەمانەت لە تەنیشت پارەدان، دانەیەک بەخۆڕایی بۆ فرۆشیار', 'Consignment by the till, a free bar for the seller'],
+    ['قەساب', 'Butchers', 'هەمان کێشە، هەموو ڕۆژێک، کڕیاری ڕۆژانە.', 'Same problem, every day, daily customers.', 'بە ئەمانەت و نیشانەی سەر مێز', 'Consignment and a counter sign'],
+    ['کەلوپەلی چێشتخانە', 'Kitchenware shops', 'کڕیارەکە هاتووە بۆ چێشتخانەکەی شت بکڕێت.', 'Shoppers are already buying for the kitchen.', '١٠ دانە و زیاتر بە ٤٬٥٠٠', '10+ at 4,500'],
+    ['دوکانی بەهارات', 'Spice shops', 'ئەوانەی سیر و پیاز دەکڕن، هەر لێرەن.', 'The people buying garlic and onion are right here.', 'بە ئەمانەت', 'Consignment'],
+    ['مارکێت', 'Mini-markets', 'کڕینی کتوپڕ، بە نرخێکی بچووک، لە تەنیشت پارەدان.', 'A small impulse buy at the till.', 'سینییەکی ١٠ دانەیی بە ئەمانەت', 'A tray of 10 on consignment'],
+    ['دیاری و بووک', 'Gift and bridal shops', 'جیاواز، لە قوتوودا، بۆ ماڵی نوێ.', 'Unusual, boxed, right for a new home.', 'کۆفرۆشی، لەگەڵ پێچانەوەی دیاری', 'Wholesale, with gift wrap'],
+    ['چێشتخانەی ماسی و کەباب', 'Fish and kebab restaurants', 'بۆ کارمەندانی چێشتخانە، و نمایش لە شوێنی پارەدان.', 'For kitchen staff, and a display at the cash desk.', 'بەستەی کارمەندان یان ئەمانەت', 'Staff pack or consignment'],
+    ['فرۆشیارانی ماڵەوە', 'Home-based sellers', 'لە ناو خێزان و دراوسێدا، بە متمانە دەفرۆشرێت.', 'Sold on trust through family and neighbours.', '١٠ دانە بە ٤٬٥٠٠', '10 at 4,500'],
+    ['هەستیاران بە بۆن', 'People sensitive to smell', 'بێ عەتر و بێ بۆن. هیچ شتێک ناخاتە سەر پێست.', 'No perfume, no scent. Leaves nothing on the skin.', 'بۆ دەرمانخانە و بەشی بێ بۆن', 'Pharmacies and unscented ranges'],
+  ];
+  $('#listD2').innerHTML = D.map((d, i) => `<details${i === 0 ? ' open' : ''}><summary><span><b>${d[0]}</b><span class="en">${d[1]}</span></span><em aria-hidden="true">+</em></summary><div class="dd"><p>${d[2]}<span class="en">${d[3]}</span></p><p class="deal">${d[4]}<span class="en">${d[5]}</span></p><span></span></div></details>`).join('');
+});
+
+// ---------------------------------------------------------------- D3 calculator
+safe('D3', () => {
+  const q = $('#qtyD3'); let retail = 7000;
+  const T = [[6, 9, 4500, 'ئەمانەت، پارە دوای فرۆشتن', '٦ بۆ ٩'], [10, 19, 4500, 'کۆفرۆشی، نەقد', '١٠ بۆ ١٩'], [20, 49, 4000, 'کۆفرۆشی، نەقد', '٢٠ بۆ ٤٩'], [50, 1e9, 3500, 'کۆفرۆشی، نەقد', '٥٠+']];
+  const lad = $('#ladderD3');
+  const calc = () => {
+    const n = +q.value, t = T.find(x => n >= x[0] && n <= x[1]);
+    q.style.setProperty('--p', ((n - 6) / (150 - 6) * 100) + '%');
+    $('#qtyOut').textContent = ku(n);
+    $('#tierOut').textContent = t[3];
+    $('#unitOut').textContent = kuN(t[2]);
+    $('#marginOut').textContent = kuN(retail - t[2]);
+    $('#costOut').textContent = kuN(t[2] * n);
+    $('#revOut').textContent = kuN(retail * n);
+    $('#profitOut').textContent = kuN((retail - t[2]) * n);
+    lad.innerHTML = T.map(x => `<div class="${x === t ? 'on' : ''}"><span>${x[4]} دانە</span><i style="width:${(retail - x[2]) / 3500 * 100}%"></i><span>+${kuN(retail - x[2])}</span></div>`).join('');
+  };
+  q.addEventListener('input', calc);
+  $('#retailD3').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; retail = +b.dataset.v; $$('#retailD3 button').forEach(x => x.setAttribute('aria-pressed', x === b)); calc(); });
+  calc();
+});
+
+// ---------------------------------------------------------------- D6 campaign strip
+safe('D6', () => {
+  const strip = $('#stripD6');
+  const items = [['v', 'film1958', 'poster1958'], ['i', 'R7_Chat'], ['i', 'R1_Phone'], ['i', 'R2_Handshake'], ['i', 'Q2_Fingerprint'], ['i', 'R6_Lift'], ['v', 'film_ab', 'poster_ab'],
+    ['i', 'P1_Garlic'], ['i', 'Q1_Fish'], ['i', 'Q3_Onion'], ['i', 'P2_Fish'], ['i', 'R4_Garlic'], ['i', 'Q5_Door'], ['i', 'P6_Thirty'], ['t', 'T1_DoorStory'], ['t', 'T2_FingerprintStory']];
+  strip.innerHTML = items.map(([k, n, p]) => k === 'v'
+    ? `<div class="tall"><video src="assets/${n}.mp4" poster="assets/${p}.jpg" muted loop playsinline preload="none" width="540" height="960"></video></div>`
+    : `<div class="${k === 't' ? 'tall' : ''}"><img loading="lazy" src="assets/ad_${n}.webp" alt="ڕیکلام" width="760" height="${k === 't' ? 1350 : 950}"></div>`).join('');
+  const vids = $$('video', strip);
+  const vio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.play().catch(() => { }); else e.target.pause(); }), { threshold: 0.5 });
+  vids.forEach(v => vio.observe(v));
+  const step = dir => strip.scrollBy({ left: dir * Math.min(380, strip.clientWidth * 0.8), behavior: 'smooth' });
+  $('#nextD6').addEventListener('click', () => step(-1));
+  $('#prevD6').addEventListener('click', () => step(1));
+  strip.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); } if (e.key === 'ArrowRight') { step(1); e.preventDefault(); } });
+});
+
+// ---------------------------------------------------------------- E2 final, steel under water
+safe('E2', () => {
+  const cv = $('#cvE2');
+  const st = P3.stage(cv, { fov: 24 });
+  const p = P3.product({ withBase: false, wet: 1 }); st.scene.add(p.group);
+  const N = 420, pos = new Float32Array(N * 6), sp = new Float32Array(N);
+  const reset = (i, top) => { const x = (Math.random() - 0.5) * 0.7, z = (Math.random() - 0.5) * 0.35, y = top ? 3 + Math.random() * 2 : 0.3 + Math.random() * 4.5; pos.set([x, y, z, x, y + 0.12 + Math.random() * 0.2, z], i * 6); sp[i] = 3 + Math.random() * 2.5; };
+  for (let i = 0; i < N; i++) reset(i, false);
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const lines = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color: 0xbfe0ea, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false }));
+  st.scene.add(lines);
+  st.onResize = (w, h) => { const a = w / h, d = a < 0.8 ? 9.5 : 6.4; st.camera.position.set(0, d * 0.42, d); st.camera.lookAt(0, a < 0.8 ? -0.35 : 0.05, 0); };
+  st.onResize(st.w, st.h);
+  let last = 0;
+  st.tick = t => {
+    const dt = Math.min(0.05, t - last); last = t;
+    p.group.rotation.y = t * 0.25; p.barPivot.position.y = p.restY + 0.4; p.barPivot.rotation.set(-0.3, 0, 0.1);
+    if (RM) return;
+    for (let i = 0; i < N; i++) { const o = i * 6, d = sp[i] * dt; pos[o + 1] -= d; pos[o + 4] -= d; if (pos[o + 1] < 0.62 + Math.random() * 0.05) reset(i, true); }
+    geo.attributes.position.needsUpdate = true;
+  };
+});
+
+// ---------------------------------------------------------------- presenter, navigation, phone
+safe('presenter', () => {
+  const secs = $$('.sec'), panel = $('#panel'), list = $('#plist');
+  let hidden = new Set(store.get('hidden', []));
+  const G = { hero: ['سەرەتا', 'Opening'], shock: ['شۆک', 'Shock'], product: ['بەرهەم', 'Product'], trade: ['بازرگانی', 'Trade'], close: ['کۆتایی', 'Close'] };
+  const apply = () => { secs.forEach(s => s.classList.toggle('hidden', hidden.has(s.id))); store.set('hidden', [...hidden]); };
+  list.innerHTML = Object.keys(G).map(gk => `<h4>${G[gk][0]} <span class="en inl">${G[gk][1]}</span></h4>` + secs.filter(s => s.dataset.group === gk).map(s =>
+    `<div class="prow"><code>${s.dataset.code}</code><button class="go" type="button" data-id="${s.id}">${s.dataset.name}<span class="en">${s.dataset.en}</span></button><label class="sw" title="show"><input type="checkbox" data-id="${s.id}" ${hidden.has(s.id) ? '' : 'checked'} aria-label="${s.dataset.en}"><span></span></label></div>`).join('')).join('');
+  list.addEventListener('change', e => { const i = e.target.closest('input[data-id]'); if (!i) return; i.checked ? hidden.delete(i.dataset.id) : hidden.add(i.dataset.id); apply(); });
+  list.addEventListener('click', e => { const b = e.target.closest('button.go'); if (!b) return; const s = document.getElementById(b.dataset.id); if (s.classList.contains('hidden')) return; s.scrollIntoView({ behavior: 'smooth' }); if (innerWidth < 700) toggle(false); });
+  const toggle = on => { panel.classList.toggle('open', on); document.body.classList.toggle('presenting', on); };
+  $('#openPanel').addEventListener('click', () => toggle(!panel.classList.contains('open')));
+  $('#closePanel').addEventListener('click', () => toggle(false));
+  $('#showHidden').addEventListener('change', e => document.body.classList.toggle('showhidden', e.target.checked));
+  $('#resetAll').addEventListener('click', () => { hidden.clear(); apply(); $$('input[data-id]', list).forEach(i => { i.checked = true; }); });
+  const fs = () => { const d = document; (d.fullscreenElement ? d.exitFullscreen() : d.documentElement.requestFullscreen()).catch(() => { }); };
+  $('#fsBtn').addEventListener('click', fs);
+  apply();
+  // phone number
+  const pin = $('#phoneIn');
+  const setPhone = v => {
+    const s = (v || '').trim();
+    $('#phoneOut').textContent = s || '0770 123 4567';
+    $('#phoneNote').style.display = s ? 'none' : '';
+    $('#footPhone').textContent = s;
+  };
+  pin.value = store.get('phone', ''); setPhone(pin.value);
+  pin.addEventListener('input', () => { store.set('phone', pin.value); setPhone(pin.value); });
+  // keys: next / previous section, one screen at a time inside the tall scroll scenes
+  const vis = () => secs.filter(s => !s.classList.contains('hidden'));
+  const current = () => { const v = vis(); let c = v[0]; for (const s of v) if (s.getBoundingClientRect().top <= innerHeight * 0.4) c = s; return c; };
+  addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea,select,[role=button]') || e.altKey || e.ctrlKey || e.metaKey) return;
+    const k = e.key;
+    if (k === 'p' || k === 'P') { toggle(!panel.classList.contains('open')); return; }
+    if (k === 'f' || k === 'F') { fs(); return; }
+    if (k === 'Escape') { toggle(false); return; }
+    const fwd = k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey), back = k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && e.shiftKey);
+    if (!fwd && !back) return;
+    if (e.target.closest('#stripD6')) return;
+    e.preventDefault();
+    const v = vis(), c = current(), i = v.indexOf(c), r = c.getBoundingClientRect();
+    if (fwd) {
+      if (r.height > innerHeight * 1.3 && r.bottom > innerHeight * 1.6) { scrollBy({ top: innerHeight * 0.85, behavior: 'smooth' }); return; }
+      const n = v[i + 1]; if (n) n.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      if (r.top < -innerHeight * 0.3) { if (r.height > innerHeight * 1.3) scrollBy({ top: -innerHeight * 0.85, behavior: 'smooth' }); else c.scrollIntoView({ behavior: 'smooth' }); return; }
+      const n = v[i - 1]; if (n) n.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+  // progress bar
+  const bar = $('#progbar');
+  addEventListener('scroll', () => { const h = document.documentElement.scrollHeight - innerHeight; bar.style.width = (h > 0 ? scrollY / h * 100 : 0) + '%'; }, { passive: true });
+  if (location.hash) { const s = document.getElementById(location.hash.slice(1).toLowerCase()); if (s) setTimeout(() => s.scrollIntoView(), 50); }
+});
+
+P3.start();
+
+}
+</script>
+</body>
+</html>
