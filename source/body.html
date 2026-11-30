@@ -1,0 +1,489 @@
+<div class="prog"><i id="progbar"></i></div>
+<header class="nav">
+  <a class="mark" href="#a1"><b>سابوونی ستیل</b><span>STAINLESS STEEL · ODOR BAR</span></a>
+  <div class="navb">
+    <button id="openPanel" type="button" aria-controls="panel">بەشەکان</button>
+    <button id="fsBtn" type="button">پڕ شاشە</button>
+  </div>
+</header>
+
+<aside class="panel" id="panel" aria-label="Presenter">
+  <header><b>پێشکەشکردن</b><button class="btn" id="closePanel" type="button">داخستن</button></header>
+  <div class="body">
+    <p class="sm">بەشێک بشارەوە، ئەم وێبسایتە لەم ئامێرەدا لەبیری دەمێنێت. <span class="en inl">Hide what you don't need; this browser remembers it.</span></p>
+    <div id="plist"></div>
+    <h4>ژمارەی تەلەفۆن بۆ بەشی داواکاری <span class="en inl">Phone shown in the order section</span></h4>
+    <div class="field"><input id="phoneIn" type="tel" inputmode="tel" autocomplete="off" placeholder="0770 123 4567"></div>
+    <h4>ڕێکخستن <span class="en inl">Options</span></h4>
+    <div class="prow"><span></span><span>بەشە شاراوەکان کاڵ نیشان بدە <span class="en">show hidden, faded</span></span><label class="sw"><input type="checkbox" id="showHidden"><span></span></label></div>
+    <div class="prow"><span></span><span>هەموو بەشەکان دەربخەرەوە <span class="en">show everything again</span></span><button class="btn" id="resetAll" type="button">ڕیسێت</button></div>
+    <h4>کلیلەکان <span class="en inl">Keys</span></h4>
+    <p class="keys"><kbd>↓</kbd> <kbd>Space</kbd> بەشی دواتر · <kbd>↑</kbd> پێشوو · <kbd>P</kbd> ئەم لیستە · <kbd>F</kbd> پڕ شاشە</p>
+  </div>
+</aside>
+
+<main id="main">
+
+<!-- ================= HERO VARIANTS ================= -->
+<section class="sec full" id="a1" data-code="A1" data-group="hero" data-name="ستیل، سێ ڕەهەندی" data-en="Hero · 3D steel">
+  <span class="badge">A1 · Hero · 3D steel</span>
+  <div class="ghost" aria-hidden="true">ستیل</div>
+  <canvas class="stage3d" id="cvA1" aria-label="سابوونی ستیل و بنکەکەی"></canvas>
+  <span class="hint"><i></i>ڕایبکێشە بۆ سووڕاندن <span class="en inl">drag to turn</span></span>
+  <div class="copy">
+    <h1 class="big">بۆنەکە دەڕوات.<br>ستیلەکە دەمێنێت.<span class="en">The smell leaves. The steel stays.</span></h1>
+    <div class="side">
+      <p class="sig"><b>ستیل</b><i>·</i><b>ئاوی سارد</b><i>·</i><b>سی چرکە</b></p>
+      <p class="lead">سابوونێک لە ستیلی زەنگنەگرتوو. بۆ بۆن، نەک بۆ کەف.<span class="en">A soap made of stainless steel. For smell, not for foam.</span></p>
+      <div class="chips"><span>بێ کیمیاوی</span><span>بێ عەتر</span><span>هەرگیز تەواو نابێت</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec full" id="a2" data-code="A2" data-group="hero" data-name="بۆنەکە بسڕەوە" data-en="Hero · wipe the odour off">
+  <span class="badge">A2 · Hero · wipe the odour off</span>
+  <div class="clean">
+    <div>
+      <h2 class="big">سی چرکە.<br>ئاوی سارد.<br>ستیل.<span class="en">Thirty seconds. Cold water. Steel.</span></h2>
+    </div>
+    <img src="assets/hero.webp" alt="سابوونی ستیل لەسەر بنکە ڕەشەکەی" width="2000" height="1019">
+  </div>
+  <canvas class="fog" id="cvA2"></canvas>
+  <img class="tool" id="toolA2" src="assets/side.webp" alt="" aria-hidden="true">
+  <div class="ui">
+    <span class="hint"><i></i>بە ستیلەکە بیسڕەوە <span class="en inl">wipe it with the steel</span></span>
+    <span class="meter">بۆن: <b id="meterA2">١٠٠٪</b></span>
+    <button class="btn" id="resetA2" type="button">دووبارە</button>
+  </div>
+</section>
+
+<section class="sec full" id="a3" data-code="A3" data-group="hero" data-name="دوای / پێش" data-en="Hero · after / before split">
+  <span class="badge">A3 · Hero · after / before split</span>
+  <div class="half">
+    <p class="w word" id="a3w1">دوای سیر.</p>
+    <p class="en word" id="a3e1">After garlic.</p>
+  </div>
+  <div class="half">
+    <p class="w word" id="a3w2">پێش تۆقە.</p>
+    <p class="en word" id="a3e2">Before the handshake.</p>
+  </div>
+  <img class="prod" id="a3prod" src="assets/hero.webp" alt="سابوونی ستیل" width="2000" height="1019">
+  <div class="cyc" id="a3cyc"></div>
+</section>
+
+<section class="sec full" id="a4" data-code="A4" data-group="hero" data-name="ئەمە عەتر نییە" data-en="Hero · the anti-perfume">
+  <span class="badge">A4 · Hero · the anti-perfume</span>
+  <div class="zero" aria-hidden="true">0</div>
+  <div class="lab">
+    <h2 class="big">ئەمە عەتر نییە.<br>پێچەوانەکەیەتی.<span class="en">Not a perfume. The opposite of one.</span></h2>
+    <p class="lead">عەتر بۆنێک دەخاتە سەر بۆنێک. ئەم پارچە ستیلە هیچ ناخاتە سەر دەستت.<span class="en">Perfume puts a smell on top of a smell. This piece of steel puts nothing on your hands.</span></p>
+    <div class="label">
+      <div><span>ناو</span><b>سابوونی ستیل</b></div>
+      <div><span>بۆن</span><b>هیچ</b></div>
+      <div><span>پێکهاتە</span><b>ستیلی زەنگنەگرتوو</b></div>
+      <div><span>بەکارهێنان</span><b>ئاوی سارد · سی چرکە</b></div>
+      <div><span>تەمەن</span><b>تەواو نابێت</b></div>
+    </div>
+  </div>
+  <div class="shot"><img src="assets/wet.webp" alt="سابوونی ستیل بە دڵۆپی ئاوەوە" width="2000" height="1374"></div>
+</section>
+
+<!-- ================= SHOCK / PROBLEM ================= -->
+<section class="sec full" id="b1" data-code="B1" data-group="shock" data-name="شوێنپەنجەی سیر" data-en="Shock · you leave garlic prints">
+  <span class="badge">B1 · Shock · you leave garlic prints</span>
+  <canvas id="cvB1"></canvas>
+  <img class="tool" id="toolB1" src="assets/side.webp" alt="" aria-hidden="true">
+  <div class="copy">
+    <h2 class="mid">هەرچییەک دەستی لێدەدەیت،<br>بۆنەکەی وەردەگرێت.<span class="en">Everything you touch takes the smell.</span></h2>
+    <p class="count"><b class="kd" id="countB1">٠</b><span>شت دەستت لێدا</span><span class="en">things touched</span></p>
+  </div>
+  <div class="done" id="doneB1"><p class="mid">پاک. بێ بۆن.<span class="en">Clean. No smell.</span></p></div>
+  <div class="ui">
+    <span class="hint" id="hintB1"><i></i>دەست بخەرە سەر ئەم ڕووە <span class="en inl">touch this surface, anywhere</span></span>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" id="wipeB1" type="button" aria-pressed="false">ستیلەکە هەڵبگرە</button>
+      <button class="btn" id="resetB1" type="button">دووبارە</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="b2" data-code="B2" data-group="shock" data-name="چرای نادیار" data-en="Shock · the UV torch">
+  <span class="badge">B2 · Shock · the UV torch</span>
+  <div class="copy">
+    <h2 class="mid">نایبینیت.<br>ئەوان بۆنی دەکەن.<span class="en">You can't see it. They can smell it.</span></h2>
+    <p class="lead" style="max-width:24em">چراکە بجوڵێنە. ئەمە ڕۆژێکە لە دوای خواردنێک کە سیری تێدابوو.<span class="en">Move the light. One day, after one meal with garlic in it.</span></p>
+  </div>
+  <div class="scene" id="sceneB2">
+    <svg viewBox="0 0 1600 720" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <!-- door edge + lever handle -->
+      <path d="M40 40 V700 M150 40 V700"/>
+      <rect x="86" y="300" width="34" height="120" rx="12"/>
+      <path d="M103 330 h-6 a10 10 0 0 0 0 20 h-80 a12 12 0 0 1 -12 -12 v0 a12 12 0 0 1 12 -12 h86"/>
+      <circle cx="103" cy="390" r="7"/>
+      <!-- light switch -->
+      <rect x="250" y="190" width="120" height="170" rx="14"/>
+      <rect x="290" y="232" width="40" height="86" rx="8"/>
+      <path d="M296 275 h28"/>
+      <!-- phone lying on counter -->
+      <path d="M0 560 H1600" stroke-width="1.4"/>
+      <rect x="440" y="470" width="300" height="80" rx="22" transform="skewX(-28)"/>
+      <rect x="452" y="480" width="276" height="60" rx="16" transform="skewX(-28)" stroke-width="1"/>
+      <!-- glass -->
+      <path d="M800 330 L816 548 a46 10 0 0 0 92 0 L924 330"/>
+      <ellipse cx="862" cy="330" rx="62" ry="13"/>
+      <path d="M810 450 a52 10 0 0 0 104 0" stroke-width="1.2"/>
+      <!-- fridge handle -->
+      <path d="M1010 40 V500 M1010 500 H1240 M1240 40 V500" stroke-width="1.4"/>
+      <rect x="1196" y="120" width="18" height="230" rx="9"/>
+      <path d="M1205 140 v-24 M1205 330 v24" stroke-width="1.4"/>
+      <!-- towel on rail -->
+      <path d="M1300 210 H1560"/>
+      <circle cx="1300" cy="210" r="6"/><circle cx="1560" cy="210" r="6"/>
+      <path d="M1340 210 c-6 90 4 180 -8 270 h150 c-8 -90 6 -180 0 -270"/>
+      <path d="M1344 440 h140" stroke-width="1"/>
+      <!-- tv remote on counter -->
+      <rect x="1120" y="520" width="200" height="34" rx="16" transform="skewX(-30)"/>
+    </svg>
+    <canvas id="cvB2"></canvas>
+  </div>
+  <div class="foot">
+    <p class="found">شوێنپەنجە دۆزرایەوە: <b class="kd" id="foundB2">٠</b> <span class="sm">لە ١٤</span></p>
+    <p class="sm">دەسک، سویچ، مۆبایل، پەرداخ، سەلاجە، خاولی، ڕیمۆت</p>
+  </div>
+</section>
+
+<section class="sec" id="b3" data-code="B3" data-group="shock" data-name="ئاسانسۆر" data-en="Shock · the lift (scroll)">
+  <span class="badge">B3 · Shock · the lift</span>
+  <div class="stick">
+    <div class="inside">
+      <h2 class="big">یان سی چرکە<br>لەژێر ئاوی سارد.<span class="en">Or thirty seconds under cold water.</span></h2>
+      <img src="assets/bar.webp" alt="سابوونی ستیل" width="2000" height="1171">
+    </div>
+    <div class="door l" id="doorL"></div><div class="door r" id="doorR"></div>
+    <canvas class="haze2" id="cvB3"></canvas>
+    <div class="ontext" id="liftText">
+      <p class="mid">سی چرکە لە ئاسانسۆر،<br>بە بۆنی ماسییەوە.<span class="en">Thirty seconds in a lift, smelling of fish.</span></p>
+      <p class="l2" id="liftL2">هەموو کەس دەیزانێت. کەس هیچ ناڵێت.<span class="en">Everyone knows. Nobody says a word.</span></p>
+    </div>
+    <div class="floor"><span></span><b class="kd" id="floorN">١</b></div>
+  </div>
+</section>
+
+<section class="sec full pad" id="b4" data-code="B4" data-group="shock" data-name="نامەکە" data-en="Shock · the chat">
+  <span class="badge">B4 · Shock · the chat</span>
+  <div class="copy">
+    <h2 class="big">بۆنەکە پێش تۆ دەگاتە ماڵەوە.<span class="en">The smell gets home before you do.</span></h2>
+    <p class="lead">ئەوەی پێی دەڵێی «بۆنی خواردن»، ئەوانی تر پێی دەڵێن «لێم دوور بکەوە».<span class="en">What you call the smell of dinner, they call keep away from me.</span></p>
+    <button class="btn" id="replayB4" type="button" style="justify-self:start">دووبارە نیشانی بدە</button>
+  </div>
+  <div class="phone" aria-label="نموونەی نامە">
+    <div class="scr">
+      <div class="bar"><span>19:58</span><span>●●● ▮</span></div>
+      <div class="who"><i>ش</i><div><b>شیلان</b><small>ئێستا ئۆنلاینە</small></div></div>
+      <div class="msgs" id="msgsB4"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec full pad" id="b5" data-code="B5" data-group="shock" data-name="١٩:٥٨ لە بەر دەرگا" data-en="Shock · 19:58 at the door (hold)">
+  <span class="badge">B5 · Shock · 19:58 at the door</span>
+  <div>
+    <p class="clock kd" id="clockB5">19:58<small>:00</small></p>
+    <div class="note" id="noteB5"><i></i><div><b>دایکم</b>گەیشتینە بەر دەرگا.</div></div>
+    <p class="lead" style="margin-top:28px">ماسیت پاک کرد. سیرت هاڕی. میوانەکان لە بەر دەرگان.<span class="en">You cleaned the fish. You crushed the garlic. The guests are at the door.</span></p>
+  </div>
+  <div class="hold">
+    <div class="ring" id="ringB5" role="button" tabindex="0" aria-label="دابگرە">
+      <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" stroke="rgba(230,233,236,.12)" stroke-width="1.4" fill="none"/><circle id="arcB5" cx="50" cy="50" r="47" stroke="#e6e8ea" stroke-width="1.8" fill="none" stroke-dasharray="295.3" stroke-dashoffset="295.3" stroke-linecap="round"/></svg>
+      <img src="assets/top.webp" alt="" width="2000" height="1335">
+      <span class="t kd" id="secB5">٣٠</span>
+    </div>
+    <p>بیگرە، وەک ئەوەی لەژێر ئاودا بیشۆیت.<span class="en">Press and hold, as if rinsing under the tap.</span></p>
+    <div class="odor"><span>بۆنی دەستت</span><div><i id="odorB5"></i></div></div>
+  </div>
+  <div class="win" id="winB5">
+    <p class="big">بەخێربێن.<span class="en">Welcome in.</span></p>
+    <p class="lead" style="margin:18px auto 26px">سی چرکەت هەبوو. بەس بوو.<span class="en">You had thirty seconds. It was enough.</span></p>
+    <button class="btn" id="resetB5" type="button" style="justify-self:center">دووبارە</button>
+  </div>
+</section>
+
+<section class="sec full pad" id="b6" data-code="B6" data-group="shock" data-name="کامیان؟" data-en="Shock · pick your smell">
+  <span class="badge">B6 · Shock · pick your smell</span>
+  <canvas id="cvB6"></canvas>
+  <div class="head">
+    <h2 class="big">کامیان ئەمڕۆ<br>لەسەر دەستتە؟<span class="en">Which one is on your hands today?</span></h2>
+    <span class="hint"><i></i>یەکێکیان هەڵبژێرە <span class="en inl">pick one</span></span>
+  </div>
+  <p class="say mid" id="sayB6" aria-live="polite">&nbsp;</p>
+  <div class="rows" id="rowsB6">
+    <button type="button" data-k="garlic" aria-pressed="false"><b>سیر</b><span class="en">Garlic</span></button>
+    <button type="button" data-k="onion" aria-pressed="false"><b>پیاز</b><span class="en">Onion</span></button>
+    <button type="button" data-k="fish" aria-pressed="false"><b>ماسی</b><span class="en">Fish</span></button>
+    <button type="button" data-k="soap" aria-pressed="false"><b>سابوون</b><span class="en">Ordinary soap</span></button>
+  </div>
+</section>
+
+<section class="sec" id="b7" data-code="B7" data-group="shock" data-name="تۆقە" data-en="Shock · the handshake (scroll)">
+  <span class="badge">B7 · Shock · the handshake</span>
+  <div class="stick">
+    <p class="t1 big" id="b7t1">تۆقە.<span class="en">A handshake.</span></p>
+    <div class="fp a" id="fpA" style="background-image:url(assets/fpbig0.webp)"></div>
+    <div class="fp b" id="fpB" style="background-image:url(assets/fpbig1.webp);--m:url(assets/fpbig1.webp)"><div class="tint" id="tintB" style="--m:url(assets/fpbig1.webp)"></div></div>
+    <p class="t2 mid" id="b7t2">بۆنەکەش دەگوازرێتەوە.<span class="en">The smell goes with it.</span></p>
+  </div>
+</section>
+
+<section class="sec full pad" id="b8" data-code="B8" data-group="shock" data-name="هەناسە" data-en="Shock · breathe in (pairs with the live demo)">
+  <span class="badge">B8 · Shock · breathe in</span>
+  <div class="orb" aria-hidden="true"><i></i><i></i><i></i><span id="breathB8">هەناسە بدە</span></div>
+  <div style="display:grid;gap:26px">
+    <h2 class="big">دەستت بهێنە<br>بەر لووتت.<span class="en">Bring your hand to your nose.</span></h2>
+    <p class="lead">هەناسەیەکی قووڵ. ئەوە بۆنی ڕۆژەکەتە. ئێستا سی چرکە، ئاوی سارد و ستیل، دواتر دووبارە بۆنی بکە.<span class="en">One deep breath. That is the smell of your day. Now thirty seconds, cold water and steel, then smell again.</span></p>
+  </div>
+</section>
+
+<!-- ================= PRODUCT ================= -->
+<section class="sec" id="c1" data-code="C1" data-group="product" data-name="پێکهاتەکان" data-en="Product · exploded view (scroll)">
+  <span class="badge">C1 · Product · exploded view</span>
+  <div class="stick">
+    <canvas id="cvC1" aria-label="سابوون و بنکەکە جیا دەکرێنەوە"></canvas>
+    <div class="ttl"><h2 class="mid">دوو پارچە. هیچی تر.<span class="en">Two pieces. Nothing else.</span></h2></div>
+    <div id="callsC1"></div>
+    <div class="pg" id="pgC1"></div>
+  </div>
+</section>
+
+<section class="sec full" id="c2" data-code="C2" data-group="product" data-name="بیسووڕێنە" data-en="Product · turntable, dry or wet">
+  <span class="badge">C2 · Product · turntable</span>
+  <div class="top">
+    <h2 class="big">سارد. قورس. لووس.<span class="en">Cold. Heavy. Smooth.</span></h2>
+    <div class="ctl">
+      <div class="seg" id="segC2" role="group" aria-label="شێوە">
+        <button type="button" data-v="base" aria-pressed="true">لەسەر بنکە</button>
+        <button type="button" data-v="bar" aria-pressed="false">بەتەنها</button>
+        <button type="button" data-v="wet" aria-pressed="false">تەڕ</button>
+      </div>
+    </div>
+  </div>
+  <div class="view" id="viewC2"><canvas id="cvC2" aria-label="سابوونی ستیل، بیسووڕێنە"></canvas></div>
+  <div class="facts">
+    <div><b>ناتوێتەوە</b><span class="sm">وەک سابوون بچووک نابێتەوە</span><span class="en">Never wears down like soap</span></div>
+    <div><b>بەسەرچوونی نییە</b><span class="sm">لە ڕەفەی دوکاندا خراپ نابێت</span><span class="en">No expiry date on the shelf</span></div>
+    <div><b>بێ بۆن، بێ کیمیاوی</b><span class="sm">هیچ شتێک لەسەر پێست بەجێناهێڵێت</span><span class="en">Leaves nothing on the skin</span></div>
+  </div>
+</section>
+
+<section class="sec full pad" id="c3" data-code="C3" data-group="product" data-name="تێبینییەکانی بۆن" data-en="Product · fragrance notes: none">
+  <span class="badge">C3 · Product · fragrance notes: none</span>
+  <div class="bottle"><img src="assets/bar.webp" alt="سابوونی ستیل" width="2000" height="1171"></div>
+  <div>
+    <h2 class="mid">تێبینییەکانی بۆن<span class="en">Fragrance notes</span></h2>
+    <div class="pyr" style="margin-top:30px">
+      <div><span>تێبینیی سەرەوە <span class="en inl">top</span></span><b>هیچ</b></div>
+      <div><span>تێبینیی دڵ <span class="en inl">heart</span></span><b>هیچ</b></div>
+      <div><span>تێبینیی بنەڕەت <span class="en inl">base</span></span><b>هیچ</b></div>
+    </div>
+    <div class="stats">
+      <p><b>سفر</b><span class="sm">بڵاوبوونەوەی بۆن</span><span class="en">sillage</span></p>
+      <p><b>∞</b><span class="sm">تەمەنی پارچەکە، نەک بۆنەکە</span><span class="en">lifespan of the bar, not the scent</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="c4" data-code="C4" data-group="product" data-name="سێ هەنگاو" data-en="Product · how to use">
+  <span class="badge">C4 · Product · how to use</span>
+  <div class="col">
+    <svg viewBox="0 0 300 300" fill="none" stroke="#e6e8ea" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+      <path d="M110 40 h80 v26 h-80z M150 66 v30 M120 96 h60 a10 10 0 0 1 10 10 v10 h-80 v-10 a10 10 0 0 1 10 -10z"/>
+      <path class="stream" d="M150 130 V290" stroke="#a8cad6" stroke-width="10"/>
+      <path class="stream" d="M138 135 V290" stroke="#a8cad6" stroke-width="2" style="animation-delay:-.3s"/>
+      <path class="stream" d="M162 135 V290" stroke="#a8cad6" stroke-width="2" style="animation-delay:-.6s"/>
+    </svg>
+    <div><h3>ئاوی سارد<span class="en">Cold water</span></h3><p class="sm" style="margin-top:8px">دەستەکانت تەڕ بکە. ئاوی گەرم پێویست نییە.</p></div>
+  </div>
+  <div class="col">
+    <svg viewBox="0 0 300 300" fill="none" stroke="#e6e8ea" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+      <path d="M40 210 c30 -10 60 -40 90 -46 c30 -6 70 4 110 -10 M60 240 c40 0 80 -10 120 -6 c30 3 60 -6 90 -20" stroke-opacity=".6"/>
+      <g class="rub"><ellipse cx="150" cy="150" rx="70" ry="46" fill="#1d2024"/><ellipse cx="150" cy="150" rx="70" ry="46"/><path d="M100 140 c30 -16 70 -18 100 -4" stroke-opacity=".5"/></g>
+      <path d="M70 110 l-12 -10 M230 110 l12 -10 M150 82 v-16" stroke="#a8cad6"/>
+    </svg>
+    <div><h3>وەک سابوون<span class="en">Rub it like soap</span></h3><p class="sm" style="margin-top:8px">ستیلەکە بە پەنجە و ناو لەپ و نینۆکەکانتدا بهێنە.</p></div>
+  </div>
+  <div class="col">
+    <svg viewBox="0 0 300 300" fill="none" stroke="#111214" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+      <circle cx="150" cy="160" r="100" stroke-opacity=".25"/>
+      <path d="M150 60 a100 100 0 0 1 0 200" stroke-width="5"/>
+      <path d="M150 40 v-16 M132 24 h36"/>
+      <text x="150" y="180" text-anchor="middle" font-size="64" font-weight="200" fill="#111214" stroke="none" font-family="IBM Plex Sans Arabic">٣٠</text>
+    </svg>
+    <div><h3>سی چرکە<span class="en">Thirty seconds</span></h3><p class="sm" style="margin-top:8px;color:#4f5559">ئیتر بۆنی بکە. هیچ.</p></div>
+  </div>
+</section>
+
+<section class="sec full pad" id="c5" data-code="C5" data-group="product" data-name="چۆن کار دەکات" data-en="Product · how it works, honestly">
+  <span class="badge">C5 · Product · how it works</span>
+  <div class="copy">
+    <h2 class="mid">چۆن کار دەکات؟<span class="en">How does it work?</span></h2>
+    <p class="lead">بۆنی سیر و پیاز لە پێکهاتەی گۆگردییەوە دێت. کیمیاناسان دەڵێن ئەم پێکهاتانە دەکرێت بە توێژاڵی ئۆکسیدی کرۆمی سەر ستیلەوە بلکێن، لە جیاتی پێستت.<span class="en">Garlic and onion smell comes from sulphur compounds. Chemists suggest these may bind to the chromium oxide layer on the steel instead of your skin.</span></p>
+    <p class="honest">ئەمە ڕوونکردنەوەیەکی لۆجیکییە، نەک لێکۆڵینەوەیەکی یەکلاکەرەوە. بۆیە باشترین بەڵگە تاقیکردنەوەیە، لەسەر دەستی خۆت، ئێستا.<span class="en">A plausible explanation, not a settled study. So the best proof is a test on your own hands, now.</span></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn solid" id="goC5" type="button">ستیلەکە نزیک بکەرەوە</button><a class="btn" href="#c6">تاقیکردنەوەکە</a></div>
+  </div>
+  <div class="fig" id="figC5"><canvas id="cvC5"></canvas><span class="lbl k">پێست · گۆگرد <span class="en inl">skin · sulphur</span></span><span class="lbl s">ستیل · ئۆکسیدی کرۆم <span class="en inl">steel · chromium oxide</span></span></div>
+</section>
+
+<section class="sec full pad" id="c6" data-code="C6" data-group="product" data-name="تاقیکردنەوە لە کۆبوونەوەدا" data-en="Product · live test (meeting tool)">
+  <span class="badge">C6 · Product · live test</span>
+  <h2 class="big">با ئێستا تاقی بکەینەوە.<span class="en">Let's test it, right now.</span></h2>
+  <div class="grid">
+    <div>
+      <p class="timer kd" id="timerC6">١٠<small>چرکە</small></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px">
+        <button class="btn" id="startC6" type="button" style="background:var(--ink);color:var(--bone)">دەست پێبکە</button>
+        <button class="btn" id="skipC6" type="button">هەنگاوی دواتر</button>
+        <button class="btn" id="resetC6" type="button">لە سەرەتاوە</button>
+      </div>
+    </div>
+    <div>
+      <div class="steps" id="stepsC6">
+        <div class="step on"><i>١</i><div><b>سیر لە هەردوو لەپت بدە</b><span class="sm">١٠ چرکە</span><span class="en">Rub garlic on both palms · 10 s</span></div><span></span></div>
+        <div class="step"><i>٢</i><div><b>چەپ: تەنها ئاو. ڕاست: ئاو و ستیل</b><span class="sm">٣٠ چرکە</span><span class="en">Left: water only. Right: water and steel · 30 s</span></div><span></span></div>
+        <div class="step"><i>٣</i><div><b>کەسێکی تر، چاو داخراو، بۆنی هەردووکیان دەکات</b><span class="en">Someone else, eyes closed, smells both hands</span></div><span></span></div>
+      </div>
+      <div class="vote" id="voteC6">
+        <button class="btn" type="button" data-v="steel">دەستی ستیل پاکترە</button>
+        <button class="btn" type="button" data-v="water">دەستی ئاو پاکترە</button>
+        <button class="btn" type="button" data-v="same">جیاوازی نییە</button>
+      </div>
+      <div class="tally" id="tallyC6"></div>
+      <p class="sm" style="margin-top:12px">ئەنجامەکان تەنها لەم ئامێرەدا تۆمار دەکرێن. <span class="en inl">Results are kept on this device only.</span> <button class="btn" id="clearC6" type="button" style="min-height:36px;padding:0 .9em;font-size:13px">سڕینەوە</button></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHOLESALE ================= -->
+<section class="sec pad" id="d1" data-code="D1" data-group="trade" data-name="کەس نەیبینیوە" data-en="Trade · nobody here has seen it">
+  <span class="badge">D1 · Trade · nobody here has seen it</span>
+  <h2 class="big">لە سلێمانی<br>کەس نەیبینیوە.<span class="en">Nobody in Sulaymaniyah has seen one.</span></h2>
+  <div class="pts">
+    <div><b>دەوەستن و دەپرسن</b><span class="sm">«ئەمە چییە؟» باشترین دەستپێکی فرۆشتنە.</span><span class="en">Customers stop and ask. That question sells it.</span></div>
+    <div><b>بەسەر ناچێت</b><span class="sm">نە دەتوێتەوە، نە خراپ دەبێت. کۆگاکەت بێ مەترسییە.</span><span class="en">No expiry, no spoilage. Safe stock.</span></div>
+    <div><b>شوێنی کەم</b><span class="sm">١٠ دانە لە سینییەکی بچووکدا، لە تەنیشت شوێنی پارەدان.</span><span class="en">Ten pieces fit one small tray by the till.</span></div>
+    <div><b>دیارییەکی جیاواز</b><span class="sm">لە قوتووی ڕەشدا، بۆ ماڵی نوێ و بووک.</span><span class="en">Boxed and giftable, for new homes and brides.</span></div>
+  </div>
+  <div class="tray"><img src="assets/tray.webp" alt="١٠ دانە سابوونی ستیل لە سینییەکدا" width="2000" height="345"></div>
+</section>
+
+<section class="sec pad" id="d2" data-code="D2" data-group="trade" data-name="کێ دەیکڕێت" data-en="Trade · who buys it">
+  <span class="badge">D2 · Trade · who buys it</span>
+  <h2 class="mid">کێ دەیکڕێت؟<span class="en">Who buys it?</span></h2>
+  <div class="list" id="listD2"></div>
+</section>
+
+<section class="sec pad" id="d3" data-code="D3" data-group="trade" data-name="قازانجەکەت" data-en="Trade · margin calculator">
+  <span class="badge">D3 · Trade · margin calculator</span>
+  <h2 class="big">قازانجەکەت بژمێرە.<span class="en">Work out your margin.</span></h2>
+  <div class="calc">
+    <div class="inp">
+      <div>
+        <label for="qtyD3">چەند دانە؟ <span class="en inl">How many pieces?</span></label>
+        <div class="qty"><b class="kd" id="qtyOut">٢٠</b><span>دانە</span></div>
+        <input id="qtyD3" type="range" min="6" max="150" step="1" value="20" aria-describedby="tierOut">
+      </div>
+      <div>
+        <label>نرخی فرۆشتن بە کڕیار <span class="en inl">Your shelf price</span></label>
+        <div class="seg" id="retailD3" role="group">
+          <button type="button" data-v="7000" aria-pressed="true">٧٬٠٠٠</button>
+          <button type="button" data-v="6500" aria-pressed="false">٦٬٥٠٠</button>
+          <button type="button" data-v="6000" aria-pressed="false">٦٬٠٠٠</button>
+        </div>
+        <p class="sm" style="margin-top:10px">نرخی پێشنیارکراو ٧٬٠٠٠ دینارە، لە ٦٬٠٠٠ کەمتر نا.<span class="en">Recommended 7,000 IQD; please not below 6,000.</span></p>
+      </div>
+      <div class="ladder" id="ladderD3"></div>
+    </div>
+    <div class="out" aria-live="polite">
+      <div class="profit"><span class="sm">قازانجی تۆ <span class="en inl">your profit</span></span><b class="kd" id="profitOut">٦٠٬٠٠٠</b><span class="sm">دینار</span></div>
+      <div class="rowsx">
+        <div><span>جۆری مامەڵە</span><b id="tierOut">کۆفرۆشی، نەقد</b></div>
+        <div><span>نرخی تۆ بۆ هەر دانەیەک</span><b class="kd" id="unitOut">٤٬٠٠٠</b></div>
+        <div><span>قازانج لە هەر دانەیەک</span><b class="kd" id="marginOut">٣٬٠٠٠</b></div>
+        <div><span>کۆی پارەی کڕین</span><b class="kd" id="costOut">٨٠٬٠٠٠</b></div>
+        <div><span>کۆی فرۆشتن</span><b class="kd" id="revOut">١٤٠٬٠٠٠</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec full pad" id="d4" data-code="D4" data-group="trade" data-name="مەرجەکان" data-en="Trade · the terms, as an agreement">
+  <span class="badge">D4 · Trade · the terms</span>
+  <div style="display:grid;gap:24px">
+    <h2 class="big">هیچ مەترسییەک<br>بۆ تۆ نییە.<span class="en">No risk on your side.</span></h2>
+    <p class="lead">یەکەم جار پارە نادەیت. تەنها ئەوەی فرۆشرا دەیدەیت.<span class="en">The first time you pay nothing up front. You pay only for what sells.</span></p>
+  </div>
+  <div class="paper">
+    <h3>ڕێککەوتنی دوکان</h3><span class="sm" style="color:#6c665d">Shop agreement</span>
+    <ol>
+      <li><div>یەکەم سەردان: ٦ بۆ ١٠ دانە بە ئەمانەت. تەنها پارەی ئەوە دەدەیت کە فرۆشرا، ٤٬٥٠٠ بۆ هەر دانەیەک.<span class="en">First visit: 6–10 pieces on consignment. Pay only for what sells, 4,500 each.</span></div></li>
+      <li><div>نیشانەیەکی سەر مێز و دانەیەکی تاقیکردنەوە بەخۆڕایی.<span class="en">A counter sign and one free tester bar.</span></div></li>
+      <li><div>دوای ٧ ڕۆژ دێمەوە بۆ ژماردن و پڕکردنەوە.<span class="en">I come back after 7 days to count and restock.</span></div></li>
+      <li><div>ئەگەر هیچی نەفرۆشرا، دوای ١٤ ڕۆژ دەیبەمەوە. هیچ زیانێک ناکەیت.<span class="en">Nothing sold after 14 days? I take it back. You lose nothing.</span></div></li>
+      <li><div>نرخی فرۆشتن: ٧٬٠٠٠ دینار، لە ٦٬٠٠٠ کەمتر نا.<span class="en">Shelf price 7,000 IQD, not below 6,000.</span></div></li>
+      <li><div>دوای یەکەم پڕکردنەوە: نەقد، ٢٠ دانە بە ٤٬٠٠٠، ٥٠ دانە بە ٣٬٥٠٠.<span class="en">After the first restock: cash, 20 at 4,000, 50 at 3,500.</span></div></li>
+    </ol>
+    <div class="sign"><span>دوکان</span><span>فرۆشیار</span></div>
+    <div class="stamp" aria-hidden="true"><div><b>بێ</b><br>مەترسی</div></div>
+  </div>
+</section>
+
+<section class="sec full pad" id="d5" data-code="D5" data-group="trade" data-name="لەسەر مێزی دوکان" data-en="Trade · the counter display">
+  <span class="badge">D5 · Trade · the counter display</span>
+  <div class="counter">
+    <h2 class="mid" style="margin-bottom:3vw">ئەمە لە تەنیشت شوێنی پارەدانەکەت.<span class="en">This, next to your till.</span></h2>
+    <img src="assets/pair.webp" alt="دوو سابوونی ستیل لەسەر بنکە" width="2000" height="666">
+  </div>
+  <div class="sign" aria-label="نیشانەی سەر مێز">
+    <span class="sm">نوێ</span>
+    <b>بۆنی سیر و پیاز و ماسی لە دەستت لادەبات.</b>
+    <span class="sm">ستیل · ئاوی سارد · سی چرکە</span>
+    <span class="try">تاقی بکەرەوە، بەخۆڕایی</span>
+    <p class="p kd">٧٬٠٠٠ <small>دینار</small></p>
+  </div>
+</section>
+
+<section class="sec pad" id="d6" data-code="D6" data-group="trade" data-name="ڕیکلامەکان" data-en="Trade · the campaign behind it" style="padding-inline:0">
+  <span class="badge">D6 · Trade · the campaign</span>
+  <div style="padding:0 var(--pad)">
+    <h2 class="big">ئێمە ڕیکلام دەکەین.<br>کڕیار دێت بۆ لای تۆ.<span class="en">We run the ads. Customers come to you.</span></h2>
+  </div>
+  <div class="strip" id="stripD6" tabindex="0" aria-label="ڕیکلامەکان"></div>
+  <div class="ctl"><button class="btn" id="prevD6" type="button" aria-label="پێشوو">→</button><button class="btn" id="nextD6" type="button" aria-label="دواتر">←</button></div>
+</section>
+
+<!-- ================= CLOSE ================= -->
+<section class="sec pad" id="e1" data-code="E1" data-group="close" data-name="داواکاری" data-en="Close · order and prices">
+  <span class="badge">E1 · Close · order and prices</span>
+  <h2 class="big">بە ٦ دانە دەست پێبکە.<span class="en">Start with six.</span></h2>
+  <div class="tiers">
+    <div class="tier hl"><small>٦ بۆ ١٠ دانە · بە ئەمانەت</small><b class="kd">٤٬٥٠٠</b><span class="m">پارە دوای فرۆشتن</span><span class="en">6–10 · consignment, pay when sold</span></div>
+    <div class="tier"><small>١٠ بۆ ١٩ دانە · نەقد</small><b class="kd">٤٬٥٠٠</b><span class="m">قازانج ٢٬٥٠٠ لە دانەیەک</span><span class="en">10–19 · cash · 2,500 margin</span></div>
+    <div class="tier"><small>٢٠ بۆ ٤٩ دانە · نەقد</small><b class="kd">٤٬٠٠٠</b><span class="m">قازانج ٣٬٠٠٠ لە دانەیەک</span><span class="en">20–49 · cash · 3,000 margin</span></div>
+    <div class="tier"><small>٥٠ دانە و زیاتر · نەقد</small><b class="kd">٣٬٥٠٠</b><span class="m">قازانج ٣٬٥٠٠ لە دانەیەک</span><span class="en">50+ · cash · 3,500 margin</span></div>
+  </div>
+  <p class="sm" style="margin-top:14px">نرخەکان بە دینارن، بۆ هەر دانەیەک لەگەڵ بنکە و قوتوو. پارێزگاکانی تر: کەمترین ٢٠ دانە بە ٤٬٠٠٠.<span class="en">Prices in IQD per piece, with base and box. Other provinces: minimum 20 at 4,000.</span></p>
+  <div class="contact">
+    <div><p class="sm">پەیوەندی و واتسئاپ <span class="en inl">Call or WhatsApp</span></p><p class="phone" id="phoneOut">0770 123 4567</p><p class="sm" id="phoneNote">ژمارەی نموونەیە، لە لیستی بەشەکان بیگۆڕە.<span class="en">Sample number; set yours in the sections panel.</span></p></div>
+    <img src="assets/top.webp" alt="" width="2000" height="1335" style="width:min(340px,60vw)">
+  </div>
+</section>
+
+<section class="sec full" id="e2" data-code="E2" data-group="close" data-name="کۆتایی" data-en="Close · final, steel under water">
+  <span class="badge">E2 · Close · final</span>
+  <canvas id="cvE2" aria-label="سابوونی ستیل لەژێر ئاودا"></canvas>
+  <div class="copy">
+    <h2 class="big">دوای سیر.<br>پێش هەموو شتێک.<span class="en">After garlic. Before everything else.</span></h2>
+    <p class="sig" style="justify-content:center;margin-top:22px"><b>ستیل</b><i>·</i><b>ئاوی سارد</b><i>·</i><b>سی چرکە</b></p>
+  </div>
+</section>
+
+</main>
+<footer class="foot"><span><b>سابوونی ستیل</b> · ستیلی زەنگنەگرتوو لەگەڵ بنکەی ڕەش و قوتوو</span><span id="footPhone" dir="ltr"></span></footer>
