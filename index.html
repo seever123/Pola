@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سابوونی ستیل · تۆکمە</title>
+<link rel="alternate" hreflang="ckb" href="index.html"><link rel="alternate" hreflang="en" href="en.html"><link rel="alternate" hreflang="ar" href="ar.html">
+<meta name="description" content="سابوونی ستیل: پارچەیەک ستیلی ژەنگنەگرتوو کە بۆنی سیر، پیاز و ماسی لە دەست لادەبات. بە کۆ، بە ئەمانەت یان نەقد، لە تۆکمە.">
+<meta name="theme-color" content="#0b0c0e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tokma">
+<meta property="og:title" content="سابوونی ستیل · تۆکمە">
+<meta property="og:description" content="سابوونی ستیل: پارچەیەک ستیلی ژەنگنەگرتوو کە بۆنی سیر، پیاز و ماسی لە دەست لادەبات. بە کۆ، بە ئەمانەت یان نەقد، لە تۆکمە.">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:locale" content="ckb_IQ">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon_32.png">
+<link rel="apple-touch-icon" href="assets/apple_touch_icon_180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE   occasion: a luxury house presenting an object, with the smell shoved in your face
+   IDEA    the anti-perfume: a fragrance house's launch, inverted. Cold steel against warm, greasy odour
+   PICTURE the bar and its base rebuilt in 3D; odour as a material you can touch, smear and wipe
+   COLOUR  graphite ground, bone paper, brushed steel; sulphur for smell only; a cold water tint
+   TYPE    IBM Plex Sans Arabic, 200 for size, 600 for weight, Latin lines from the same family
+   LAYOUT  full-bleed scenes, sticky scroll stages, the product off-centre; phones stack type, picture, control */
+
+:root{
+  --g0:#0a0b0d;--g1:#111215;--g2:#1a1c20;--g3:#26282d;
+  --steel:#e6e8ea;--steel2:#b9bec4;--mute:#868c93;--line:rgba(230,233,236,.13);
+  --bone:#ece9e2;--bone2:#dedad1;--ink:#111214;--inkm:#5c5a55;
+  --sulf:#c8b448;--sulf2:#8f7d1f;--sulfd:#2a250f;
+  --ice:#a8cad6;
+  --f:'IBM Plex Sans Arabic',system-ui,'Segoe UI',Tahoma,sans-serif;
+  --pad:max(5vw,18px);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:0;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--g0);color:var(--steel);font:17px/1.6 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+button{font:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+.en{display:block;direction:ltr;unicode-bidi:isolate;font-weight:300;letter-spacing:0;color:var(--mute);font-size:max(15px,.32em);line-height:1.3;margin-top:.55em}
+.en.inl{display:inline;margin:0}
+.kd{font-feature-settings:"tnum"}
+.big{font-weight:200;font-size:clamp(46px,8.4vw,150px);line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+.bigb{font-weight:600;font-size:clamp(42px,7vw,124px);line-height:1.02;text-wrap:balance}
+.mid{font-weight:300;font-size:clamp(30px,4.2vw,66px);line-height:1.08;text-wrap:balance}
+.lead{font-size:clamp(18px,1.5vw,22px);line-height:1.6;color:var(--steel2);max-width:34em}
+.lead .en{font-size:15px}
+.sm{font-size:15px;color:var(--mute)}
+.sec{position:relative;overflow:clip}
+.full{min-height:100svh}
+.pad{padding:clamp(72px,10vw,150px) var(--pad)}
+.bone{background:var(--bone);color:var(--ink)}
+.bone .en,.bone .sm{color:var(--inkm)}
+.bone .lead{color:#3b3a37}
+.hint{display:inline-flex;align-items:center;gap:.6em;font-size:14px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:.45em 1em .5em;background:rgba(10,11,13,.4);backdrop-filter:blur(6px)}
+.bone .hint,#b1 .hint{border-color:rgba(17,18,20,.15);background:rgba(236,233,226,.6);color:var(--inkm)}
+.hint i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;padding:.5em 1.4em .6em;border-radius:99px;border:1px solid var(--line);background:var(--g2);color:var(--steel);cursor:pointer;font-size:16px;transition:background .2s,border-color .2s,transform .15s}
+.btn:hover{background:var(--g3);border-color:rgba(230,233,236,.3)}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,.seg button:focus-visible,input:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+.btn.solid{background:var(--steel);color:var(--g0);border-color:var(--steel)}
+.btn.solid:hover{background:#fff}
+.bone .btn{background:transparent;color:var(--ink);border-color:rgba(17,18,20,.2)}
+.bone .btn:hover{background:rgba(17,18,20,.06)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:4px;gap:2px;background:rgba(10,11,13,.5);flex-wrap:wrap}
+.seg button{min-height:42px;padding:0 1.1em;border-radius:99px;border:0;background:transparent;cursor:pointer;color:var(--steel2);font-size:15px}
+.seg button[aria-pressed=true]{background:var(--steel);color:var(--g0)}
+.fill{position:absolute;inset:0;width:100%;height:100%}
+canvas{display:block}
+.rule{height:1px;background:var(--line);border:0;margin:0}
+
+/* ---------------- nav ---------------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);pointer-events:none;mix-blend-mode:difference;color:#fff}
+.nav>*{pointer-events:auto}
+.mark{display:flex;align-items:baseline;gap:.8em;text-decoration:none;color:inherit}
+.mark b{font-weight:600;font-size:18px}
+.mark span{direction:ltr;font-size:12px;letter-spacing:.06em;opacity:.7}
+.prog{position:fixed;inset:0 0 auto 0;height:2px;z-index:61;pointer-events:none}
+.prog i{display:block;height:100%;width:0;background:var(--steel);opacity:.7}
+
+/* ---------------- section badges + presenter ---------------- */
+
+/* ---------------- A1 steel hero ---------------- */
+#a1{background:radial-gradient(120% 90% at 35% 45%,#1d1f24 0%,var(--g0) 62%);display:grid}
+#a1 .ghost{position:absolute;inset:auto 0 -4vw 0;text-align:center;font-weight:600;font-size:46vw;line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(230,233,236,.07);pointer-events:none;user-select:none}
+#a1 .stage3d{position:absolute;inset:0;width:100%;height:100%}
+#a1 .copy{position:relative;z-index:2;align-self:end;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:4vw;padding:0 var(--pad) clamp(28px,5vw,64px);pointer-events:none}
+#a1 .copy>*{pointer-events:auto}
+#a1 h1{grid-column:1}
+#a1 .side{grid-column:2;align-self:end;display:grid;gap:18px;justify-items:end;text-align:end}
+.sig{display:flex;gap:.8em;flex-wrap:wrap;font-size:clamp(16px,1.4vw,20px);color:var(--steel2)}
+.sig b{font-weight:500;color:var(--steel)}
+.sig i{font-style:normal;opacity:.35}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.chips span{border:1px solid var(--line);border-radius:99px;padding:.3em .9em .35em;font-size:14px;color:var(--steel2)}
+#a1 .hint{position:absolute;top:84px;inset-inline-start:var(--pad);z-index:2}
+
+/* ---------------- A2 odour wipe hero ---------------- */
+#a2{background:var(--g0)}
+#a2 .clean{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:4vw;padding:90px var(--pad) 60px;background:radial-gradient(90% 80% at 30% 50%,#22252a,var(--g0) 70%)}
+#a2 .clean img{width:100%;max-width:820px;justify-self:center;filter:drop-shadow(0 40px 60px rgba(0,0,0,.5))}
+#a2 canvas.fog{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:none}
+#a2 .tool{position:absolute;width:150px;pointer-events:none;z-index:4;transform:translate(-50%,-50%) rotate(-12deg);opacity:0;transition:opacity .2s;filter:drop-shadow(0 12px 18px rgba(0,0,0,.45))}
+#a2 .ui{position:absolute;inset:auto 0 0 0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 var(--pad) 28px;pointer-events:none}
+#a2 .ui>*{pointer-events:auto}
+#a2 .meter{font-size:14px;color:var(--steel2);direction:rtl}
+#a2 .meter b{font-weight:600;font-size:22px;color:var(--steel)}
+
+/* ---------------- A3 split ---------------- */
+#a3{display:grid;grid-template-columns:1fr 1fr}
+#a3 .half{display:grid;align-content:start;padding:17vh var(--pad) 150px;min-height:100svh}
+#a3 .half:nth-of-type(1){background:var(--bone);color:var(--ink)}
+#a3 .half:nth-of-type(1) .en{color:var(--inkm)}
+#a3 .half:nth-of-type(2){background:var(--g0);text-align:end}
+#a3 .w{font-weight:600;font-size:clamp(54px,10vw,190px);line-height:.95}
+#a3 .prod{position:absolute;left:50%;top:64%;width:min(46vw,760px);transform:translate(-50%,-38%);pointer-events:none;filter:drop-shadow(0 50px 50px rgba(0,0,0,.45));transition:transform .4s ease-out}
+#a3 .cyc{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:3}
+#a3 .cyc button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(128,128,128,.5);background:rgba(128,128,128,.12);cursor:pointer;color:#888;font-size:13px}
+#a3 .cyc button[aria-pressed=true]{background:#888;color:#fff}
+#a3 .word{transition:opacity .35s,transform .35s}
+#a3 .word.out{opacity:0;transform:translateY(12px)}
+
+/* ---------------- A4 anti-perfume ---------------- */
+#a4{background:var(--bone);color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center}
+#a4 .zero{position:absolute;inset-inline-end:-2vw;top:50%;transform:translateY(-52%);font-weight:200;font-size:62vw;line-height:.7;color:rgba(17,18,20,.055);pointer-events:none;direction:ltr}
+#a4 .lab{position:relative;z-index:1;padding:120px var(--pad);display:grid;gap:28px}
+#a4 .label{border:1px solid rgba(17,18,20,.25);padding:22px 26px;display:grid;gap:10px;max-width:440px;background:rgba(255,255,255,.25)}
+#a4 .label div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid rgba(17,18,20,.12);padding-bottom:8px;font-size:15px}
+#a4 .label div:last-child{border:0;padding:0}
+#a4 .label b{font-weight:600}
+#a4 .shot{position:relative;align-self:stretch;display:grid;place-items:center;background:radial-gradient(60% 55% at 50% 48%,#fff 0%,rgba(255,255,255,0) 70%)}
+#a4 .shot img{width:min(92%,760px);filter:drop-shadow(0 50px 40px rgba(60,55,45,.28));animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px) rotate(1deg)}}
+
+/* ---------------- B1 fingerprints ---------------- */
+#b1{background:linear-gradient(180deg,#efece6,#e3dfd6);color:var(--ink)}
+#b1 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#b1 .copy{position:relative;z-index:2;padding:110px var(--pad) 0;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:4vw;pointer-events:none}
+#b1 .count{text-align:end;align-self:start}
+#b1 .count b{display:block;font-weight:200;font-size:clamp(90px,14vw,240px);line-height:.85}
+#b1 .ui{position:absolute;z-index:3;inset:auto 0 0 0;padding:0 var(--pad) 30px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#b1 .tool{position:absolute;width:140px;pointer-events:none;z-index:4;transform:translate(-50%,-50%) rotate(-14deg);display:none;filter:drop-shadow(0 14px 16px rgba(60,50,30,.35))}
+#b1.wiping canvas{cursor:none}
+#b1 .done{position:absolute;inset:0;display:grid;place-items:center;z-index:2;pointer-events:none;opacity:0;transition:opacity .6s}
+#b1 .done.on{opacity:1}
+
+/* ---------------- B2 UV torch ---------------- */
+#b2{background:#050607;min-height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#b2 .copy{position:relative;z-index:3;padding:96px var(--pad) 0;display:flex;justify-content:space-between;gap:4vw;align-items:flex-start;flex-wrap:wrap;pointer-events:none}
+#b2 .scene{position:relative;margin:2vw auto 0;width:min(100%,1600px,calc((100svh - 300px) * 2.22));aspect-ratio:16/7.2;align-self:center;touch-action:none;cursor:crosshair}
+#b2 .scene svg,#b2 .scene canvas{position:absolute;inset:0;width:100%;height:100%}
+#b2 .scene svg{color:rgba(230,233,236,.28)}
+#b2 .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px var(--pad) 28px;flex-wrap:wrap}
+#b2 .found b{font-weight:600;font-size:28px;color:var(--sulf)}
+
+/* ---------------- B3 lift ---------------- */
+
+/* ---------------- B4 chat ---------------- */
+@keyframes dot{50%{transform:translateY(-4px);opacity:.4}}
+
+/* ---------------- B5 19:58 ---------------- */
+
+/* ---------------- B6 odour index ---------------- */
+#b6{background:var(--g1);transition:background .6s}
+#b6 canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#b6 .rows{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);margin-top:3vw}
+#b6 .rows button{background:none;border:0;border-inline-start:1px solid var(--line);padding:28px 22px 34px;text-align:start;cursor:pointer;color:inherit;display:grid;gap:8px;min-height:170px;align-content:start;transition:background .3s}
+#b6 .rows button:first-child{border-inline-start:0}
+#b6 .rows button b{font-weight:600;font-size:clamp(38px,5.4vw,96px);line-height:1}
+#b6 .rows button[aria-pressed=true]{background:rgba(0,0,0,.18)}
+#b6 .say{position:relative;z-index:2;min-height:2.3em;margin-top:3vw}
+#b6 .head{position:relative;z-index:2;display:flex;justify-content:space-between;gap:4vw;flex-wrap:wrap;align-items:end}
+
+/* ---------------- B7 handshake ---------------- */
+#b7{height:300vh;background:#0b0c0e}
+#b7 .stick{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+#b7 .fp{position:absolute;width:min(46vh,40vw);aspect-ratio:820/1040;background-size:contain;background-repeat:no-repeat;will-change:transform}
+#b7 .fp.a{filter:drop-shadow(0 0 22px rgba(230,233,236,.15))}
+#b7 .fp .tint{position:absolute;inset:0;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;background:var(--sulf)}
+#b7 .t1,#b7 .t2{position:absolute;text-align:center;z-index:3;padding:0 var(--pad)}
+#b7 .t1{top:16vh}
+#b7 .t2{bottom:12vh;opacity:0}
+
+/* ---------------- B8 breathe ---------------- */
+@keyframes breathe{0%,100%{transform:scale(.82)}45%,55%{transform:scale(1)}}
+
+/* ---------------- C1 exploded ---------------- */
+#c1{height:420vh;background:radial-gradient(80% 70% at 50% 50%,#1b1d21,var(--g0) 70%)}
+#c1 .stick{position:sticky;top:0;height:100svh;overflow:hidden}
+#c1 canvas{position:absolute;inset:0;width:100%;height:100%}
+#c1 .ttl{position:absolute;top:92px;inset-inline-end:var(--pad);z-index:3;max-width:min(420px,32vw);text-align:end}
+@media(max-width:900px){#c1 .ttl{max-width:none;inset-inline-start:var(--pad);text-align:start}}
+#c1 .call{position:absolute;z-index:3;left:0;top:0;width:clamp(220px,22vw,320px);opacity:0;transition:opacity .35s;pointer-events:none}
+#c1 .call.on{opacity:1}
+#c1 .call .ln{position:absolute;height:1px;background:rgba(230,233,236,.45);transform-origin:0 0}
+#c1 .call .dot{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--steel);box-shadow:0 0 0 5px rgba(230,233,236,.15);transform:translate(-50%,-50%)}
+#c1 .call .box{position:absolute;padding:12px 0;border-top:1px solid rgba(230,233,236,.45)}
+#c1 .call b{font-weight:500;font-size:19px;display:block;line-height:1.35}
+#c1 .call .en{font-size:13px;margin-top:4px}
+#c1 .pg{position:absolute;bottom:28px;inset-inline-end:var(--pad);z-index:3;display:flex;gap:6px}
+#c1 .pg i{width:26px;height:3px;background:var(--g3);border-radius:2px}
+#c1 .pg i.on{background:var(--steel)}
+
+/* ---------------- C2 turntable ---------------- */
+#c2{background:#0d0e10;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#c2 .top{display:flex;justify-content:space-between;align-items:end;gap:4vw;flex-wrap:wrap;padding:110px var(--pad) 0;position:relative;z-index:2}
+#c2 .view{position:relative;min-height:62vh;touch-action:pan-y;cursor:grab}
+#c2 .view:active{cursor:grabbing}
+#c2 .view canvas{position:absolute;inset:0;width:100%;height:100%}
+#c2 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);position:relative;z-index:2}
+#c2 .facts div{padding:26px var(--pad) 34px;border-inline-start:1px solid var(--line)}
+#c2 .facts div:first-child{border:0}
+#c2 .facts b{display:block;font-weight:500;font-size:clamp(20px,1.8vw,26px)}
+#c2 .ctl{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+/* ---------------- C3 notes ---------------- */
+
+/* ---------------- C4 ritual ---------------- */
+@keyframes flow{to{stroke-dashoffset:-36}}
+@keyframes rub{50%{transform:translate(18px,-6px) rotate(8deg)}}
+
+/* ---------------- C5 mechanism ---------------- */
+#c5{background:var(--g1);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:5vw;align-items:center}
+#c5 .fig{position:relative;min-height:min(70vh,640px);border-radius:4px;overflow:hidden;background:#0c0d0f;touch-action:none}
+#c5 .fig canvas{position:absolute;inset:0;width:100%;height:100%}
+#c5 .fig .lbl{position:absolute;bottom:16px;font-size:14px;color:var(--steel2);z-index:2}
+#c5 .fig .lbl.s{right:18px}
+#c5 .fig .lbl.k{left:18px;color:#d9b9a3}
+#c5 .copy{display:grid;gap:24px}
+#c5 .honest{border-inline-start:2px solid var(--sulf);padding-inline-start:18px;color:var(--steel2);font-size:16px}
+
+/* ---------------- C6 live test ---------------- */
+
+/* ---------------- D1 never seen ---------------- */
+#d1{background:linear-gradient(180deg,var(--g0) 0%,#15171a 100%);display:grid;grid-template-rows:auto auto}
+#d1 .pts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:5vw;border-top:1px solid var(--line)}
+#d1 .pts div{padding:24px 22px 0;border-inline-start:1px solid var(--line)}
+#d1 .pts div:first-child{border:0;padding-inline-start:0}
+#d1 .pts b{display:block;font-weight:500;font-size:clamp(20px,1.7vw,26px);line-height:1.25;margin-bottom:6px}
+#d1 .tray{margin:5vw calc(-1 * var(--pad)) 0;position:relative}
+#d1 .tray img{width:100%;max-width:1700px;margin:0 auto}
+
+/* ---------------- D2 who buys ---------------- */
+
+/* ---------------- D3 calculator ---------------- */
+
+/* ---------------- D4 deal (the agreement card) ---------------- */
+
+/* ---------------- D5 counter ---------------- */
+
+/* ---------------- D6 campaign ---------------- */
+#d6{background:var(--g0)}
+#d6 .strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4vw var(--pad) 26px;scrollbar-width:thin;scrollbar-color:var(--g3) transparent}
+#d6 .strip>*{flex:none;scroll-snap-align:center;width:min(360px,72vw);border-radius:6px;overflow:hidden;background:var(--g2)}
+#d6 .strip img,#d6 .strip video{width:100%;height:auto;display:block}
+#d6 .strip .tall{width:min(300px,62vw)}
+#d6 .ctl{display:flex;gap:10px;padding:0 var(--pad)}
+
+/* ---------------- E1 order ---------------- */
+#e1{background:var(--bone);color:var(--ink)}
+#e1 .tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:4vw;border-top:2px solid var(--ink)}
+#e1 .tier{padding:26px 22px 30px;border-inline-start:1px solid rgba(17,18,20,.18);display:grid;gap:6px;align-content:start}
+#e1 .tier:first-child{border:0;padding-inline-start:0}
+#e1 .tier small{font-size:15px;color:var(--inkm)}
+#e1 .tier b{font-weight:200;font-size:clamp(48px,5.6vw,96px);line-height:1;white-space:nowrap}
+#e1 .tier .m{font-weight:600;font-size:16px}
+#e1 .tier.hl{background:var(--ink);color:var(--bone);padding-inline:22px}
+#e1 .tier.hl small{color:#a19c92}
+#e1 .contact{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4vw;align-items:end;margin-top:6vw}
+#e1 .phone{font-weight:200;font-size:clamp(44px,6vw,104px);line-height:1;direction:ltr;text-align:left;white-space:nowrap}
+
+/* ---------------- E2 final ---------------- */
+#e2{background:radial-gradient(70% 60% at 50% 40%,#1c1e22,var(--g0) 70%);display:grid}
+#e2 canvas{position:absolute;inset:0;width:100%;height:100%}
+#e2 .copy{position:relative;z-index:2;align-self:end;text-align:center;padding:0 var(--pad) 8vh;pointer-events:none}
+.foot{background:#070809;padding:40px var(--pad);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+.foot b{color:var(--steel);font-weight:600}
+
+/* ---------------- motion off ---------------- */
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* ---------------- 900px and down ---------------- */
+@media (max-width:900px){
+  #a1 .copy{grid-template-columns:1fr}
+  #a1 .side{grid-column:1;justify-items:start;text-align:start}
+  .chips{justify-content:flex-start}
+  #a2 .clean,#a4,#c5{grid-template-columns:1fr}
+  #a2 .clean{align-content:center}
+  #a4 .shot{min-height:50vh;order:-1}
+  #b1 .copy{grid-template-columns:1fr}
+  #b1 .count{text-align:start}
+  #b6 .rows{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #b6 .rows button:nth-child(3){border-inline-start:0}
+  #b6 .rows button{border-top:1px solid var(--line);min-height:150px}
+  #d1 .pts,#e1 .tiers{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #d1 .pts div:nth-child(3),#e1 .tier:nth-child(3){border-inline-start:0;padding-inline-start:0}
+  #d1 .pts div{padding-bottom:22px}
+  #c2 .facts{grid-template-columns:1fr}
+  #c2 .facts div{border-inline-start:0;border-top:1px solid var(--line)}
+  #e1 .contact{grid-template-columns:1fr}
+  #a2 .ui .hint{display:none}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .nav .mark span{display:none}
+  #a3{grid-template-columns:1fr}
+  #a3 .half{min-height:60svh;padding-bottom:90px}
+  #a3 .half:nth-of-type(2){text-align:start;padding-top:200px}
+  #a3 .prod{top:60svh;width:92vw;transform:translate(-50%,-50%)}
+  #b2 .scene{aspect-ratio:16/12}
+  #c1 .call{width:180px}
+  #c1 .call b{font-size:15px}
+  #e1 .tier.hl{padding-inline:14px}
+}
+
+/* ---- brand, language switch, LTR ---- */
+.mark{align-items:center}
+.mark img{height:24px;width:auto;display:block}
+.mark b{font-size:15px;font-weight:500;opacity:.85}
+.mark i{width:1px;height:18px;background:currentColor;opacity:.35}
+.navr{display:flex;gap:14px;align-items:center}
+.lang{display:flex;gap:2px;border:1px solid rgba(255,255,255,.45);border-radius:99px;padding:3px}
+.lang a{color:#fff;text-decoration:none;font-size:13px;line-height:32px;padding:0 .85em;border-radius:99px;opacity:.7}
+.lang a[aria-current]{background:#fff;color:#000;opacity:1}
+.en:empty{display:none}
+[dir=ltr] #a2 .meter{direction:ltr}
+[dir=ltr] .mark span{direction:ltr}
+#e1 .card{display:grid;gap:10px;justify-items:start;margin-top:26px}
+#e1 .card .tile{background:#fff;border-radius:10px;padding:18px 22px 14px;box-shadow:0 1px 0 rgba(17,18,20,.08),0 14px 40px -20px rgba(17,18,20,.35)}
+#e1 .card img{display:block;width:min(260px,56vw);height:auto}
+#e1 .card p{font-size:14px;color:var(--inkm)}
+.foot .brand{display:flex;align-items:center;gap:12px}
+.foot .brand img{height:22px;width:auto;opacity:.9}
+@media (max-width:600px){.mark b,.mark i{display:none}.lang a{padding:0 .6em}}
+.sm:empty{display:none}
+/* Latin runs wider than Arabic script at the same size */
+html[lang=en] .big{font-size:clamp(42px,6.6vw,124px);letter-spacing:-.025em}
+html[lang=en] #a3 .w{font-size:clamp(44px,6.2vw,120px);letter-spacing:-.02em}
+[dir=ltr] #c1 .ttl{inset-inline-end:auto;left:var(--pad);text-align:left}
+[dir=rtl] #e1 .phone{text-align:right}
+@media (max-width:600px){.mark img{height:20px}.navr{gap:8px}.lang a{font-size:12px;line-height:28px}}
+
+/* contact */
+#e1 .reach{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+#e1 .reach .btn{background:var(--ink);color:var(--bone);border-color:var(--ink);text-decoration:none}
+#e1 .reach .btn:hover{background:#000}
+#e1 .reach .btn.ghost{background:transparent;color:var(--ink);border-color:rgba(17,18,20,.3)}
+#e1 .reach .btn.ghost:hover{background:rgba(17,18,20,.06)}
+#e1 .reach svg{width:20px;height:20px;flex:none}
+
+</style>
+</head>
+<body>
+<div class="prog"><i id="progbar"></i></div>
+<header class="nav">
+  <a class="mark" href="#a1"><img src="assets/tokma_kurdish_word_reverse.svg" alt="Tokma" width="120" height="28"><i></i><b>سابوونی ستیل</b></a>
+  <div class="navr">
+    <nav class="lang" aria-label="Language">
+      <a href="index.html" lang="ckb" aria-current="page">کوردی</a><a href="en.html" lang="en">EN</a><a href="ar.html" lang="ar">عربي</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= OPENING ================= -->
+<section class="sec full" id="a1">
+  <div class="ghost" aria-hidden="true">ستیل</div>
+  <canvas class="stage3d" id="cvA1" aria-label="سابوونی ستیل و بنکەکەی"></canvas>
+  <span class="hint"><i></i>ڕایبکێشە بۆ سووڕاندن <span class="en inl">drag to turn</span></span>
+  <div class="copy">
+    <h1 class="big">بۆنەکە دەڕوات.<br>ستیلەکە دەمێنێت.<span class="en">The smell leaves. The steel stays.</span></h1>
+    <div class="side">
+      <p class="sig"><b>ستیل</b><i>·</i><b>ئاوی سارد</b><i>·</i><b>سی چرکە</b></p>
+      <p class="lead">سابوونێک لە ستیلی ژەنگنەگرتوو. بۆ بۆن، نەک بۆ کەف.<span class="en">A soap made of stainless steel. For smell, not for foam.</span></p>
+      <div class="chips"><span>بێ کیمیاوی</span><span>بێ عەتر</span><span>هەرگیز تەواو نابێت</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec full" id="a2">
+  <div class="clean">
+    <div>
+      <h2 class="big">سی چرکە.<br>ئاوی سارد.<br>ستیل.<span class="en">Thirty seconds. Cold water. Steel.</span></h2>
+    </div>
+    <img src="assets/hero.webp" alt="سابوونی ستیل لەسەر بنکە ڕەشەکەی" width="2000" height="1019">
+  </div>
+  <canvas class="fog" id="cvA2"></canvas>
+  <img class="tool" id="toolA2" src="assets/side.webp" alt="" aria-hidden="true">
+  <div class="ui">
+    <span class="hint"><i></i>بە ستیلەکە بیسڕەوە <span class="en inl">wipe it with the steel</span></span>
+    <span class="meter">بۆن: <b id="meterA2">١٠٠٪</b></span>
+    <button class="btn" id="resetA2" type="button">دووبارە</button>
+  </div>
+</section>
+
+<section class="sec full" id="a3">
+  <div class="half">
+    <p class="w word" id="a3w1">دوای سیر.</p>
+    <p class="en word" id="a3e1">After garlic.</p>
+  </div>
+  <div class="half">
+    <p class="w word" id="a3w2">پێش تەوقە.</p>
+    <p class="en word" id="a3e2">Before the handshake.</p>
+  </div>
+  <img class="prod" id="a3prod" src="assets/hero.webp" alt="سابوونی ستیل" width="2000" height="1019">
+  <div class="cyc" id="a3cyc"></div>
+</section>
+
+<section class="sec full" id="a4">
+  <div class="zero" aria-hidden="true">0</div>
+  <div class="lab">
+    <h2 class="big">ئەمە عەتر نییە.<br>پێچەوانەکەیەتی.<span class="en">Not a perfume. The opposite of one.</span></h2>
+    <p class="lead">عەتر بۆنێک دەخاتە سەر بۆنێک. ئەم پارچە ستیلە هیچ ناخاتە سەر دەستت.<span class="en">Perfume puts a smell on top of a smell. This piece of steel puts nothing on your hands.</span></p>
+    <div class="label">
+      <div><span>ناو</span><b>سابوونی ستیل</b></div>
+      <div><span>بۆن</span><b>هیچ</b></div>
+      <div><span>پێکهاتە</span><b>ستیلی ژەنگنەگرتوو</b></div>
+      <div><span>بەکارهێنان</span><b>ئاوی سارد · سی چرکە</b></div>
+      <div><span>تەمەن</span><b>تەواو نابێت</b></div>
+    </div>
+  </div>
+  <div class="shot"><img src="assets/wet.webp" alt="سابوونی ستیل بە دڵۆپی ئاوەوە" width="2000" height="1374"></div>
+</section>
+
+<!-- ================= SHOCK ================= -->
+<section class="sec full" id="b1">
+  <canvas id="cvB1"></canvas>
+  <img class="tool" id="toolB1" src="assets/side.webp" alt="" aria-hidden="true">
+  <div class="copy">
+    <h2 class="mid">هەرچییەک دەستی لێدەدەیت،<br>بۆنەکەی وەردەگرێت.<span class="en">Everything you touch takes the smell.</span></h2>
+    <p class="count"><b class="kd" id="countB1">٠</b><span>شت دەستت لێدا</span><span class="en">things touched</span></p>
+  </div>
+  <div class="done" id="doneB1"><p class="mid">پاک. بێ بۆن.<span class="en">Clean. No smell.</span></p></div>
+  <div class="ui">
+    <span class="hint" id="hintB1"><i></i>دەست بخەرە سەر ئەم ڕووە <span class="en inl">touch this surface, anywhere</span></span>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" id="wipeB1" type="button" aria-pressed="false">ستیلەکە هەڵبگرە</button>
+      <button class="btn" id="resetB1" type="button">دووبارە</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="b2">
+  <div class="copy">
+    <h2 class="mid">نایبینیت.<br>ئەوان بۆنی دەکەن.<span class="en">You can't see it. They can smell it.</span></h2>
+    <p class="lead" style="max-width:24em">چراکە بجوڵێنە. ئەمە ڕۆژێکە لە دوای خواردنێک کە سیری تێدابوو.<span class="en">Move the light. One day, after one meal with garlic in it.</span></p>
+  </div>
+  <div class="scene" id="sceneB2">
+    <svg viewBox="0 0 1600 720" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <!-- door edge + lever handle -->
+      <path d="M40 40 V700 M150 40 V700"/>
+      <rect x="86" y="300" width="34" height="120" rx="12"/>
+      <path d="M103 330 h-6 a10 10 0 0 0 0 20 h-80 a12 12 0 0 1 -12 -12 v0 a12 12 0 0 1 12 -12 h86"/>
+      <circle cx="103" cy="390" r="7"/>
+      <!-- light switch -->
+      <rect x="250" y="190" width="120" height="170" rx="14"/>
+      <rect x="290" y="232" width="40" height="86" rx="8"/>
+      <path d="M296 275 h28"/>
+      <!-- phone lying on counter -->
+      <path d="M0 560 H1600" stroke-width="1.4"/>
+      <rect x="440" y="470" width="300" height="80" rx="22" transform="skewX(-28)"/>
+      <rect x="452" y="480" width="276" height="60" rx="16" transform="skewX(-28)" stroke-width="1"/>
+      <!-- glass -->
+      <path d="M800 330 L816 548 a46 10 0 0 0 92 0 L924 330"/>
+      <ellipse cx="862" cy="330" rx="62" ry="13"/>
+      <path d="M810 450 a52 10 0 0 0 104 0" stroke-width="1.2"/>
+      <!-- fridge handle -->
+      <path d="M1010 40 V500 M1010 500 H1240 M1240 40 V500" stroke-width="1.4"/>
+      <rect x="1196" y="120" width="18" height="230" rx="9"/>
+      <path d="M1205 140 v-24 M1205 330 v24" stroke-width="1.4"/>
+      <!-- towel on rail -->
+      <path d="M1300 210 H1560"/>
+      <circle cx="1300" cy="210" r="6"/><circle cx="1560" cy="210" r="6"/>
+      <path d="M1340 210 c-6 90 4 180 -8 270 h150 c-8 -90 6 -180 0 -270"/>
+      <path d="M1344 440 h140" stroke-width="1"/>
+      <!-- tv remote on counter -->
+      <rect x="1120" y="520" width="200" height="34" rx="16" transform="skewX(-30)"/>
+    </svg>
+    <canvas id="cvB2"></canvas>
+  </div>
+  <div class="foot">
+    <p class="found">شوێنپەنجە دۆزرایەوە: <b class="kd" id="foundB2">٠</b> <span class="sm">لە ١٤</span></p>
+    <p class="sm">دەسک، سویچ، مۆبایل، پەرداخ، سەلاجە، خاولی، ڕیمۆت</p>
+  </div>
+</section>
+
+<section class="sec full pad" id="b6">
+  <canvas id="cvB6"></canvas>
+  <div class="head">
+    <h2 class="big">کامیان ئەمڕۆ<br>لەسەر دەستتە؟<span class="en">Which one is on your hands today?</span></h2>
+    <span class="hint"><i></i>یەکێکیان هەڵبژێرە <span class="en inl">pick one</span></span>
+  </div>
+  <p class="say mid" id="sayB6" aria-live="polite">&nbsp;</p>
+  <div class="rows" id="rowsB6">
+    <button type="button" data-k="garlic" aria-pressed="false"><b>سیر</b><span class="en">Garlic</span></button>
+    <button type="button" data-k="onion" aria-pressed="false"><b>پیاز</b><span class="en">Onion</span></button>
+    <button type="button" data-k="fish" aria-pressed="false"><b>ماسی</b><span class="en">Fish</span></button>
+    <button type="button" data-k="soap" aria-pressed="false"><b>سابوون</b><span class="en">Ordinary soap</span></button>
+  </div>
+</section>
+
+<section class="sec" id="b7">
+  <div class="stick">
+    <p class="t1 big" id="b7t1">تەوقە.<span class="en">A handshake.</span></p>
+    <div class="fp a" id="fpA" style="background-image:url(assets/fpbig0.webp)"></div>
+    <div class="fp b" id="fpB" style="background-image:url(assets/fpbig1.webp);--m:url(assets/fpbig1.webp)"><div class="tint" id="tintB" style="--m:url(assets/fpbig1.webp)"></div></div>
+    <p class="t2 mid" id="b7t2">بۆنەکەش دەگوازرێتەوە.<span class="en">The smell goes with it.</span></p>
+  </div>
+</section>
+
+<!-- ================= PRODUCT ================= -->
+<section class="sec" id="c1">
+  <div class="stick">
+    <canvas id="cvC1" aria-label="سابوون و بنکەکە جیا دەکرێنەوە"></canvas>
+    <div class="ttl"><h2 class="mid">دوو پارچە. هیچی تر.<span class="en">Two pieces. Nothing else.</span></h2></div>
+    <div id="callsC1"></div>
+    <div class="pg" id="pgC1"></div>
+  </div>
+</section>
+
+<section class="sec full" id="c2">
+  <div class="top">
+    <h2 class="big">سارد. قورس. لووس.<span class="en">Cold. Heavy. Smooth.</span></h2>
+    <div class="ctl">
+      <div class="seg" id="segC2" role="group" aria-label="شێوە">
+        <button type="button" data-v="base" aria-pressed="true">لەسەر بنکە</button>
+        <button type="button" data-v="bar" aria-pressed="false">بەتەنها</button>
+        <button type="button" data-v="wet" aria-pressed="false">تەڕ</button>
+      </div>
+    </div>
+  </div>
+  <div class="view" id="viewC2"><canvas id="cvC2" aria-label="سابوونی ستیل، بیسووڕێنە"></canvas></div>
+  <div class="facts">
+    <div><b>ناتوێتەوە</b><span class="sm">وەک سابوون بچووک نابێتەوە</span><span class="en">Never wears down like soap</span></div>
+    <div><b>بەسەرچوونی نییە</b><span class="sm">لە ڕەفەی دوکاندا خراپ نابێت</span><span class="en">No expiry date on the shelf</span></div>
+    <div><b>بێ بۆن، بێ کیمیاوی</b><span class="sm">هیچ شتێک لەسەر پێست بەجێناهێڵێت</span><span class="en">Leaves nothing on the skin</span></div>
+  </div>
+</section>
+
+<section class="sec full pad" id="c5">
+  <div class="copy">
+    <h2 class="mid">چۆن کار دەکات؟<span class="en">How does it work?</span></h2>
+    <p class="lead">بۆنی سیر و پیاز لە پێکهاتەی گۆگردییەوە دێت. کیمیاناسان دەڵێن ئەم پێکهاتانە دەکرێت بە توێژاڵی ئۆکسیدی کرۆمی سەر ستیلەوە بلکێن، لە جیاتی پێستت.<span class="en">Garlic and onion smell comes from sulphur compounds. Chemists suggest these may bind to the chromium oxide layer on the steel instead of your skin.</span></p>
+    <p class="honest">ئەمە ڕوونکردنەوەیەکی لۆجیکییە، نەک لێکۆڵینەوەیەکی یەکلاکەرەوە. بۆیە باشترین بەڵگە تاقیکردنەوەیە، لەسەر دەستی خۆت، ئێستا.<span class="en">A plausible explanation, not a settled study. So the best proof is a test on your own hands, now.</span></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn solid" id="goC5" type="button">ستیلەکە نزیک بکەرەوە</button></div>
+  </div>
+  <div class="fig" id="figC5"><canvas id="cvC5"></canvas><span class="lbl k">پێست · گۆگرد <span class="en inl">skin · sulphur</span></span><span class="lbl s">ستیل · ئۆکسیدی کرۆم <span class="en inl">steel · chromium oxide</span></span></div>
+</section>
+
+<!-- ================= CLOSE ================= -->
+<section class="sec pad" id="e1">
+  <h2 class="big">ئێستا داوابکە!<span class="en">Order Now!</span></h2>
+
+  <div class="contact">
+    <div>
+      <p class="sm">پەیوەندی و واتسئاپ <span class="en inl">Call or WhatsApp</span></p>
+      <p class="phone"><a href="tel:+9647771524360" style="color:inherit;text-decoration:none">0777 152 4360</a></p>
+      <div class="reach">
+        <a class="btn" href="https://wa.me/9647771524360?text=%D8%B3%DA%B5%D8%A7%D9%88%D8%8C%20%D8%AF%DB%95%D9%85%DB%95%D9%88%DB%8E%D8%AA%20%D8%B2%DB%8C%D8%A7%D8%AA%D8%B1%20%D9%84%DB%95%D8%B3%DB%95%D8%B1%20%D8%B3%D8%A7%D8%A8%D9%88%D9%88%D9%86%DB%8C%20%D8%B3%D8%AA%DB%8C%D9%84%20%D8%A8%D8%B2%D8%A7%D9%86%D9%85." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>نامە لە واتسئاپ</a>
+        <a class="btn ghost" href="tel:+9647771524360">پەیوەندی بکە</a>
+      </div>
+      <div class="card"><div class="tile"><img src="assets/tokma_kurdish_color.svg" alt="Tokma · 0777 152 4360" width="336" height="207"></div><p>بارکۆدەکەی ناو لۆگۆکەمان ژمارەی تەلەفۆنەکەمانە.</p></div>
+    </div>
+    <img src="assets/top.webp" alt="" width="2000" height="1335" style="width:min(340px,60vw)">
+  </div>
+</section>
+
+<section class="sec full" id="e2">
+  <canvas id="cvE2" aria-label="سابوونی ستیل لەژێر ئاودا"></canvas>
+  <div class="copy">
+    <h2 class="big">دوای سیر.<br>پێش هەموو شتێک.<span class="en">After garlic. Before everything else.</span></h2>
+    <p class="sig" style="justify-content:center;margin-top:22px"><b>ستیل</b><i>·</i><b>ئاوی سارد</b><i>·</i><b>سی چرکە</b></p>
+  </div>
+</section>
+
+</main>
+<footer class="foot"><span class="brand"><img src="assets/tokma_kurdish_word_reverse.svg" alt="Tokma" width="96" height="22"><span><b>سابوونی ستیل</b> · ستیلی ژەنگنەگرتوو لەگەڵ بنکەی ڕەش و قوتوو</span></span><a id="footPhone" dir="ltr" href="tel:+9647771524360" style="color:inherit;text-decoration:none">0777 152 4360</a></footer>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
+{
+const STR = {"latin": false, "ad": "ڕیکلام", "a2": {"line": "دەستت بۆنی سیر دەدات.", "narrow": ["دەستت", "بۆنی سیر دەدات."], "sub": "Your hand smells of garlic."}, "a3": [["دوای سیر.", "پێش تەوقە.", "After garlic.", "Before the handshake."], ["دوای ماسی.", "پێش ئاسانسۆر.", "After fish.", "Before the lift."], ["دوای پیاز.", "پێش میوان.", "After onion.", "Before the guests."], ["دوای کەباب.", "پێش کۆبوونەوە.", "After kebab.", "Before the meeting."]], "b1": {"hint0": "<i></i>دەست بخەرە سەر ئەم ڕووە <span class=\"en inl\">touch this surface, anywhere</span>", "hint6": "<i></i>ئێستا ستیلەکە هەڵبگرە و بیسڕەوە <span class=\"en inl\">now pick up the steel and wipe</span>", "steel": "ستیلەکە هەڵبگرە", "hand": "دەست"}, "b6": {"garlic": ["تا ئێوارە لەسەر دەستتە.", "It stays on your hand until evening."], "onion": ["دەچێتە ژێر نینۆکەکانت.", "It gets under your nails."], "fish": ["دوو جار بە سابوون شۆردت. هێشتا هەر ماوە.", "Washed twice with soap. Still there."], "soap": ["بۆنی سابوونەکە دەڕوات. بۆنی سیرەکە دەمێنێت.", "The soap smell goes. The garlic stays."]}, "c1": [["ستیلی ژەنگنەگرتووی ١٨/١٠", "18/10 stainless steel, as printed on the box"], ["ڕووی بڕاشکراو، بە شێوەی سابوون", "Brushed finish, shaped like a bar of soap"], ["بێ بۆن، بێ کیمیاوی، بێ هیچ چینێک", "No scent, no chemicals, no coating"], ["کونی ئاو: وشک دەمێنێتەوە", "A drain hole keeps it dry"], ["جێی پەنجە بۆ هەڵگرتنی", "A thumb notch to lift it out"], ["لە قاپشۆردا دەشۆرێت", "Dishwasher safe, as printed on the box"]], "c5": ["ستیلەکە نزیک بکەرەوە", "دووبارە"]};
+// ---------------------------------------------------------------------------
+// The product, rebuilt in 3D: a brushed stainless bar and its black base.
+// Assumes THREE is in scope. Everything procedural: no photos, no models.
+// ---------------------------------------------------------------------------
+const P3 = (() => {
+  const rand = (s => () => (s = s * 16807 % 2147483647) / 2147483647)(7);
+
+  // ---------- textures -------------------------------------------------------
+  function brushed(size = 1024) {
+    const c = document.createElement('canvas'); c.width = c.height = size;
+    const g = c.getContext('2d');
+    g.fillStyle = 'rgb(128,128,128)'; g.fillRect(0, 0, size, size);
+    for (let i = 0; i < size * 11; i++) {
+      const y = rand() * size, x = rand() * size, len = 40 + rand() * size * 0.7;
+      const v = Math.round(128 + (rand() - 0.5) * 90);
+      g.strokeStyle = `rgba(${v},${v},${v},${0.08 + rand() * 0.22})`;
+      g.lineWidth = 0.4 + rand() * 1.3;
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x + len, y + (rand() - 0.5) * 1.2); g.stroke();
+      if (x + len > size) { g.beginPath(); g.moveTo(x - size, y); g.lineTo(x + len - size, y); g.stroke(); }
+    }
+    const t = new THREE.CanvasTexture(c);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.anisotropy = 8; t.repeat.set(1.6, 1.6);
+    return t;
+  }
+
+  // droplets as a normal map (for the wet look) – elongated domes, a few big ones
+  function droplets(size = 1024, n = 520, seed = 3) {
+    let s = seed * 9973 + 1;
+    const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+    const nx = new Float32Array(size * size), ny = new Float32Array(size * size), mask = new Float32Array(size * size);
+    for (let i = 0; i < n; i++) {
+      const big = r() < 0.07;
+      const R = big ? 14 + r() * 26 : 2 + r() ** 2 * 12;
+      const ax = R * (0.8 + r() * 0.5), ay = R * (0.8 + r() * 0.6);
+      const cx = r() * size, cy = r() * size, rot = r() * Math.PI;
+      const cr = Math.cos(rot), sr = Math.sin(rot), m = Math.ceil(Math.max(ax, ay)) + 1;
+      for (let yy = -m; yy <= m; yy++) for (let xx = -m; xx <= m; xx++) {
+        const u = (xx * cr + yy * sr) / ax, v = (-xx * sr + yy * cr) / ay, d = u * u + v * v;
+        if (d >= 1) continue;
+        const px = ((Math.round(cx + xx) % size) + size) % size, py = ((Math.round(cy + yy) % size) + size) % size;
+        const k = py * size + px;
+        // dome normal in local frame, rotated back
+        const f = 0.85 * (1 - Math.pow(d, 4) * 0.6);
+        const gu = u * f, gv = v * f;
+        nx[k] = gu * cr - gv * sr; ny[k] = gu * sr + gv * cr; mask[k] = 1;
+      }
+    }
+    const c = document.createElement('canvas'); c.width = c.height = size;
+    const g = c.getContext('2d'), img = g.createImageData(size, size), d = img.data;
+    for (let k = 0; k < size * size; k++) {
+      let x = Math.max(-0.95, Math.min(0.95, nx[k])), y = Math.max(-0.95, Math.min(0.95, ny[k]));
+      const z = Math.sqrt(Math.max(0.05, 1 - x * x - y * y));
+      d[k * 4] = (x * 0.5 + 0.5) * 255; d[k * 4 + 1] = (-y * 0.5 + 0.5) * 255; d[k * 4 + 2] = (z * 0.5 + 0.5) * 255; d[k * 4 + 3] = 255;
+    }
+    g.putImageData(img, 0, 0);
+    const t = new THREE.CanvasTexture(c);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    return t;
+  }
+
+  function softShadow() {
+    const c = document.createElement('canvas'); c.width = c.height = 256;
+    const g = c.getContext('2d'), gr = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+    gr.addColorStop(0, 'rgba(0,0,0,0.85)'); gr.addColorStop(0.45, 'rgba(0,0,0,0.45)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+    return new THREE.CanvasTexture(c);
+  }
+
+  // ---------- environment: a dark product studio with soft boxes --------------
+  function studio(renderer, mood = 'dark') {
+    const pm = new THREE.PMREMGenerator(renderer);
+    const sc = new THREE.Scene();
+    const dark = mood === 'dark';
+    sc.background = new THREE.Color(dark ? 0x1a1c20 : 0x8e8c88);
+    const box = new THREE.Mesh(new THREE.BoxGeometry(24, 24, 24),
+      new THREE.MeshBasicMaterial({ color: dark ? 0x202226 : 0x7d7b77, side: THREE.BackSide }));
+    sc.add(box);
+    const panel = (w, h, pos, k, col = 0xffffff) => {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
+        new THREE.MeshBasicMaterial({ color: new THREE.Color(col).multiplyScalar(k), side: THREE.DoubleSide }));
+      m.position.set(...pos); m.lookAt(0, 0, 0); sc.add(m);
+    };
+    panel(16, 8, [0, 10, 1], 4.2);                 // top soft box
+    panel(3, 14, [-10, 2, 3], 3.0);                // left strip
+    panel(2.2, 14, [10, 2, -3], 2.2, 0xe9f1f6);    // right strip, cool
+    panel(18, 4, [0, -1, -10], 1.3, 0xdde6ec);     // low back bounce
+    panel(12, 5, [2, 3, 10], 1.9, 0xfff3e8);       // front card
+    panel(10, 3, [0, 0.5, 10], 0.9);               // low front fill
+    panel(30, 30, [0, -11.5, 0], dark ? 0.08 : 0.5, 0x9a9a9a); // floor
+    const t = pm.fromScene(sc, 0.035).texture;
+    pm.dispose();
+    return t;
+  }
+
+  // ---------- geometry ---------------------------------------------------------
+  // The bar: a superellipsoid – oval in plan, domed on top, flatter underneath.
+  const BAR = { A: 1.0, B: 0.69, Ct: 0.28, Cb: 0.19, e: 0.64, n: 2.1 };
+  function barGeometry(o = BAR, seg = 200, rings = 120) {
+    const pos = [], uv = [], idx = [];
+    const sp = (x, p) => Math.sign(x) * Math.pow(Math.abs(x), p);
+    for (let i = 0; i <= rings; i++) {
+      // denser near the rim (phi ~ 0)
+      const t = i / rings, phi = Math.PI / 2 - Math.PI * t;
+      const s = Math.sin(phi), c = Math.cos(phi);
+      const r = Math.pow(Math.abs(c), o.e), y = sp(s, o.e) * (s > 0 ? o.Ct : o.Cb);
+      for (let j = 0; j <= seg; j++) {
+        const th = j / seg * Math.PI * 2;
+        const x = o.A * sp(Math.cos(th), 2 / o.n) * r, z = o.B * sp(Math.sin(th), 2 / o.n) * r;
+        pos.push(x, y, z);
+        uv.push(x / (2 * o.A) + 0.5, (z + y * 1.1) / (2 * o.A) + 0.5);
+      }
+    }
+    for (let i = 0; i < rings; i++) for (let j = 0; j < seg; j++) {
+      const a = i * (seg + 1) + j, b = a + seg + 1;
+      idx.push(a, a + 1, b, b, a + 1, b + 1);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    g.setIndex(idx); g.computeVertexNormals();
+    return g;
+  }
+
+  // The base: an oval dish with a foot, a rounded rim, a recessed floor and a
+  // thumb notch scooped out of the front wall.
+  const BASE = { A: 1.17, B: 0.86, H: 0.36, floor: 0.11, notch: 0.15, notchW: 0.5 };
+  function baseGeometry(o = BASE, seg = 240) {
+    const rimAt = th => {
+      let d = Math.atan2(Math.sin(th - Math.PI / 2), Math.cos(th - Math.PI / 2));
+      const k = Math.abs(d) < o.notchW ? 0.5 + 0.5 * Math.cos(Math.PI * d / o.notchW) : 0;
+      return o.H - o.notch * k * k * (3 - 2 * k);
+    };
+    const prof = H => [
+      [0.0, o.floor], [0.5, o.floor], [0.86, o.floor], [0.895, o.floor + 0.008], [0.91, o.floor + 0.03],
+      [0.915, H - 0.035], [0.925, H - 0.012], [0.945, H - 0.002], [0.965, H], [0.985, H - 0.008],
+      [0.997, H - 0.026], [1.0, H - 0.05], [1.0, 0.075], [0.997, 0.058], [0.982, 0.05], [0.978, 0.04],
+      [0.978, 0.012], [0.972, 0.002], [0.95, 0.0], [0.5, 0.0], [0.0, 0.0]];
+    const P = prof(o.H).length, pos = [], uv = [], idx = [];
+    for (let j = 0; j <= seg; j++) {
+      const th = j / seg * Math.PI * 2, H = rimAt(th), pr = prof(H);
+      const cx = Math.cos(th) * o.A, cz = Math.sin(th) * o.B;
+      pr.forEach(([s, y], i) => { pos.push(cx * s, y, cz * s); uv.push(j / seg * 6, i / P); });
+    }
+    for (let j = 0; j < seg; j++) for (let i = 0; i < P - 1; i++) {
+      const a = j * P + i, b = a + P;
+      idx.push(a, b, a + 1, a + 1, b, b + 1);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    g.setIndex(idx); g.computeVertexNormals();
+    return g;
+  }
+
+  // ---------- materials ------------------------------------------------------
+  let _brush = null, _drops = null, _shadow = null;
+  function steelMaterial({ wet = 0 } = {}) {
+    _brush ||= brushed(); _drops ||= droplets();
+    const m = new THREE.MeshPhysicalMaterial({
+      color: 0xd4d7da, metalness: 1, roughness: 0.78,
+      roughnessMap: _brush, bumpMap: _brush, bumpScale: 0.25,
+      
+      clearcoat: wet, clearcoatRoughness: 0.03, clearcoatNormalMap: _drops,
+      clearcoatNormalScale: new THREE.Vector2(1.6, 1.6), envMapIntensity: 1.15,
+    });
+    return m;
+  }
+  function baseMaterial() {
+    _brush ||= brushed();
+    return new THREE.MeshPhysicalMaterial({
+      color: 0x0e0e10, roughness: 0.55, metalness: 0, clearcoat: 0.3, clearcoatRoughness: 0.35,
+      sheen: 0.25, sheenRoughness: 0.8, sheenColor: 0x404448, envMapIntensity: 0.9,
+    });
+  }
+
+  // ---------- assembled product ------------------------------------------------
+  // returns { group, bar, base, steel, shadow, setLift(t), setWet(k) }
+  function product({ withBase = true, wet = 0, shadow = true } = {}) {
+    const group = new THREE.Group();
+    const steel = steelMaterial({ wet });
+    const bar = new THREE.Mesh(barGeometry(), steel);
+    const barPivot = new THREE.Group(); barPivot.add(bar);
+    group.add(barPivot);
+    let base = null, hole = null;
+    if (withBase) {
+      base = new THREE.Group();
+      const dish = new THREE.Mesh(baseGeometry(), baseMaterial());
+      hole = new THREE.Mesh(new THREE.CircleGeometry(0.055, 40), new THREE.MeshBasicMaterial({ color: 0x000000 }));
+      hole.rotation.x = -Math.PI / 2; hole.position.y = BASE.floor + 0.002; hole.scale.set(1, 1.3, 1);
+      base.add(dish, hole); group.add(base);
+    }
+    let sh = null;
+    if (shadow) {
+      _shadow ||= softShadow();
+      sh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: _shadow, transparent: true, depthWrite: false }));
+      sh.rotation.x = -Math.PI / 2; sh.position.y = 0.001; sh.scale.set(3.1, 2.4, 1);
+      group.add(sh);
+    }
+    const restY = withBase ? BASE.floor + BAR.Cb + 0.004 : BAR.Cb;
+    barPivot.position.y = restY;
+    return {
+      group, bar, barPivot, base, steel, shadow: sh, restY,
+      setWet(k) { steel.clearcoat = k; steel.roughness = 0.78 - 0.1 * k; },
+    };
+  }
+
+  // ---------- a stage: renderer + camera + scene that only runs on screen -------
+  const stages = [];
+  function stage(canvas, { fov = 28, mood = 'dark', exposure = 1.0, maxDpr = 2 } = {}) {
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: false });
+    renderer.setClearColor(0x000000, 0);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = exposure;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    const scene = new THREE.Scene();
+    scene.environment = studio(renderer, mood);
+    const camera = new THREE.PerspectiveCamera(fov, 1, 0.05, 100);
+    const st = { renderer, scene, camera, canvas, visible: false, tick: null, w: 1, h: 1, t0: performance.now(), dirty: true };
+    const resize = () => {
+      const r = canvas.getBoundingClientRect();
+      const w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height));
+      if (w === st.w && h === st.h) return;
+      st.w = w; st.h = h;
+      renderer.setPixelRatio(Math.min(maxDpr, window.devicePixelRatio || 1));
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h; camera.updateProjectionMatrix();
+      st.onResize && st.onResize(w, h);
+    };
+    st.resize = resize;
+    const ro = new ResizeObserver(resize); ro.observe(canvas);
+    const io = new IntersectionObserver(es => es.forEach(e => { st.visible = e.isIntersecting; }), { rootMargin: '120px' });
+    io.observe(canvas);
+    resize();
+    stages.push(st);
+    return st;
+  }
+  function loop(now) {
+    for (const st of stages) {
+      if (!st.visible) continue;
+      st.resize();
+      st.tick && st.tick((now - st.t0) / 1000);
+      st.renderer.render(st.scene, st.camera);
+    }
+    requestAnimationFrame(loop);
+  }
+  let started = false;
+  function start() { if (!started) { started = true; requestAnimationFrame(loop); } }
+
+  return { product, stage, start, studio, BAR, BASE, steelMaterial, barGeometry };
+})();
+
+// ---------------------------------------------------------------------------
+// Site behaviour. Every section initialises on its own, so one failure
+// never blanks the rest.
+// ---------------------------------------------------------------------------
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const KD = '٠١٢٣٤٥٦٧٨٩';
+const RTL = document.dir === 'rtl';
+const ku = v => STR.latin ? String(v) : String(v).replace(/\d/g, d => KD[d]);
+const kuN = v => ku(Math.round(v).toLocaleString('en-US')).replace(/,/g, STR.latin ? ',' : '٬');
+const PCT = STR.latin ? '%' : '٪';
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const sstep = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const safe = (name, fn) => { try { fn(); } catch (e) { console.error('[' + name + ']', e); } };
+
+// frame loop for 2D scenes, only while on screen
+const loops = [];
+function onFrame(el, fn) {
+  const o = { el, fn, vis: false };
+  new IntersectionObserver(es => es.forEach(e => { o.vis = e.isIntersecting; }), { rootMargin: '80px' }).observe(el);
+  loops.push(o); return o;
+}
+let lastT = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
+  for (const o of loops) if (o.vis) { try { o.fn(now / 1000, dt); } catch (e) { console.error(e); o.vis = false; } }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// size a canvas to its box
+function fit(cv, scale = 1, maxDpr = 2) {
+  const r = cv.getBoundingClientRect(), dpr = Math.min(maxDpr, devicePixelRatio || 1) * scale;
+  const w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; return { w, h, k: dpr, changed: true }; }
+  return { w, h, k: dpr, changed: false };
+}
+// progress through a tall sticky section, 0..1
+function stickyP(sec) {
+  const r = sec.getBoundingClientRect();
+  return clamp(-r.top / Math.max(1, r.height - innerHeight));
+}
+function loadImg(src) { return new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; }); }
+const FP = Promise.all([0, 1, 2, 3, 4, 5].map(i => loadImg('assets/fp' + i + '.png')));
+function tinted(img, col) {
+  const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+  const g = c.getContext('2d'); g.drawImage(img, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = col; g.fillRect(0, 0, c.width, c.height);
+  return c;
+}
+// a smooth value-noise for drifting haze
+const N2 = (() => { const p = new Uint8Array(512); let s = 9; for (let i = 0; i < 256; i++) p[i] = i; for (let i = 255; i > 0; i--) { s = s * 16807 % 2147483647; const j = s % (i + 1); [p[i], p[j]] = [p[j], p[i]]; } for (let i = 0; i < 256; i++) p[i + 256] = p[i];
+  const f = t => t * t * (3 - 2 * t);
+  return (x, y) => { const X = Math.floor(x) & 255, Y = Math.floor(y) & 255, xf = x - Math.floor(x), yf = y - Math.floor(y);
+    const a = p[p[X] + Y] / 255, b = p[p[X + 1] + Y] / 255, c = p[p[X] + Y + 1] / 255, d = p[p[X + 1] + Y + 1] / 255;
+    return lerp(lerp(a, b, f(xf)), lerp(c, d, f(xf)), f(yf)); }; })();
+
+// the odour as a texture: a greasy, sulphurous haze
+function hazeTexture(w, h, seed = 1, dense = 1) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d');
+  let s = seed * 7919 + 3; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+  g.fillStyle = `rgba(48,42,16,${0.93 * dense})`; g.fillRect(0, 0, w, h);
+  const cols = ['200,180,72', '143,125,31', '230,214,120', '96,84,26', '170,150,60'];
+  for (let i = 0; i < 70; i++) {
+    const x = r() * w, y = r() * h, rad = (0.08 + r() * 0.35) * Math.max(w, h);
+    const gr = g.createRadialGradient(x, y, 0, x, y, rad);
+    const col = cols[Math.floor(r() * cols.length)];
+    gr.addColorStop(0, `rgba(${col},${0.10 + r() * 0.22})`); gr.addColorStop(1, `rgba(${col},0)`);
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  }
+  g.globalCompositeOperation = 'overlay';
+  for (let i = 0; i < 260; i++) {           // greasy smears
+    g.save(); g.translate(r() * w, r() * h); g.rotate((r() - 0.5) * 0.8);
+    g.fillStyle = `rgba(${r() > 0.5 ? '255,240,170' : '30,26,8'},${0.04 + r() * 0.07})`;
+    g.beginPath(); g.ellipse(0, 0, 20 + r() * 160, 2 + r() * 10, 0, 0, Math.PI * 2); g.fill(); g.restore();
+  }
+  g.globalCompositeOperation = 'source-over';
+  return c;
+}
+
+// ---------------------------------------------------------------- A1 hero 3D
+safe('A1', () => {
+  const cv = $('#cvA1'); if (!cv) return;
+  const st = P3.stage(cv, { fov: 24 });
+  const p = P3.product(); st.scene.add(p.group);
+  let rotY = -0.5, vel = 0.12, drag = false, lx = 0, tiltX = 0, tiltT = 0, lastMove = 0;
+  st.onResize = (w, h) => {
+    const a = w / h, d = a < 0.8 ? 11 : a < 1.2 ? 7.4 : 6.5;
+    st.camera.position.set(0, d * 0.4, d); st.camera.lookAt(0, a < 0.8 ? -0.5 : -0.42, 0);
+    p.group.position.x = (a > 1.2 ? -Math.min(1.5, (a - 1) * 1.5) : 0) * (RTL ? 1 : -1);
+  };
+  st.onResize(st.w, st.h);
+  cv.addEventListener('pointerdown', e => { drag = true; lx = e.clientX; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => {
+    const r = cv.getBoundingClientRect(); tiltT = ((e.clientY - r.top) / r.height - 0.5) * 0.35; lastMove = performance.now();
+    if (drag) { const dx = e.clientX - lx; lx = e.clientX; vel = dx * 0.006; rotY += vel; }
+  });
+  const up = () => { drag = false; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  cv.style.touchAction = 'pan-y';
+  st.tick = t => {
+    if (!drag) { vel = lerp(vel, RM ? 0 : 0.0035, 0.04); rotY += vel; }
+    tiltX = lerp(tiltX, tiltT, 0.06);
+    p.group.rotation.set(tiltX * 0.6, rotY, 0);
+    p.barPivot.position.y = p.restY + 0.2 + (RM ? 0 : Math.sin(t * 1.1) * 0.035);
+    p.barPivot.rotation.set(-0.14 + Math.sin(t * 0.7) * 0.03, 0, 0.06 + Math.sin(t * 0.9) * 0.025);
+  };
+});
+
+// ---------------------------------------------------------------- A2 odour wipe
+safe('A2', () => {
+  const sec = $('#a2'), cv = $('#cvA2'), tool = $('#toolA2'), meter = $('#meterA2');
+  const g = cv.getContext('2d');
+  let tex = null, mask = null, mg = null, W = 0, H = 0, K = 1, left = 1, fade = 1, last = null, frameN = 0;
+  const S = 0.6; // render scale
+  function build() {
+    const f = fit(cv, S, 1); W = f.w; H = f.h; K = f.k;
+    tex = hazeTexture(W + 80, H + 80, 4);
+    const tg = tex.getContext('2d');
+    // the line itself, printed into the smell
+    let big = Math.min(W * 0.085, H * 0.16);
+    tg.textAlign = 'center'; tg.direction = RTL ? 'rtl' : 'ltr';
+    tg.fillStyle = 'rgba(244,236,196,.92)';
+    tg.font = `600 ${big}px 'IBM Plex Sans Arabic', sans-serif`;
+    const lines = W < 700 * S ? STR.a2.narrow : [STR.a2.line];
+    const mw = Math.max(...lines.map(l => tg.measureText(l).width)), room = W * 0.78;
+    if (mw > room) { big *= room / mw; tg.font = `600 ${big}px 'IBM Plex Sans Arabic', sans-serif`; }
+    lines.forEach((l, i) => tg.fillText(l, (W + 80) / 2, (H + 80) * 0.44 + (i - (lines.length - 1) / 2) * big * 1.15));
+    tg.font = `300 ${Math.max(15 * S, big * 0.26)}px 'IBM Plex Sans Arabic', sans-serif`; tg.direction = 'ltr';
+    tg.fillStyle = 'rgba(244,236,196,.6)';
+    if (STR.a2.sub) tg.fillText(STR.a2.sub, (W + 80) / 2, (H + 80) * 0.44 + big * (lines.length * 0.6 + 0.35));
+    mask = document.createElement('canvas'); mask.width = W; mask.height = H; mg = mask.getContext('2d');
+    reset();
+  }
+  function reset() { if (!mg) return; mg.globalCompositeOperation = 'source-over'; mg.fillStyle = '#fff'; mg.fillRect(0, 0, W, H); left = 1; fade = 1; meter.textContent = ku(100) + PCT; }
+  function wipe(x, y) {
+    const r = Math.max(70, Math.min(W, H) * 0.11 / S) * K;
+    const pts = last ? Math.ceil(Math.hypot(x - last[0], y - last[1]) / (r * 0.3)) : 1;
+    mg.globalCompositeOperation = 'destination-out';
+    for (let i = 1; i <= pts; i++) {
+      const px = last ? lerp(last[0], x, i / pts) : x, py = last ? lerp(last[1], y, i / pts) : y;
+      const gr = mg.createRadialGradient(px, py, 0, px, py, r);
+      gr.addColorStop(0, 'rgba(0,0,0,.9)'); gr.addColorStop(0.6, 'rgba(0,0,0,.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      mg.fillStyle = gr; mg.beginPath(); mg.arc(px, py, r, 0, Math.PI * 2); mg.fill();
+    }
+    last = [x, y];
+  }
+  let down = false;
+  cv.addEventListener('pointerdown', e => { down = true; last = null; cv.setPointerCapture(e.pointerId); move(e); });
+  cv.addEventListener('pointerup', () => { down = false; last = null; });
+  cv.addEventListener('pointerleave', () => { tool.style.opacity = 0; last = null; });
+  function move(e) {
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    tool.style.left = x + 'px'; tool.style.top = y + 'px'; tool.style.opacity = fade > 0.02 ? 1 : 0;
+    if (down || e.pointerType === 'mouse') wipe(x * K, y * K);
+  }
+  cv.addEventListener('pointermove', move);
+  $('#resetA2').addEventListener('click', reset);
+  new ResizeObserver(() => { if (document.fonts) document.fonts.ready.then(build); else build(); }).observe(sec);
+  onFrame(sec, t => {
+    if (!tex) return;
+    g.clearRect(0, 0, W, H);
+    if (fade <= 0.001) { cv.style.pointerEvents = 'none'; return; }
+    cv.style.pointerEvents = '';
+    const ox = RM ? 40 : 40 + Math.sin(t * 0.21) * 30, oy = RM ? 40 : 40 + Math.cos(t * 0.17) * 24;
+    g.globalAlpha = fade;
+    g.drawImage(tex, -ox, -oy);
+    if (!RM) { // slow breathing blobs, so the smell feels alive
+      for (let i = 0; i < 5; i++) {
+        const x = W * (0.5 + 0.45 * Math.sin(t * 0.13 + i * 1.7)), y = H * (0.5 + 0.4 * Math.cos(t * 0.11 + i * 2.3)), rr = Math.max(W, H) * 0.25;
+        const gr = g.createRadialGradient(x, y, 0, x, y, rr); gr.addColorStop(0, 'rgba(210,190,80,.16)'); gr.addColorStop(1, 'rgba(210,190,80,0)');
+        g.fillStyle = gr; g.fillRect(0, 0, W, H);
+      }
+    }
+    g.globalAlpha = 1;
+    g.globalCompositeOperation = 'destination-in'; g.drawImage(mask, 0, 0); g.globalCompositeOperation = 'source-over';
+    if (++frameN % 20 === 0 && fade === 1) {
+      const sm = document.createElement('canvas'); sm.width = 64; sm.height = 36;
+      const sg = sm.getContext('2d'); sg.drawImage(mask, 0, 0, 64, 36);
+      const d = sg.getImageData(0, 0, 64, 36).data; let a = 0; for (let i = 3; i < d.length; i += 4) a += d[i];
+      left = a / (64 * 36 * 255);
+      meter.textContent = ku(Math.round(left * 100)) + PCT;
+      if (left < 0.42) { fade = 0.999; meter.textContent = ku(0) + PCT; }
+    }
+    if (fade < 1) fade = Math.max(0, fade - 0.025);
+  });
+});
+
+// ---------------------------------------------------------------- A3 after / before
+safe('A3', () => {
+  const pairs = STR.a3;
+  const sec = $('#a3'), cyc = $('#a3cyc'), els = ['#a3w1', '#a3w2', '#a3e1', '#a3e2'].map(s => $(s)), prod = $('#a3prod');
+  let i = 0, timer = 0;
+  cyc.innerHTML = pairs.map((p, j) => `<button type="button" aria-pressed="${j === 0}" aria-label="${p[2] || p[0]}">${ku(j + 1)}</button>`).join('');
+  const show = j => {
+    i = j; els.forEach(e => e.classList.add('out'));
+    setTimeout(() => { els[0].textContent = pairs[j][0]; els[1].textContent = pairs[j][1]; els[2].textContent = pairs[j][2]; els[3].textContent = pairs[j][3]; els.forEach(e => e.classList.remove('out')); }, 300);
+    $$('button', cyc).forEach((b, k) => b.setAttribute('aria-pressed', k === j));
+  };
+  cyc.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; show($$('button', cyc).indexOf(b)); timer = 0; });
+  sec.addEventListener('pointermove', e => {
+    if (innerWidth < 600) return;
+    const r = sec.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+    prod.style.transform = `translate(calc(-50% + ${x * 30}px), calc(-38% + ${y * 20}px)) rotate(${x * 3}deg)`;
+  });
+  onFrame(sec, (t, dt) => { if (RM) return; timer += dt; if (timer > 3.2) { timer = 0; show((i + 1) % pairs.length); } });
+});
+
+// ---------------------------------------------------------------- B1 fingerprints you leave
+safe('B1', async () => {
+  const sec = $('#b1'), cv = $('#cvB1'), g = cv.getContext('2d'), tool = $('#toolB1');
+  const imgs = (await FP).filter(Boolean); if (!imgs.length) return;
+  const greasy = imgs.map(i => tinted(i, 'rgba(118,96,22,.62)'));
+  let P = null, pg = null, W = 0, H = 0, K = 1, count = 0, wiping = false, lastStamp = null, lastWipe = null, down = false;
+  const wisps = [];
+  const resize = () => {
+    const f = fit(cv); W = f.w; H = f.h; K = f.k;
+    const old = P; P = document.createElement('canvas'); P.width = W; P.height = H; pg = P.getContext('2d');
+    if (old) pg.drawImage(old, 0, 0, W, H);
+  };
+  new ResizeObserver(resize).observe(sec);
+  function stamp(x, y) {
+    const i = Math.floor(Math.random() * greasy.length), s = (70 + Math.random() * 40) * K / 300 * 1.25;
+    pg.save(); pg.translate(x, y); pg.rotate((Math.random() - 0.5) * 1.6);
+    const halo = pg.createRadialGradient(0, 0, 0, 0, 0, 120 * s);
+    halo.addColorStop(0, 'rgba(200,170,60,.20)'); halo.addColorStop(1, 'rgba(200,170,60,0)');
+    pg.fillStyle = halo; pg.beginPath(); pg.ellipse(0, 0, 130 * s, 160 * s, 0, 0, Math.PI * 2); pg.fill();
+    pg.drawImage(greasy[i], -150 * s, -200 * s, 300 * s, 380 * s);
+    pg.restore();
+    for (let k = 0; k < 3; k++) wisps.push({ x: x + (Math.random() - 0.5) * 40 * K, y: y - 30 * K, t: -k * 0.5, ph: Math.random() * 6 });
+    count++; $('#countB1').textContent = ku(count);
+    if (count === 6) { $('#hintB1').innerHTML = STR.b1.hint6; $('#wipeB1').classList.add('solid'); }
+  }
+  function wipe(x, y) {
+    const r = 80 * K, n = lastWipe ? Math.ceil(Math.hypot(x - lastWipe[0], y - lastWipe[1]) / (r * 0.3)) : 1;
+    pg.globalCompositeOperation = 'destination-out';
+    for (let i = 1; i <= n; i++) {
+      const px = lastWipe ? lerp(lastWipe[0], x, i / n) : x, py = lastWipe ? lerp(lastWipe[1], y, i / n) : y;
+      const gr = pg.createRadialGradient(px, py, 0, px, py, r); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      pg.fillStyle = gr; pg.beginPath(); pg.arc(px, py, r, 0, Math.PI * 2); pg.fill();
+    }
+    pg.globalCompositeOperation = 'source-over'; lastWipe = [x, y];
+    for (const w of wisps) if (Math.hypot(w.x - x, w.y - y) < r * 1.4) w.t = 99;
+  }
+  function pos(e) { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left), (e.clientY - r.top)]; }
+  cv.addEventListener('pointerdown', e => { down = true; lastWipe = null; cv.setPointerCapture(e.pointerId); const [x, y] = pos(e); if (wiping) wipe(x * K, y * K); else { stamp(x * K, y * K); lastStamp = [x, y]; } });
+  cv.addEventListener('pointerup', () => { down = false; lastWipe = null; });
+  cv.addEventListener('pointerleave', () => { tool.style.display = 'none'; });
+  cv.addEventListener('pointermove', e => {
+    const [x, y] = pos(e);
+    if (wiping) { tool.style.display = 'block'; tool.style.left = x + 'px'; tool.style.top = y + 'px'; if (down || e.pointerType === 'mouse') wipe(x * K, y * K); return; }
+    if ((down || e.pointerType === 'mouse') && (!lastStamp || Math.hypot(x - lastStamp[0], y - lastStamp[1]) > (e.pointerType === 'mouse' && !down ? 190 : 110))) { stamp(x * K, y * K); lastStamp = [x, y]; }
+  });
+  const setWipe = on => { wiping = on; sec.classList.toggle('wiping', on); $('#wipeB1').setAttribute('aria-pressed', on); $('#wipeB1').textContent = on ? STR.b1.hand : STR.b1.steel; if (!on) tool.style.display = 'none'; };
+  $('#wipeB1').addEventListener('click', () => setWipe(!wiping));
+  $('#resetB1').addEventListener('click', () => { pg.clearRect(0, 0, W, H); wisps.length = 0; count = 0; $('#countB1').textContent = ku(0); setWipe(false); $('#doneB1').classList.remove('on'); $('#wipeB1').classList.remove('solid'); $('#hintB1').innerHTML = STR.b1.hint0; });
+  let fn = 0;
+  onFrame(sec, (t, dt) => {
+    if (!P) return;
+    g.clearRect(0, 0, W, H); g.drawImage(P, 0, 0);
+    g.lineCap = 'round';
+    for (let i = wisps.length - 1; i >= 0; i--) {
+      const w = wisps[i]; w.t += dt * 0.5; if (w.t > 3) { wisps.splice(i, 1); continue; } if (w.t < 0) continue;
+      const a = Math.sin(Math.PI * w.t / 3) * 0.32, rise = w.t * 70 * K;
+      g.strokeStyle = `rgba(150,124,30,${a})`; g.lineWidth = 2.2 * K; g.beginPath();
+      for (let k = 0; k <= 14; k++) { const yy = w.y - rise - k * 7 * K, xx = w.x + Math.sin(k * 0.55 + t * 2 + w.ph) * (6 + k) * K; k ? g.lineTo(xx, yy) : g.moveTo(xx, yy); }
+      g.stroke();
+    }
+    if (wiping && count > 0 && ++fn % 30 === 0) {
+      const sm = document.createElement('canvas'); sm.width = 48; sm.height = 27; const sg = sm.getContext('2d'); sg.drawImage(P, 0, 0, 48, 27);
+      const d = sg.getImageData(0, 0, 48, 27).data; let a = 0; for (let i = 3; i < d.length; i += 4) a += d[i];
+      if (a < 48 * 27 * 1.2) { $('#doneB1').classList.add('on'); }
+    }
+  });
+});
+
+// ---------------------------------------------------------------- B2 UV torch
+safe('B2', async () => {
+  const scene = $('#sceneB2'), cv = $('#cvB2'), g = cv.getContext('2d');
+  const imgs = (await FP).filter(Boolean); if (!imgs.length) return;
+  const glow = imgs.map(i => tinted(i, 'rgb(226,208,96)'));
+  const spots = [[70, 335, 60, -0.4], [118, 360, 52, 0.3], [128, 520, 58, 0.1], [300, 255, 56, 0.2], [335, 300, 50, -0.3], [470, 505, 58, -0.6], [600, 498, 54, 0.5],
+    [838, 410, 60, 0.15], [890, 470, 54, -0.2], [1205, 190, 56, 0.1], [1203, 290, 52, -0.15], [1400, 330, 66, 0.4], [1452, 410, 60, -0.3], [1178, 534, 50, 0.9]];
+  const found = new Set();
+  let L = null, W = 0, H = 0, sc = 1, ox = 0, oy = 0, tx = 0.3, ty = 0.5, cx = 0.3, cy = 0.5, lastIn = 0;
+  function build() {
+    const f = fit(cv); W = f.w; H = f.h;
+    sc = Math.min(W / 1600, H / 720); ox = (W - 1600 * sc) / 2; oy = (H - 720 * sc) / 2;
+    L = document.createElement('canvas'); L.width = W; L.height = H; const lg = L.getContext('2d');
+    lg.shadowColor = 'rgba(230,212,100,.9)'; lg.shadowBlur = 14 * sc;
+    spots.forEach(([x, y, s, r], i) => {
+      lg.save(); lg.translate(ox + x * sc, oy + y * sc); lg.rotate(r);
+      const k = s * sc / 110; lg.drawImage(glow[i % glow.length], -150 * k, -200 * k, 300 * k, 380 * k); lg.restore();
+    });
+  }
+  new ResizeObserver(build).observe(scene);
+  scene.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width; ty = (e.clientY - r.top) / r.height; lastIn = performance.now(); });
+  scene.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width; ty = (e.clientY - r.top) / r.height; lastIn = performance.now(); });
+  onFrame(scene, t => {
+    if (!L) return;
+    if (performance.now() - lastIn > 2500 && !RM) { tx = 0.5 + 0.44 * Math.sin(t * 0.35); ty = 0.55 + 0.3 * Math.sin(t * 0.61); }
+    cx = lerp(cx, tx, 0.12); cy = lerp(cy, ty, 0.12);
+    const px = cx * W, py = cy * H, R = Math.max(W, H) * 0.13;
+    g.clearRect(0, 0, W, H);
+    // the beam itself
+    const beam = g.createRadialGradient(px, py, 0, px, py, R * 1.25);
+    beam.addColorStop(0, 'rgba(150,150,255,.13)'); beam.addColorStop(0.7, 'rgba(120,120,240,.05)'); beam.addColorStop(1, 'rgba(120,120,240,0)');
+    g.fillStyle = beam; g.fillRect(0, 0, W, H);
+    // prints, only inside the beam
+    g.save(); g.beginPath(); g.arc(px, py, R, 0, Math.PI * 2); g.clip();
+    g.drawImage(L, 0, 0);
+    g.globalCompositeOperation = 'destination-in';
+    const m = g.createRadialGradient(px, py, R * 0.35, px, py, R); m.addColorStop(0, 'rgba(0,0,0,1)'); m.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = m; g.fillRect(0, 0, W, H); g.restore();
+    g.globalCompositeOperation = 'source-over';
+    g.strokeStyle = 'rgba(170,170,255,.18)'; g.lineWidth = 1.5; g.beginPath(); g.arc(px, py, R, 0, Math.PI * 2); g.stroke();
+    spots.forEach(([x, y], i) => { if (Math.hypot(ox + x * sc - px, oy + y * sc - py) < R * 0.6) found.add(i); });
+    $('#foundB2').textContent = ku(found.size);
+  });
+});
+
+// ---------------------------------------------------------------- B6 pick your smell
+safe('B6', () => {
+  const sec = $('#b6'), cv = $('#cvB6'), g = cv.getContext('2d'), say = $('#sayB6');
+  const O = {
+    garlic: { bg: '#2c2810', c: [210, 190, 84] },
+    onion: { bg: '#2a1a24', c: [199, 154, 180] },
+    fish: { bg: '#13232a', c: [143, 181, 179] },
+    soap: { bg: '#1d2024', c: [217, 221, 225] },
+  };
+  let cur = null, W = 0, H = 0, K = 1;
+  const parts = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), s: 0.4 + Math.random(), ph: Math.random() * 7 }));
+  const pick = k => {
+    cur = O[k]; cur.ku = STR.b6[k][0]; cur.en = STR.b6[k][1]; sec.style.background = cur.bg;
+    say.innerHTML = ''; const a = document.createElement('span'); a.textContent = cur.ku; const b = document.createElement('span'); b.className = 'en'; b.textContent = cur.en; say.append(a, b);
+    $$('#rowsB6 button').forEach(x => x.setAttribute('aria-pressed', x.dataset.k === k));
+  };
+  $('#rowsB6').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b.dataset.k); });
+  pick('garlic');
+  new ResizeObserver(() => { const f = fit(cv, 0.6, 1); W = f.w; H = f.h; K = f.k; }).observe(cv);
+  onFrame(sec, (t, dt) => {
+    g.clearRect(0, 0, W, H); if (!cur || RM) return;
+    const [r, gg, b] = cur.c;
+    for (const p of parts) {
+      p.y -= dt * 0.03 * p.s; if (p.y < -0.2) { p.y = 1.1; p.x = Math.random(); }
+      const x = (p.x + Math.sin(t * 0.4 + p.ph) * 0.04 + (N2(p.x * 3, t * 0.2) - 0.5) * 0.1) * W, y = p.y * H, rad = (60 + 120 * p.s) * K;
+      const gr = g.createRadialGradient(x, y, 0, x, y, rad); gr.addColorStop(0, `rgba(${r},${gg},${b},.07)`); gr.addColorStop(1, `rgba(${r},${gg},${b},0)`);
+      g.fillStyle = gr; g.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+    }
+  });
+});
+
+// ---------------------------------------------------------------- B7 handshake
+safe('B7', () => {
+  const sec = $('#b7'), a = $('#fpA'), b = $('#fpB'), t1 = $('#b7t1'), t2 = $('#b7t2');
+  const ta = document.createElement('div'); ta.className = 'tint'; ta.style.setProperty('--m', 'url(assets/fpbig0.webp)'); a.appendChild(ta);
+  onFrame(sec, () => {
+    const p = stickyP(sec);
+    const m = sstep(0.0, 0.55, p), z = 1 + 1.8 * sstep(0.45, 1, p), sep = (1 - m) * 34 + 7 * (1 - sstep(0.5, 0.65, p));
+    a.style.transform = `translateX(${-sep}vw) rotate(${-12 + 8 * m}deg) scale(${z})`;
+    b.style.transform = `translateX(${sep}vw) rotate(${14 - 9 * m}deg) scale(${z})`;
+    ta.style.opacity = sstep(0.52, 0.8, p);
+    a.style.opacity = b.style.opacity = 1 - sstep(0.9, 1, p) * 0.5;
+    t1.style.opacity = 1 - sstep(0.35, 0.48, p);
+    t2.style.opacity = sstep(0.55, 0.7, p);
+  });
+});
+
+// ---------------------------------------------------------------- C1 exploded
+safe('C1', () => {
+  const sec = $('#c1'), cv = $('#cvC1'), wrap = $('#callsC1'), pgEl = $('#pgC1');
+  const st = P3.stage(cv, { fov: 26 });
+  const p = P3.product(); st.scene.add(p.group);
+  const V = THREE.Vector3;
+  const C = [
+    { o: p.bar, at: new V(0.25, 0.28, 0.05), w: [0.06, 0.32], ku: STR.c1[0][0], en: STR.c1[0][1] },
+    { o: p.bar, at: new V(-0.9, 0.05, 0.25), w: [0.2, 0.44], ku: STR.c1[1][0], en: STR.c1[1][1] },
+    { o: p.bar, at: new V(0.55, -0.12, -0.35), w: [0.34, 0.52], ku: STR.c1[2][0], en: STR.c1[2][1] },
+    { o: p.base, at: new V(0, 0.115, 0), w: [0.52, 0.72], ku: STR.c1[3][0], en: STR.c1[3][1] },
+    { o: p.base, at: new V(0, 0.24, 0.86), w: [0.62, 0.84], ku: STR.c1[4][0], en: STR.c1[4][1] },
+    { o: p.base, at: new V(-1.12, 0.2, -0.2), w: [0.8, 1.01], ku: STR.c1[5][0], en: STR.c1[5][1] },
+  ];
+  wrap.innerHTML = C.map(c => `<div class="call"><i class="ln"></i><i class="dot"></i><div class="box"><b></b><span class="en"></span></div></div>`).join('');
+  const calls = $$('.call', wrap);
+  calls.forEach((el, i) => { $('b', el).textContent = C[i].ku; $('.en', el).textContent = C[i].en; });
+  pgEl.innerHTML = C.map(() => '<i></i>').join('');
+  const pgs = $$('i', pgEl);
+  st.onResize = (w, h) => { st.narrow = w / h < 0.9; };
+  st.onResize(st.w, st.h);
+  const tmp = new V();
+  st.tick = t => {
+    const pr = stickyP(sec);
+    const lift = sstep(0.14, 0.42, pr), flip = sstep(0.42, 0.62, pr), back = sstep(0.78, 0.95, pr);
+    const d = st.narrow ? 10.5 : 7.4;
+    const orbit = -0.5 + pr * 0.9;
+    st.camera.position.set(Math.sin(orbit) * d * 0.25, d * (0.42 - 0.12 * flip + 0.08 * back), d);
+    st.camera.lookAt(0, 0.62 * lift - 0.1 * flip + 0.15, 0);
+    p.shadow.material.opacity = 1 - flip;
+    p.group.rotation.y = -0.45 + pr * 0.7 + (RM ? 0 : Math.sin(t * 0.4) * 0.03);
+    p.barPivot.position.set(-0.25 * flip * (st.narrow ? 0 : 1), p.restY + 1.1 * lift, 0);
+    p.barPivot.rotation.set(-0.15 * lift + Math.PI * 0.82 * flip * (1 - back), 0.3 * back, 0.05 * lift);
+    p.base.rotation.x = 0.62 * flip * (1 - back * 0.6);
+    p.base.position.set(0.15 * flip * (st.narrow ? 0 : 1), -0.2 * lift, 0.25 * flip);
+    p.group.updateMatrixWorld(true);
+    const W = st.w, H = st.h, cx = W / 2;
+    C.forEach((c, i) => {
+      const on = pr >= c.w[0] && pr < c.w[1];
+      calls[i].classList.toggle('on', on); pgs[i].classList.toggle('on', on);
+      if (!on) return;
+      tmp.copy(c.at); c.o.localToWorld(tmp); tmp.project(st.camera);
+      const x = (tmp.x * 0.5 + 0.5) * W, y = (-tmp.y * 0.5 + 0.5) * H;
+      const el = calls[i], bw = el.offsetWidth, left = x < cx;
+      const gap = Math.min(140, W * 0.12), bx = left ? Math.max(16, x - gap - bw) : Math.min(W - bw - 16, x + gap), by = clamp(y - 70, 90, H - 160);
+      el.style.transform = `translate(${bx}px,${by}px)`;
+      const dot = $('.dot', el), ln = $('.ln', el), box = $('.box', el);
+      dot.style.left = (x - bx) + 'px'; dot.style.top = (y - by) + 'px';
+      box.style.left = '0px'; box.style.top = '0px'; box.style.width = bw + 'px';
+      const ex = left ? bw : 0, ey = 0, dx = ex - (x - bx), dy = ey - (y - by);
+      ln.style.left = (x - bx) + 'px'; ln.style.top = (y - by) + 'px'; ln.style.width = Math.hypot(dx, dy) + 'px';
+      ln.style.transform = `rotate(${Math.atan2(dy, dx)}rad)`;
+    });
+  };
+});
+
+// ---------------------------------------------------------------- C2 turntable
+safe('C2', () => {
+  const view = $('#viewC2'), cv = $('#cvC2');
+  const st = P3.stage(cv, { fov: 22 });
+  const p = P3.product(); st.scene.add(p.group);
+  const key = new THREE.DirectionalLight(0xffffff, 1.4); st.scene.add(key);
+  let mode = 'base', rot = 0.6, vel = 0.004, drag = false, lx = 0, ly = 0, mx = 0.3, my = 0.3, wetK = 0, baseK = 1, barUp = 0;
+  st.onResize = (w, h) => { const a = w / h, d = a < 0.9 ? 7.4 : 4.4; st.camera.position.set(0, d * 0.5, d); st.camera.lookAt(0, 0.22, 0); };
+  st.onResize(st.w, st.h);
+  view.addEventListener('pointerdown', e => { drag = true; lx = e.clientX; ly = e.clientY; });
+  addEventListener('pointerup', () => { drag = false; });
+  view.addEventListener('pointermove', e => {
+    const r = view.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width; my = (e.clientY - r.top) / r.height;
+    if (drag && Math.abs(e.clientX - lx) > Math.abs(e.clientY - ly) * 0.6) { vel = (e.clientX - lx) * 0.006; rot += vel; }
+    lx = e.clientX; ly = e.clientY;
+  });
+  $('#segC2').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; mode = b.dataset.v; $$('#segC2 button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+  st.tick = t => {
+    if (!drag) { vel = lerp(vel, RM ? 0 : 0.004, 0.03); rot += vel; }
+    baseK = lerp(baseK, mode === 'base' ? 1 : 0, 0.08); wetK = lerp(wetK, mode === 'wet' ? 1 : 0, 0.06); barUp = lerp(barUp, mode === 'base' ? 0 : 1, 0.07);
+    if (p.base) { p.base.visible = baseK > 0.02; p.base.position.y = -0.6 * (1 - baseK); p.base.scale.setScalar(0.6 + 0.4 * baseK); }
+    p.shadow.material.opacity = 0.5 + 0.5 * baseK;
+    p.setWet(wetK);
+    p.group.rotation.y = rot;
+    p.barPivot.position.y = p.restY + barUp * 0.3 + (mode !== 'base' && !RM ? Math.sin(t) * 0.03 : 0);
+    p.barPivot.rotation.set(-0.25 * barUp, 0, 0.12 * barUp);
+    key.position.set((mx - 0.5) * 8, 4 + (0.5 - my) * 4, 3);
+  };
+});
+
+// ---------------------------------------------------------------- C5 molecules
+safe('C5', () => {
+  const fig = $('#figC5'), cv = $('#cvC5'), g = cv.getContext('2d'), btn = $('#goC5');
+  let W = 0, H = 0, K = 1, go = false, steelX = 1;
+  const M = Array.from({ length: 34 }, (_, i) => ({ x: Math.random() * 0.4, y: 0.08 + Math.random() * 0.84, vx: 0, vy: 0, a: Math.random() * 6, slot: i, stuck: 0 }));
+  new ResizeObserver(() => { const f = fit(cv); W = f.w; H = f.h; K = f.k; }).observe(fig);
+  btn.addEventListener('click', () => { go = !go; btn.textContent = go ? STR.c5[1] : STR.c5[0]; if (!go) M.forEach(m => { m.stuck = 0; m.x = Math.random() * 0.4; }); });
+  let seen = false;
+  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !seen) { seen = true; setTimeout(() => { if (!go) btn.click(); }, 1800); } }), { threshold: 0.5 }).observe(fig);
+  onFrame(fig, (t, dt) => {
+    steelX = lerp(steelX, go ? 0.64 : 0.92, 0.04);
+    g.clearRect(0, 0, W, H);
+    // skin (left in the picture): soft, warm, with a wavy surface
+    const skinR = 0.38 * W;
+    const sk = g.createLinearGradient(0, 0, skinR, 0); sk.addColorStop(0, '#2a1d18'); sk.addColorStop(1, '#4a342b');
+    g.fillStyle = sk; g.beginPath(); g.moveTo(0, 0);
+    for (let y = 0; y <= H; y += 8 * K) g.lineTo(skinR + Math.sin(y / (40 * K) + t * 0.5) * 8 * K, y);
+    g.lineTo(0, H); g.closePath(); g.fill();
+    // steel (right): brushed plate sliding in
+    const sx = steelX * W;
+    const sg = g.createLinearGradient(sx, 0, W, 0); sg.addColorStop(0, '#d9dde1'); sg.addColorStop(0.15, '#9aa0a6'); sg.addColorStop(0.5, '#c4c8cc'); sg.addColorStop(1, '#7d838a');
+    g.fillStyle = sg; g.fillRect(sx, 0, W - sx, H);
+    g.fillStyle = 'rgba(255,255,255,.06)'; for (let y = 0; y < H; y += 3 * K) g.fillRect(sx, y, W - sx, K * 0.6 * ((y * 7) % 5 > 2 ? 1 : 0));
+    g.fillStyle = 'rgba(168,202,214,.18)'; g.fillRect(sx - 3 * K, 0, 3 * K, H);           // oxide film
+    // molecules
+    M.forEach((m, i) => {
+      const tx = go ? (sx / W) - 0.025 : null;
+      if (go) {
+        const slotY = 0.06 + (i % 17) / 17 * 0.88, col = Math.floor(i / 17);
+        const gx = tx - col * 0.035, gy = slotY + 0.02 * col;
+        m.vx += (gx - m.x) * dt * (1.2 + i % 5 * 0.2); m.vy += (gy - m.y) * dt * 1.2;
+      } else {
+        m.vx += (Math.random() - 0.5) * dt * 0.3 + (m.x > 0.36 ? -0.4 * dt : 0) + (m.x < 0.03 ? 0.3 * dt : 0); m.vy += (Math.random() - 0.5) * dt * 0.3;
+      }
+      m.vx *= 0.94; m.vy *= 0.94; m.x += m.vx * dt * 4; m.y = clamp(m.y + m.vy * dt * 4, 0.04, 0.96); m.a += dt * (go ? 0.5 : 1.5);
+      const x = m.x * W, y = m.y * H, r = 7 * K;
+      g.fillStyle = '#d9c35a'; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#7d828a';
+      for (const da of [0, 2.1]) { g.beginPath(); g.arc(x + Math.cos(m.a + da) * r * 1.5, y + Math.sin(m.a + da) * r * 1.5, r * 0.55, 0, Math.PI * 2); g.fill(); }
+      if (W > 500 * K && i % 6 === 0) { g.fillStyle = '#2a250f'; g.font = `600 ${9 * K}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('S', x, y + 0.5 * K); }
+    });
+  });
+});
+
+// ---------------------------------------------------------------- D6 campaign strip
+safe('D6', () => {
+  const strip = $('#stripD6');
+  const items = [['v', 'film1958', 'poster1958'], ['i', 'R7_Chat'], ['i', 'R1_Phone'], ['i', 'R2_Handshake'], ['i', 'Q2_Fingerprint'], ['i', 'R6_Lift'], ['v', 'film_ab', 'poster_ab'],
+    ['i', 'P1_Garlic'], ['i', 'Q1_Fish'], ['i', 'Q3_Onion'], ['i', 'P2_Fish'], ['i', 'R4_Garlic'], ['i', 'Q5_Door'], ['i', 'P6_Thirty'], ['t', 'T1_DoorStory'], ['t', 'T2_FingerprintStory']];
+  strip.innerHTML = items.map(([k, n, p]) => k === 'v'
+    ? `<div class="tall"><video src="assets/${n}.mp4" poster="assets/${p}.jpg" muted loop playsinline preload="none" width="540" height="960"></video></div>`
+    : `<div class="${k === 't' ? 'tall' : ''}"><img loading="lazy" src="assets/ad_${n}.webp" alt="${STR.ad}" width="760" height="${k === 't' ? 1350 : 950}"></div>`).join('');
+  const vids = $$('video', strip);
+  const vio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.play().catch(() => { }); else e.target.pause(); }), { threshold: 0.5 });
+  vids.forEach(v => vio.observe(v));
+  const step = dir => strip.scrollBy({ left: dir * Math.min(380, strip.clientWidth * 0.8), behavior: 'smooth' });
+  $('#nextD6').addEventListener('click', () => step(RTL ? -1 : 1));
+  $('#prevD6').addEventListener('click', () => step(RTL ? 1 : -1));
+  strip.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); } if (e.key === 'ArrowRight') { step(1); e.preventDefault(); } });
+});
+
+// ---------------------------------------------------------------- E2 final, steel under water
+safe('E2', () => {
+  const cv = $('#cvE2');
+  const st = P3.stage(cv, { fov: 24 });
+  const p = P3.product({ withBase: false, wet: 1 }); st.scene.add(p.group);
+  const N = 420, pos = new Float32Array(N * 6), sp = new Float32Array(N);
+  const reset = (i, top) => { const x = (Math.random() - 0.5) * 0.7, z = (Math.random() - 0.5) * 0.35, y = top ? 3 + Math.random() * 2 : 0.3 + Math.random() * 4.5; pos.set([x, y, z, x, y + 0.12 + Math.random() * 0.2, z], i * 6); sp[i] = 3 + Math.random() * 2.5; };
+  for (let i = 0; i < N; i++) reset(i, false);
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const lines = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color: 0xbfe0ea, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false }));
+  st.scene.add(lines);
+  st.onResize = (w, h) => { const a = w / h, d = a < 0.8 ? 9.5 : 6.4; st.camera.position.set(0, d * 0.42, d); st.camera.lookAt(0, a < 0.8 ? -0.35 : 0.05, 0); };
+  st.onResize(st.w, st.h);
+  let last = 0;
+  st.tick = t => {
+    const dt = Math.min(0.05, t - last); last = t;
+    p.group.rotation.y = t * 0.25; p.barPivot.position.y = p.restY + 0.4; p.barPivot.rotation.set(-0.3, 0, 0.1);
+    if (RM) return;
+    for (let i = 0; i < N; i++) { const o = i * 6, d = sp[i] * dt; pos[o + 1] -= d; pos[o + 4] -= d; if (pos[o + 1] < 0.62 + Math.random() * 0.05) reset(i, true); }
+    geo.attributes.position.needsUpdate = true;
+  };
+});
+
+// ---------------------------------------------------------------- page: progress bar, language switch, deep links
+safe('page', () => {
+  const secs = $$('.sec');
+  const current = () => { let c = secs[0]; for (const s of secs) if (s.getBoundingClientRect().top <= innerHeight * 0.4) c = s; return c; };
+  // switching language keeps the visitor on the same section
+  $$('.lang a').forEach(a => a.addEventListener('click', e => {
+    if (a.hasAttribute('aria-current')) { e.preventDefault(); return; }
+    const c = current(); if (c && c !== secs[0]) { e.preventDefault(); location.href = a.getAttribute('href') + '#' + c.id; }
+  }));
+  const bar = $('#progbar');
+  addEventListener('scroll', () => { const h = document.documentElement.scrollHeight - innerHeight; bar.style.width = (h > 0 ? scrollY / h * 100 : 0) + '%'; }, { passive: true });
+  if (location.hash) { const s = document.getElementById(location.hash.slice(1).toLowerCase()); if (s) setTimeout(() => s.scrollIntoView(), 50); }
+});
+
+P3.start();
+
+}
+</script>
+</body>
+</html>

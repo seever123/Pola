@@ -1,0 +1,252 @@
+<div class="prog"><i id="progbar"></i></div>
+<header class="nav">
+  <a class="mark" href="#a1"><img src="assets/{{logo_word}}" alt="Tokma" width="120" height="28"><i></i><b>{{product}}</b></a>
+  <div class="navr">
+    <nav class="lang" aria-label="Language">
+      <a href="index.html" lang="ckb"{{cur_ku}}>کوردی</a><a href="en.html" lang="en"{{cur_en}}>EN</a><a href="ar.html" lang="ar"{{cur_ar}}>عربي</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= OPENING ================= -->
+<section class="sec full" id="a1">
+  <div class="ghost" aria-hidden="true">{{a1_ghost}}</div>
+  <canvas class="stage3d" id="cvA1" aria-label="{{alt_product}}"></canvas>
+  <span class="hint"><i></i>{{a1_hint}} <span class="en inl">{{a1_hint_sub}}</span></span>
+  <div class="copy">
+    <h1 class="big">{{a1_h1}}<span class="en">{{a1_h1_sub}}</span></h1>
+    <div class="side">
+      <p class="sig"><b>{{sig1}}</b><i>·</i><b>{{sig2}}</b><i>·</i><b>{{sig3}}</b></p>
+      <p class="lead">{{a1_lead}}<span class="en">{{a1_lead_sub}}</span></p>
+      <div class="chips"><span>{{chip1}}</span><span>{{chip2}}</span><span>{{chip3}}</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec full" id="a2">
+  <div class="clean">
+    <div>
+      <h2 class="big">{{a2_h2}}<span class="en">{{a2_h2_sub}}</span></h2>
+    </div>
+    <img src="assets/hero.webp" alt="{{alt_hero}}" width="2000" height="1019">
+  </div>
+  <canvas class="fog" id="cvA2"></canvas>
+  <img class="tool" id="toolA2" src="assets/side.webp" alt="" aria-hidden="true">
+  <div class="ui">
+    <span class="hint"><i></i>{{a2_hint}} <span class="en inl">{{a2_hint_sub}}</span></span>
+    <span class="meter">{{a2_meter}} <b id="meterA2">{{a2_100}}</b></span>
+    <button class="btn" id="resetA2" type="button">{{again}}</button>
+  </div>
+</section>
+
+<section class="sec full" id="a3">
+  <div class="half">
+    <p class="w word" id="a3w1">{{a3_1}}</p>
+    <p class="en word" id="a3e1">{{a3_1_sub}}</p>
+  </div>
+  <div class="half">
+    <p class="w word" id="a3w2">{{a3_2}}</p>
+    <p class="en word" id="a3e2">{{a3_2_sub}}</p>
+  </div>
+  <img class="prod" id="a3prod" src="assets/hero.webp" alt="{{alt_short}}" width="2000" height="1019">
+  <div class="cyc" id="a3cyc"></div>
+</section>
+
+<section class="sec full" id="a4">
+  <div class="zero" aria-hidden="true">0</div>
+  <div class="lab">
+    <h2 class="big">{{a4_h2}}<span class="en">{{a4_h2_sub}}</span></h2>
+    <p class="lead">{{a4_lead}}<span class="en">{{a4_lead_sub}}</span></p>
+    <div class="label">
+      <div><span>{{l_name}}</span><b>{{product}}</b></div>
+      <div><span>{{l_scent}}</span><b>{{l_scent_v}}</b></div>
+      <div><span>{{l_made}}</span><b>{{l_made_v}}</b></div>
+      <div><span>{{l_use}}</span><b>{{l_use_v}}</b></div>
+      <div><span>{{l_life}}</span><b>{{l_life_v}}</b></div>
+    </div>
+  </div>
+  <div class="shot"><img src="assets/wet.webp" alt="{{alt_wet}}" width="2000" height="1374"></div>
+</section>
+
+<!-- ================= SHOCK ================= -->
+<section class="sec full" id="b1">
+  <canvas id="cvB1"></canvas>
+  <img class="tool" id="toolB1" src="assets/side.webp" alt="" aria-hidden="true">
+  <div class="copy">
+    <h2 class="mid">{{b1_h2}}<span class="en">{{b1_h2_sub}}</span></h2>
+    <p class="count"><b class="kd" id="countB1">{{zero}}</b><span>{{b1_count}}</span><span class="en">{{b1_count_sub}}</span></p>
+  </div>
+  <div class="done" id="doneB1"><p class="mid">{{b1_done}}<span class="en">{{b1_done_sub}}</span></p></div>
+  <div class="ui">
+    <span class="hint" id="hintB1">{{b1_hint0}}</span>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" id="wipeB1" type="button" aria-pressed="false">{{b1_steel}}</button>
+      <button class="btn" id="resetB1" type="button">{{again}}</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="b2">
+  <div class="copy">
+    <h2 class="mid">{{b2_h2}}<span class="en">{{b2_h2_sub}}</span></h2>
+    <p class="lead" style="max-width:24em">{{b2_lead}}<span class="en">{{b2_lead_sub}}</span></p>
+  </div>
+  <div class="scene" id="sceneB2">
+    <svg viewBox="0 0 1600 720" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <!-- door edge + lever handle -->
+      <path d="M40 40 V700 M150 40 V700"/>
+      <rect x="86" y="300" width="34" height="120" rx="12"/>
+      <path d="M103 330 h-6 a10 10 0 0 0 0 20 h-80 a12 12 0 0 1 -12 -12 v0 a12 12 0 0 1 12 -12 h86"/>
+      <circle cx="103" cy="390" r="7"/>
+      <!-- light switch -->
+      <rect x="250" y="190" width="120" height="170" rx="14"/>
+      <rect x="290" y="232" width="40" height="86" rx="8"/>
+      <path d="M296 275 h28"/>
+      <!-- phone lying on counter -->
+      <path d="M0 560 H1600" stroke-width="1.4"/>
+      <rect x="440" y="470" width="300" height="80" rx="22" transform="skewX(-28)"/>
+      <rect x="452" y="480" width="276" height="60" rx="16" transform="skewX(-28)" stroke-width="1"/>
+      <!-- glass -->
+      <path d="M800 330 L816 548 a46 10 0 0 0 92 0 L924 330"/>
+      <ellipse cx="862" cy="330" rx="62" ry="13"/>
+      <path d="M810 450 a52 10 0 0 0 104 0" stroke-width="1.2"/>
+      <!-- fridge handle -->
+      <path d="M1010 40 V500 M1010 500 H1240 M1240 40 V500" stroke-width="1.4"/>
+      <rect x="1196" y="120" width="18" height="230" rx="9"/>
+      <path d="M1205 140 v-24 M1205 330 v24" stroke-width="1.4"/>
+      <!-- towel on rail -->
+      <path d="M1300 210 H1560"/>
+      <circle cx="1300" cy="210" r="6"/><circle cx="1560" cy="210" r="6"/>
+      <path d="M1340 210 c-6 90 4 180 -8 270 h150 c-8 -90 6 -180 0 -270"/>
+      <path d="M1344 440 h140" stroke-width="1"/>
+      <!-- tv remote on counter -->
+      <rect x="1120" y="520" width="200" height="34" rx="16" transform="skewX(-30)"/>
+    </svg>
+    <canvas id="cvB2"></canvas>
+  </div>
+  <div class="foot">
+    <p class="found">{{b2_found}} <b class="kd" id="foundB2">{{zero}}</b> <span class="sm">{{b2_of}}</span></p>
+    <p class="sm">{{b2_list}}</p>
+  </div>
+</section>
+
+<section class="sec full pad" id="b6">
+  <canvas id="cvB6"></canvas>
+  <div class="head">
+    <h2 class="big">{{b6_h2}}<span class="en">{{b6_h2_sub}}</span></h2>
+    <span class="hint"><i></i>{{b6_hint}} <span class="en inl">{{b6_hint_sub}}</span></span>
+  </div>
+  <p class="say mid" id="sayB6" aria-live="polite">&nbsp;</p>
+  <div class="rows" id="rowsB6">
+    <button type="button" data-k="garlic" aria-pressed="false"><b>{{s_garlic}}</b><span class="en">{{s_garlic_sub}}</span></button>
+    <button type="button" data-k="onion" aria-pressed="false"><b>{{s_onion}}</b><span class="en">{{s_onion_sub}}</span></button>
+    <button type="button" data-k="fish" aria-pressed="false"><b>{{s_fish}}</b><span class="en">{{s_fish_sub}}</span></button>
+    <button type="button" data-k="soap" aria-pressed="false"><b>{{s_soap}}</b><span class="en">{{s_soap_sub}}</span></button>
+  </div>
+</section>
+
+<section class="sec" id="b7">
+  <div class="stick">
+    <p class="t1 big" id="b7t1">{{b7_1}}<span class="en">{{b7_1_sub}}</span></p>
+    <div class="fp a" id="fpA" style="background-image:url(assets/fpbig0.webp)"></div>
+    <div class="fp b" id="fpB" style="background-image:url(assets/fpbig1.webp);--m:url(assets/fpbig1.webp)"><div class="tint" id="tintB" style="--m:url(assets/fpbig1.webp)"></div></div>
+    <p class="t2 mid" id="b7t2">{{b7_2}}<span class="en">{{b7_2_sub}}</span></p>
+  </div>
+</section>
+
+<!-- ================= PRODUCT ================= -->
+<section class="sec" id="c1">
+  <div class="stick">
+    <canvas id="cvC1" aria-label="{{alt_c1}}"></canvas>
+    <div class="ttl"><h2 class="mid">{{c1_h2}}<span class="en">{{c1_h2_sub}}</span></h2></div>
+    <div id="callsC1"></div>
+    <div class="pg" id="pgC1"></div>
+  </div>
+</section>
+
+<section class="sec full" id="c2">
+  <div class="top">
+    <h2 class="big">{{c2_h2}}<span class="en">{{c2_h2_sub}}</span></h2>
+    <div class="ctl">
+      <div class="seg" id="segC2" role="group" aria-label="{{c2_view}}">
+        <button type="button" data-v="base" aria-pressed="true">{{c2_base}}</button>
+        <button type="button" data-v="bar" aria-pressed="false">{{c2_bar}}</button>
+        <button type="button" data-v="wet" aria-pressed="false">{{c2_wet}}</button>
+      </div>
+    </div>
+  </div>
+  <div class="view" id="viewC2"><canvas id="cvC2" aria-label="{{alt_c2}}"></canvas></div>
+  <div class="facts">
+    <div><b>{{f1}}</b><span class="sm">{{f1_d}}</span><span class="en">{{f1_sub}}</span></div>
+    <div><b>{{f2}}</b><span class="sm">{{f2_d}}</span><span class="en">{{f2_sub}}</span></div>
+    <div><b>{{f3}}</b><span class="sm">{{f3_d}}</span><span class="en">{{f3_sub}}</span></div>
+  </div>
+</section>
+
+<section class="sec full pad" id="c5">
+  <div class="copy">
+    <h2 class="mid">{{c5_h2}}<span class="en">{{c5_h2_sub}}</span></h2>
+    <p class="lead">{{c5_lead}}<span class="en">{{c5_lead_sub}}</span></p>
+    <p class="honest">{{c5_honest}}<span class="en">{{c5_honest_sub}}</span></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn solid" id="goC5" type="button">{{c5_go}}</button></div>
+  </div>
+  <div class="fig" id="figC5"><canvas id="cvC5"></canvas><span class="lbl k">{{c5_skin}} <span class="en inl">{{c5_skin_sub}}</span></span><span class="lbl s">{{c5_steel}} <span class="en inl">{{c5_steel_sub}}</span></span></div>
+</section>
+
+<!-- ================= TRADE ================= -->
+<section class="sec pad" id="d1">
+  <h2 class="big">{{d1_h2}}<span class="en">{{d1_h2_sub}}</span></h2>
+  <div class="pts">
+    <div><b>{{d1_1}}</b><span class="sm">{{d1_1d}}</span><span class="en">{{d1_1_sub}}</span></div>
+    <div><b>{{d1_2}}</b><span class="sm">{{d1_2d}}</span><span class="en">{{d1_2_sub}}</span></div>
+    <div><b>{{d1_3}}</b><span class="sm">{{d1_3d}}</span><span class="en">{{d1_3_sub}}</span></div>
+    <div><b>{{d1_4}}</b><span class="sm">{{d1_4d}}</span><span class="en">{{d1_4_sub}}</span></div>
+  </div>
+  <div class="tray"><img src="assets/tray.webp" alt="{{alt_tray}}" width="2000" height="345"></div>
+</section>
+
+<section class="sec pad" id="d6" style="padding-inline:0">
+  <div style="padding:0 var(--pad)">
+    <h2 class="big">{{d6_h2}}<span class="en">{{d6_h2_sub}}</span></h2>
+    <p class="sm" style="margin-top:14px">{{d6_note}}</p>
+  </div>
+  <div class="strip" id="stripD6" tabindex="0" aria-label="{{d6_aria}}"></div>
+  <div class="ctl"><button class="btn" id="prevD6" type="button" aria-label="{{prev}}">{{arrow_prev}}</button><button class="btn" id="nextD6" type="button" aria-label="{{next}}">{{arrow_next}}</button></div>
+</section>
+
+<!-- ================= CLOSE ================= -->
+<section class="sec pad" id="e1">
+  <h2 class="big">{{e1_h2}}<span class="en">{{e1_h2_sub}}</span></h2>
+  <div class="tiers">
+    <div class="tier hl"><small>{{t1}}</small><b class="kd">{{p4500}}</b><span class="m">{{t1_m}}</span><span class="en">{{t1_sub}}</span></div>
+    <div class="tier"><small>{{t2}}</small><b class="kd">{{p4500}}</b><span class="m">{{t2_m}}</span><span class="en">{{t2_sub}}</span></div>
+    <div class="tier"><small>{{t3}}</small><b class="kd">{{p4000}}</b><span class="m">{{t3_m}}</span><span class="en">{{t3_sub}}</span></div>
+    <div class="tier"><small>{{t4}}</small><b class="kd">{{p3500}}</b><span class="m">{{t4_m}}</span><span class="en">{{t4_sub}}</span></div>
+  </div>
+  <p class="sm" style="margin-top:14px">{{e1_note}}<span class="en">{{e1_note_sub}}</span></p>
+  <div class="contact">
+    <div>
+      <p class="sm">{{e1_call}} <span class="en inl">{{e1_call_sub}}</span></p>
+      <p class="phone"><a href="tel:+9647771524360" style="color:inherit;text-decoration:none">0777 152 4360</a></p>
+      <div class="reach">
+        <a class="btn" href="https://wa.me/9647771524360?text={{wa_text}}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>{{e1_wa}}</a>
+        <a class="btn ghost" href="tel:+9647771524360">{{e1_tel}}</a>
+      </div>
+      <div class="card"><div class="tile"><img src="assets/{{logo_full}}" alt="Tokma · 0777 152 4360" width="336" height="{{logo_full_h}}"></div><p>{{e1_scan}}</p></div>
+    </div>
+    <img src="assets/top.webp" alt="" width="2000" height="1335" style="width:min(340px,60vw)">
+  </div>
+</section>
+
+<section class="sec full" id="e2">
+  <canvas id="cvE2" aria-label="{{alt_e2}}"></canvas>
+  <div class="copy">
+    <h2 class="big">{{e2_h2}}<span class="en">{{e2_h2_sub}}</span></h2>
+    <p class="sig" style="justify-content:center;margin-top:22px"><b>{{sig1}}</b><i>·</i><b>{{sig2}}</b><i>·</i><b>{{sig3}}</b></p>
+  </div>
+</section>
+
+</main>
+<footer class="foot"><span class="brand"><img src="assets/{{logo_word}}" alt="Tokma" width="96" height="22"><span><b>{{product}}</b> · {{foot}}</span></span><a id="footPhone" dir="ltr" href="tel:+9647771524360" style="color:inherit;text-decoration:none">0777 152 4360</a></footer>
